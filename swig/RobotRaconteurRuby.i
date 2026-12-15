@@ -96,9 +96,35 @@ RRRB_EXCEPTION_KEEP_GVL()
 
 %rename(WrappedNodeInfo2) NodeInfo2;
 %include "Discovery.i"
+// Subscription calls that wait for connections, values or packets, or
+// that close connections: the core calls Ruby directors meanwhile.
+RRRB_RELEASE_GVL_FOR(RobotRaconteur::WrappedServiceSubscription::GetDefaultClientWait)
+RRRB_RELEASE_GVL_FOR(RobotRaconteur::WrappedServiceSubscription::TryGetDefaultClientWait)
+RRRB_RELEASE_GVL_FOR(RobotRaconteur::WrappedServiceSubscription::Close)
+RRRB_RELEASE_GVL_FOR(RobotRaconteur::WrappedServiceSubscription::UpdateServiceURL)
+RRRB_RELEASE_GVL_FOR(RobotRaconteur::WrappedServiceSubscription::UpdateServiceByType)
+RRRB_RELEASE_GVL_FOR(RobotRaconteur::WrappedServiceSubscription::ReleaseClient)
+RRRB_RELEASE_GVL_FOR(RobotRaconteur::WrappedSubObjectSubscription::GetDefaultClient)
+RRRB_RELEASE_GVL_FOR(RobotRaconteur::WrappedSubObjectSubscription::TryGetDefaultClient)
+RRRB_RELEASE_GVL_FOR(RobotRaconteur::WrappedSubObjectSubscription::GetDefaultClientWait)
+RRRB_RELEASE_GVL_FOR(RobotRaconteur::WrappedSubObjectSubscription::TryGetDefaultClientWait)
+RRRB_RELEASE_GVL_FOR(RobotRaconteur::WrappedSubObjectSubscription::Close)
+RRRB_RELEASE_GVL_FOR(RobotRaconteur::WrappedServiceInfo2Subscription::Close)
+RRRB_RELEASE_GVL_FOR(RobotRaconteur::WrappedWireSubscription::WaitInValueValid)
+RRRB_RELEASE_GVL_FOR(RobotRaconteur::WrappedWireSubscription::Close)
+RRRB_RELEASE_GVL_FOR(RobotRaconteur::WrappedPipeSubscription::TryReceivePacketWait)
+RRRB_RELEASE_GVL_FOR(RobotRaconteur::WrappedPipeSubscription::Close)
+RRRB_RELEASE_GVL_FOR(RobotRaconteur::WrappedServiceSubscriptionManager::AddSubscription)
+RRRB_RELEASE_GVL_FOR(RobotRaconteur::WrappedServiceSubscriptionManager::RemoveSubscription)
+RRRB_RELEASE_GVL_FOR(RobotRaconteur::WrappedServiceSubscriptionManager::EnableSubscription)
+RRRB_RELEASE_GVL_FOR(RobotRaconteur::WrappedServiceSubscriptionManager::DisableSubscription)
+RRRB_RELEASE_GVL_FOR(RobotRaconteur::WrappedServiceSubscriptionManager::GetSubscription)
+RRRB_RELEASE_GVL_FOR(RobotRaconteur::WrappedServiceSubscriptionManager::Close)
+RRRB_RELEASE_GVL_FOR(RobotRaconteur::WrappedServiceSubscriptionManager::WrappedServiceSubscriptionManager)
 %include "Subscription.i"
 
 %include "Logging.i"
+%include "RubyLogging.i"
 %include "NodeDirectories.i"
 
 %nodefaultctor RobotRaconteur::RobotRaconteurNode;

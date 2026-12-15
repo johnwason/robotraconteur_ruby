@@ -51,6 +51,25 @@
 }
 %enddef
 
+// Releases the GVL for one method, where the shared .i files do not
+%define RRRB_RELEASE_GVL_FOR(NAME)
+%exception NAME {
+  VALUE rrrb_exc = Qnil;
+  {
+    rrrb::CallError rrrb_err;
+    auto rrrb_call = [&]() {
+      try {
+        $action
+      }
+      RRRB_CATCH_INTO(rrrb_err)
+    };
+    rrrb::without_gvl(rrrb_call);
+    if (rrrb_err.pending) rrrb_exc = rrrb::error_info_to_ruby(rrrb_err.info);
+  }
+  if (!NIL_P(rrrb_exc)) rb_exc_raise(rrrb_exc);
+}
+%enddef
+
 %define RRRB_EXCEPTION_RELEASE_GVL()
 %exception {
   VALUE rrrb_exc = Qnil;

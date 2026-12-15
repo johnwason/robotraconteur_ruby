@@ -23,6 +23,11 @@ require "robotraconteur/memory"
 require "robotraconteur/service"
 require "robotraconteur/node"
 require "robotraconteur/node_setup"
+require "robotraconteur/discovery"
+require "robotraconteur/subscriptions"
+require "robotraconteur/security"
+require "robotraconteur/timers"
+require "robotraconteur/logging"
 
 module RobotRaconteur
   @node_type_context_mutex = Mutex.new

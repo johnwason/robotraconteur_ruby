@@ -348,8 +348,9 @@ module RobotRaconteur
     STUBS_MUTEX = Mutex.new
     private_constant :STUBS, :STUBS_MUTEX
 
-    # The Ruby stub of a native stub (created on first use)
-    def self.wrap(native, node, ctx)
+    # The Ruby stub of a native stub (created on first use). Without ctx the
+    # stub gets a type context of its own connection's pulled types.
+    def self.wrap(native, node, ctx = nil)
       return nil if native.nil?
 
       key = Native.rrrb_stub_address(native)
@@ -358,6 +359,7 @@ module RobotRaconteur
         return s if s
 
         ot = native.RR_objecttype
+        ctx ||= TypeContext.new(node.native, native)
         entry = ctx.resolve("#{ot.GetServiceDefinition.Name}.#{ot.Name}")
         s = stub_class(entry).new(native, node, ctx)
         d = StubDirector.new(s)

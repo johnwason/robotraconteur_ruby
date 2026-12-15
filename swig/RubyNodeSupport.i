@@ -52,3 +52,83 @@ void rrrb_verify_service_definitions(const std::vector<boost::shared_ptr<RobotRa
     RobotRaconteur::VerifyServiceDefinitions(defs);
 }
 %}
+
+// Subscription send iterators hold the subscription lock from construction to
+// destruction. Ruby frees objects only at GC, so these wrappers end the
+// iteration explicitly with Release (from an ensure). The constructors take the
+// lock with the GVL released: a pool thread may hold it waiting for the GVL.
+RRRB_RELEASE_GVL_FOR(RRRBWireSubscriptionSendIterator::RRRBWireSubscriptionSendIterator)
+RRRB_RELEASE_GVL_FOR(RRRBPipeSubscriptionSendIterator::RRRBPipeSubscriptionSendIterator)
+%inline %{
+class RRRBWireSubscriptionSendIterator
+{
+    boost::scoped_ptr<RobotRaconteur::WrappedWireSubscription_send_iterator> it;
+    void check()
+    {
+        if (!it)
+            throw RobotRaconteur::InvalidOperationException("Send iterator released");
+    }
+
+  public:
+    RRRBWireSubscriptionSendIterator(const boost::shared_ptr<RobotRaconteur::WrappedWireSubscription>& sub)
+        : it(new RobotRaconteur::WrappedWireSubscription_send_iterator(sub))
+    {}
+    boost::shared_ptr<RobotRaconteur::WrappedWireConnection> Next()
+    {
+        check();
+        return it->Next();
+    }
+    void SetOutValue(const boost::intrusive_ptr<RobotRaconteur::MessageElement>& value)
+    {
+        check();
+        it->SetOutValue(value);
+    }
+    boost::shared_ptr<RobotRaconteur::TypeDefinition> GetType()
+    {
+        check();
+        return it->GetType();
+    }
+    boost::shared_ptr<RobotRaconteur::WrappedServiceStub> GetStub()
+    {
+        check();
+        return it->GetStub();
+    }
+    void Release() { it.reset(); }
+};
+
+class RRRBPipeSubscriptionSendIterator
+{
+    boost::scoped_ptr<RobotRaconteur::WrappedPipeSubscription_send_iterator> it;
+    void check()
+    {
+        if (!it)
+            throw RobotRaconteur::InvalidOperationException("Send iterator released");
+    }
+
+  public:
+    RRRBPipeSubscriptionSendIterator(const boost::shared_ptr<RobotRaconteur::WrappedPipeSubscription>& sub)
+        : it(new RobotRaconteur::WrappedPipeSubscription_send_iterator(sub))
+    {}
+    boost::shared_ptr<RobotRaconteur::WrappedPipeEndpoint> Next()
+    {
+        check();
+        return it->Next();
+    }
+    void AsyncSendPacket(const boost::intrusive_ptr<RobotRaconteur::MessageElement>& value)
+    {
+        check();
+        it->AsyncSendPacket(value);
+    }
+    boost::shared_ptr<RobotRaconteur::TypeDefinition> GetType()
+    {
+        check();
+        return it->GetType();
+    }
+    boost::shared_ptr<RobotRaconteur::WrappedServiceStub> GetStub()
+    {
+        check();
+        return it->GetStub();
+    }
+    void Release() { it.reset(); }
+};
+%}

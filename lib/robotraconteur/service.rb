@@ -406,8 +406,10 @@ module RobotRaconteur
       Native::ServerEndpoint.GetCurrentRemoteNodeName
     end
 
+    # The AuthenticatedUser of the current request's client (nil if none)
     def current_authenticated_user
-      Native::ServerEndpoint.GetCurrentAuthenticatedUser
+      u = Native::ServerEndpoint.GetCurrentAuthenticatedUser
+      u && AuthenticatedUser.new(u)
     end
   end
 end
