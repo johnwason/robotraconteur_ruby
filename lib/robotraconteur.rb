@@ -15,6 +15,11 @@ require "robotraconteur/errors"
 require "robotraconteur/types"
 require "robotraconteur/pack"
 require "robotraconteur/values"
+require "robotraconteur/events"
+require "robotraconteur/client"
+require "robotraconteur/service"
+require "robotraconteur/node"
+require "robotraconteur/node_setup"
 
 module RobotRaconteur
   @node_type_context_mutex = Mutex.new
@@ -25,4 +30,9 @@ module RobotRaconteur
       @node_type_context ||= TypeContext.new(Native::RobotRaconteurNode._get_s)
     end
   end
+end
+
+module RobotRaconteur
+  # The node singleton (RobotRaconteurNode.s)
+  RRN = RobotRaconteurNode.s
 end

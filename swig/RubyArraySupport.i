@@ -82,6 +82,13 @@ int32_t rrrb_element_number(const boost::intrusive_ptr<RobotRaconteur::MessageEl
     return n;
 }
 
+// The element's data (for calls taking MessageElementData)
+boost::intrusive_ptr<RobotRaconteur::MessageElementData> rrrb_element_data(
+    const boost::intrusive_ptr<RobotRaconteur::MessageElement>& el)
+{
+    return el->GetData();
+}
+
 // The element's array data as a binary String, or nil when it is not an array.
 VALUE rrrb_element_binary(const boost::intrusive_ptr<RobotRaconteur::MessageElement>& el)
 {

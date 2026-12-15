@@ -2,6 +2,7 @@
 
 require "minitest/autorun"
 require "robotraconteur"
+require "timeout"
 
 module RRTestHelper
   # Registers robdef text with the node once per process

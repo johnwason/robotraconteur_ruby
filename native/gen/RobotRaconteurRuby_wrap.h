@@ -445,13 +445,4 @@ public:
 };
 
 
-class SwigDirector_RRNativeObjectHeapSupport : public RobotRaconteur::RRNativeObjectHeapSupport, public Swig::Director {
-
-public:
-    SwigDirector_RRNativeObjectHeapSupport(VALUE self);
-    virtual void DeleteObject_i(int32_t id);
-    virtual ~SwigDirector_RRNativeObjectHeapSupport();
-};
-
-
 #endif

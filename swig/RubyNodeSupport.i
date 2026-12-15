@@ -39,6 +39,13 @@ void rrrb_register_service_types(const boost::shared_ptr<RobotRaconteur::RobotRa
         node->RegisterServiceType(boost::make_shared<RobotRaconteur::WrappedServiceFactory>(defs[i]));
 }
 
+// Address of a stub's C++ object: the key that maps it to its Ruby stub
+// (the Python binding stores the Python stub in the C++ stub instead).
+uint64_t rrrb_stub_address(const boost::shared_ptr<RobotRaconteur::WrappedServiceStub>& s)
+{
+    return static_cast<uint64_t>(reinterpret_cast<uintptr_t>(s.get()));
+}
+
 // Verifies a set of service definitions (raises ServiceDefinitionException).
 void rrrb_verify_service_definitions(const std::vector<boost::shared_ptr<RobotRaconteur::ServiceDefinition> >& defs)
 {

@@ -3,47 +3,33 @@
 require "robotraconteur/robotraconteur_native"
 
 module RobotRaconteur
-  # Keeps Ruby objects that C++ refers to (directors) alive. C++ holds an
-  # integer id; when the core releases the director it calls
+  # Keeps Ruby objects that C++ refers to by id (directors) alive. C++ holds
+  # the id; when the core releases the director it calls
   # RRNativeObjectHeapSupport::DeleteObject(id) and the object can be
-  # collected (the C#, Java and Go bindings work the same way).
-  class ObjectHeap < Native::RRNativeObjectHeapSupport
-    def initialize
-      super()
-      @objects = {}
-      @next_id = 0
-      @mutex = Mutex.new
-    end
+  # collected (the C#, Java and Go bindings work the same way). The heap is
+  # kept in C++ (RubyObjectHeap.i), so releasing never runs Ruby code.
+  module ObjectHeap
+    module_function
 
     # Stores obj and returns its id (never 0, which means "no object").
     def add(obj)
-      @mutex.synchronize do
-        loop do
-          @next_id = (@next_id % 0x7ffffffe) + 1
-          break unless @objects.key?(@next_id)
-        end
-        @objects[@next_id] = obj
-        @next_id
-      end
+      Native.rrrb_heap_add(obj)
     end
 
     def delete(id)
-      @mutex.synchronize { @objects.delete(id) }
+      Native.rrrb_heap_delete(id)
     end
 
-    # Called by C++ (RRNativeObjectHeapSupport::DeleteObject)
-    def DeleteObject_i(id) # rubocop:disable Naming/MethodName
-      delete(id)
-      nil
+    def [](id)
+      Native.rrrb_heap_get(id)
     end
 
     def count
-      @mutex.synchronize { @objects.size }
+      Native.rrrb_heap_count
     end
   end
 
-  OBJECT_HEAP = ObjectHeap.new
-  Native::RRNativeObjectHeapSupport.Set_Support(OBJECT_HEAP)
+  OBJECT_HEAP = ObjectHeap
 
   # Number of Ruby objects currently referenced by native code (directors).
   # Useful for leak tests.
@@ -75,5 +61,15 @@ module RobotRaconteur
     Native.rrrb_dispatcher_stop
   end
 
-  at_exit { RobotRaconteur.shutdown_native }
+  # at_exit handlers run in reverse order, so this one can run before
+  # minitest/autorun's, which runs the tests: then shut down after them.
+  # ($! is nil when no other exit handler has called exit yet.)
+  at_exit do
+    if $!.nil? && defined?(Minitest) && Minitest.class_variable_defined?(:@@installed_at_exit) &&
+       Minitest.class_variable_get(:@@installed_at_exit)
+      Minitest.after_run { RobotRaconteur.shutdown_native }
+    else
+      RobotRaconteur.shutdown_native
+    end
+  end
 end

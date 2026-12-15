@@ -46,7 +46,7 @@ def rename_body_args(line):
 
 # Called from destructors/deleters (ReleaseDirector): must never throw, also
 # not after the callback dispatcher stopped at process exit.
-NOTHROW = {"SwigDirector_RRNativeObjectHeapSupport::DeleteObject_i"}
+NOTHROW = set()
 
 
 def wrap_directors(lines):

@@ -64,6 +64,7 @@ RRRB_EXCEPTION_KEEP_GVL()
 
 %include "RubyExceptionTypemaps.i"
 %include "RubyTypemaps.i"
+%include "RubyThreadPool.i"
 
 %include "RobotRaconteurConstants.i"
 %include "DataTypes.i"
@@ -108,16 +109,4 @@ RRRB_EXCEPTION_KEEP_GVL()
 %include "RubyNodeSupport.i"
 %include "RRRubyTestSupport.i"
 
-namespace RobotRaconteur {
-
-%feature("director") RRNativeObjectHeapSupport;
-
-class RRNativeObjectHeapSupport
-	{
-	public:
-		static void Set_Support(RRNativeObjectHeapSupport* s);
-		virtual void DeleteObject_i(int32_t id)=0;
-		static void DeleteObject(int32_t id);
-		virtual ~RRNativeObjectHeapSupport();
-	};
-};
+%include "RubyObjectHeap.i"

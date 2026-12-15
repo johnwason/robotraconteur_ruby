@@ -35,6 +35,7 @@
 #include <exception>
 #include <functional>
 #include <mutex>
+#include <unordered_map>
 #include <string>
 
 namespace rrrb
