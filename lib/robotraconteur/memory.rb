@@ -455,7 +455,11 @@ module RobotRaconteur
       end
       buffer, bufferpos, count = args
       MemoryUtil.check_range(bufferpos, count, buffer.size, "buffer")
-      buffer[bufferpos...(bufferpos + count)] = rr_read(memorypos, count) if count.positive?
+      if count.positive?
+        data = rr_read(memorypos, count)
+        # a Ruby Array buffer gets Ruby values (Array#[]= with a Numo array would insert one element)
+        buffer[bufferpos...(bufferpos + count)] = buffer.is_a?(Array) ? data.to_a : data
+      end
       buffer
     end
 

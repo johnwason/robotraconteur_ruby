@@ -18,7 +18,7 @@ module RobotRaconteur
         while @locked
           if deadline
             left = deadline - Process.clock_gettime(Process::CLOCK_MONOTONIC)
-            raise RobotRaconteur::TimeoutException, "monitor lock timed out" if left <= 0
+            raise RobotRaconteur::RequestTimeoutException, "monitor lock timed out" if left <= 0
 
             @cond.wait(@mutex, left)
           else
@@ -60,8 +60,6 @@ module RobotRaconteur
   # Optional: rr_service_object_init(context, service_path),
   # rr_monitor_enter(timeout_ms) / rr_monitor_exit.
   class ServiceSkelDirector < Native::WrappedServiceSkelDirector
-    MONITORS = ObjectSpace::WeakMap.new
-    MONITORS_MUTEX = Mutex.new
 
     def initialize(obj, type, node)
       super()
@@ -184,16 +182,19 @@ module RobotRaconteur
       MemoryServer.director(:namedarray_multidim, @obj.public_send(name), member(name), ctx)
     end
 
+    # Monitor locks work on objects that implement rr_monitor_enter(timeout)
+    # and rr_monitor_exit (e.g. delegating to a ServiceMonitorLock), as in
+    # the Python and C++ bindings; other objects refuse them.
     def MonitorEnter(timeout) # rubocop:disable Naming/MethodName
       return @obj.rr_monitor_enter(timeout) if @obj.respond_to?(:rr_monitor_enter)
 
-      monitor.enter(timeout)
+      raise InvalidOperationException, "Object does not support monitor locks"
     end
 
     def MonitorExit # rubocop:disable Naming/MethodName
       return @obj.rr_monitor_exit if @obj.respond_to?(:rr_monitor_exit)
 
-      monitor.exit
+      raise InvalidOperationException, "Object does not support monitor locks"
     end
 
     def ReleaseCastObject # rubocop:disable Naming/MethodName
@@ -207,10 +208,6 @@ module RobotRaconteur
 
     def member(name)
       @entry.member(name) or raise MemberNotFoundException, "member #{name} not found"
-    end
-
-    def monitor
-      MONITORS_MUTEX.synchronize { MONITORS[@obj] ||= ServiceMonitorLock.new }
     end
 
     def pack_return(name, value, type)

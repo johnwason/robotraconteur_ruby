@@ -45,7 +45,8 @@ module RobotRaconteur
 
     # TypeContext of the node's registered service types
     def type_context
-      native.equal?(Native::RobotRaconteurNode._get_s) ? RobotRaconteur.node_type_context : (@type_context ||= TypeContext.new(native))
+      # (SWIG returns a new wrapper object for each _get_s call, so compare with the singleton wrapper)
+      equal?(RobotRaconteurNode.s) ? RobotRaconteur.node_type_context : (@type_context ||= TypeContext.new(native))
     end
 
     # -- service types
@@ -154,6 +155,47 @@ module RobotRaconteur
     # Values of a robdef enum as a Hash of name to Integer
     def get_enum(type, client = nil)
       ctx_for(client).resolve(type).values
+    end
+
+    # The exception class of a robdef exception type (see
+    # RobotRaconteur.remote_exception_class), for rescue
+    def get_exception_type(type, client = nil)
+      ctx_for(client).service(type.rpartition(".")[0])
+      RobotRaconteur.remote_exception_class(type)
+    end
+
+    # Packs a value of a robdef type ("double[]", "com.example.S", ...) as a
+    # Native::MessageElement, using the types of the node or of a client
+    def pack_message_element(value, type, client = nil, name: "value")
+      Pack.pack(name, value, TypeInfo.from_type_string(type, name), ctx_for(client))
+    end
+
+    # Unpacks a Native::MessageElement holding a value of a robdef type
+    def unpack_message_element(element, type, client = nil)
+      Pack.unpack(element, TypeInfo.from_type_string(type), ctx_for(client))
+    end
+
+    # The Numo array ([n, element count], or [element count] for a single
+    # value) of the numbers of a namedarray value or array
+    def namedarray_to_array(value)
+      case value
+      when NamedArrayArray then value.data.dup
+      when NamedArrayValue then value.to_numo.dup
+      else raise DataTypeException, "expected a namedarray value or NamedArrayArray"
+      end
+    end
+
+    # A NamedArrayArray (or a value, for a one dimensional array) from a Numo
+    # array of numbers ([n, element count]). type: a namedarray class or
+    # qualified type name.
+    def array_to_namedarray(array, type, client = nil)
+      cls = type.is_a?(Class) ? type : ctx_for(client).value_class(type)
+      layout = cls.layout
+      a = layout.numo_class.cast(array)
+      return cls.from_data(a.dup) if a.ndim == 1 && a.size == layout.count
+      raise DataTypeException, "array must have #{layout.count} columns" unless a.ndim == 2 && a.shape[1] == layout.count
+
+      NamedArrayArray.new(cls, a.dup)
     end
 
     def ctx_for(client)

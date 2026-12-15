@@ -646,11 +646,23 @@ module RobotRaconteur
       e = ctx.resolve(t)
       case e.kind
       when :pod
-        arr = t.array_type == ArrayTypes::NONE ? [v] : v
-        check_array_length(arr.size, t) if t.array?
+        arr = if t.array_type == ArrayTypes::NONE then [v]
+              elsif v.is_a?(PodMultiDimArray) then v.array
+              else v
+              end
+        raise NullValueException, "pod field #{f.name} must not be nil" if arr.nil?
+
+        check_pod_field_count(arr.size, f) if t.array_type != ArrayTypes::NONE
         pack_pod_array(f.name, arr, e, ctx)
       when :namedarray
-        pack_namedarray_value(f.name, v, t, e)
+        return pack_namedarray_value(f.name, v, t, e) unless t.multidim?
+
+        # fixed multidim namedarray fields of pods are flat namedarray arrays (column-major), as in the C++ PodStub
+        raise NullValueException, "pod field #{f.name} must not be nil" if v.nil?
+
+        data = e.namedarray_layout.array_data(v, e)
+        check_pod_field_count(data.size / e.namedarray_layout.count, f)
+        pack_namedarray_data(f.name, data, e)
       when :enum
         pack_enum(f.name, v, e)
       else
@@ -743,15 +755,31 @@ module RobotRaconteur
 
           return a[0]
         end
-        check_array_length(a.size, t)
-        a
+        check_pod_field_count(a.size, f)
+        t.multidim? ? PodMultiDimArray.new(t.array_length.dup, a) : a
       when :namedarray
-        unpack_namedarray_value(e, t, en)
+        return unpack_namedarray_value(e, t, en) unless t.multidim?
+
+        layout = en.namedarray_layout
+        data = unpack_namedarray_data(e, en)
+        n = data.size / layout.count
+        check_pod_field_count(n, f)
+        NamedArrayArray.new(en.value_class, layout.rows(data), t.array_length.dup)
       when :enum
         unpack_enum(e)
       else
         raise DataTypeException, "invalid pod field type #{t}"
       end
+    end
+
+    # Element count check of a pod or namedarray array field of a pod
+    # (fixed multidim fields are flat arrays of all their elements)
+    def check_pod_field_count(n, f)
+      t = f.type
+      return check_array_length(n, t) unless t.multidim?
+      return if n == t.element_count
+
+      raise DataTypeException, "pod field #{f.name} must have #{t.element_count} elements (got #{n})"
     end
 
     # -- namedarrays
@@ -799,7 +827,7 @@ module RobotRaconteur
       when ArrayTypes::ARRAY
         data = unpack_namedarray_data(el, entry)
         check_array_length(data.size / layout.count, ti)
-        NamedArrayArray.new(entry.value_class, data.reshape(data.size / layout.count, layout.count))
+        NamedArrayArray.new(entry.value_class, layout.rows(data))
       else
         l = nested(el, DT::NAMEDARRAY_MULTIDIMARRAY)
         raise NullValueException, "null namedarray multidimarray" if l.nil?
@@ -840,7 +868,7 @@ module RobotRaconteur
       n = data.size / layout.count
       raise DataTypeException, "namedarray multidimarray dims do not match array length" unless dims.reduce(1, :*) == n
 
-      NamedArrayArray.new(entry.value_class, data.reshape(n, layout.count), dims)
+      NamedArrayArray.new(entry.value_class, layout.rows(data), dims)
     end
 
     # ---------------------------------------------------------------------
@@ -929,8 +957,7 @@ module RobotRaconteur
         l = N.rrrb_element_nested(el)
         entry = ctx.resolve(l.TypeName)
         data = unpack_namedarray_list_data(l, entry)
-        n = data.size / entry.namedarray_layout.count
-        VarValue.new(NamedArrayArray.new(entry.value_class, data.reshape(n, entry.namedarray_layout.count)),
+        VarValue.new(NamedArrayArray.new(entry.value_class, entry.namedarray_layout.rows(data)),
                      "#{l.TypeName}[]")
       when DT::NAMEDARRAY_MULTIDIMARRAY
         l = N.rrrb_element_nested(el)

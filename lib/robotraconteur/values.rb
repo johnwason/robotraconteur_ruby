@@ -125,6 +125,17 @@ module RobotRaconteur
       Pack.numeric_binary(data, @type)
     end
 
+    # Flat data as an [n, count] array of rows (Numo cannot reshape empty arrays)
+    def rows(data)
+      n = data.size / @count
+      n.zero? ? zeros(0) : data.reshape(n, @count)
+    end
+
+    # Data as a flat array
+    def flat(data)
+      data.size.zero? ? numo_class.zeros(0) : data.reshape(data.size)
+    end
+
     # Flat Numo data (length count) for a namedarray value
     def value_data(v, entry)
       case v
@@ -150,7 +161,7 @@ module RobotRaconteur
       case v
       when NamedArrayArray
         check_type(v, entry)
-        v.data.reshape(v.data.size)
+        flat(v.data)
       when NamedArrayValue
         check_type(v, entry)
         v.to_numo
@@ -158,7 +169,7 @@ module RobotRaconteur
         a = numo_class.cast(v)
         raise DataTypeException, "namedarray data must be a multiple of #{@count} elements" unless (a.size % @count).zero?
 
-        a.reshape(a.size)
+        flat(a)
       when Array
         return numo_class.zeros(0) if v.empty?
 
@@ -393,13 +404,18 @@ module RobotRaconteur
       return nil unless t.namedtype?
 
       ne = entry.service.context.resolve(t)
+      # fields of pods cannot be null: variable length arrays start empty
+      in_pod = entry.kind == :pod
       case ne.kind
       when :enum then 0
-      when :pod then default_named(t) { ne.value_class.new }
+      when :pod
+        return [] if in_pod && t.array_var_length
+
+        default_named(t) { ne.value_class.new }
       when :namedarray
         nc = ne.value_class
         if t.array_type == ArrayTypes::NONE then nc.zeros
-        elsif t.array_var_length then nil
+        elsif t.array_var_length then in_pod ? NamedArrayArray.zeros(nc, 0) : nil
         elsif t.multidim? then NamedArrayArray.zeros(nc, t.array_length.dup)
         else NamedArrayArray.zeros(nc, t.element_count)
         end
