@@ -82,6 +82,21 @@ int32_t rrrb_element_number(const boost::intrusive_ptr<RobotRaconteur::MessageEl
     return n;
 }
 
+// Copies the bytes of str into the existing array a (memory reads fill a
+// buffer the core allocated). str must have exactly the array's byte size.
+void rrrb_array_copy_from_binary(const boost::intrusive_ptr<RobotRaconteur::RRBaseArray>& a, VALUE str)
+{
+    if (!a)
+        throw RobotRaconteur::NullValueException("null array");
+    if (!RB_TYPE_P(str, T_STRING))
+        throw RobotRaconteur::DataTypeException("expected a binary String");
+    size_t n = a->size() * a->ElementSize();
+    if (static_cast<size_t>(RSTRING_LEN(str)) != n)
+        throw RobotRaconteur::DataTypeException("array data has the wrong size");
+    if (n > 0)
+        memcpy(a->void_ptr(), RSTRING_PTR(str), n);
+}
+
 // The element's data (for calls taking MessageElementData)
 boost::intrusive_ptr<RobotRaconteur::MessageElementData> rrrb_element_data(
     const boost::intrusive_ptr<RobotRaconteur::MessageElement>& el)

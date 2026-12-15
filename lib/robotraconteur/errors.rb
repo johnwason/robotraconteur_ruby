@@ -48,13 +48,14 @@ module RobotRaconteur
 
   # Ruby exceptions raised by service code map to these Robot Raconteur errors
   # when they are sent to a client (anything else is UnknownError).
+  # (StopIteration is an IndexError and KeyError an IndexError, so they come first.)
   RUBY_ERROR_CODES = [
+    [StopIteration, ErrorCode::StopIteration, "RobotRaconteur.StopIteration"],
     [ArgumentError, ErrorCode::InvalidArgument, "RobotRaconteur.InvalidArgument"],
     [KeyError, ErrorCode::KeyNotFound, "RobotRaconteur.KeyNotFound"],
     [IndexError, ErrorCode::OutOfRange, "RobotRaconteur.OutOfRange"],
     [RangeError, ErrorCode::OutOfRange, "RobotRaconteur.OutOfRange"],
     [NotImplementedError, ErrorCode::NotImplementedError, "RobotRaconteur.NotImplementedError"],
-    [StopIteration, ErrorCode::StopIteration, "RobotRaconteur.StopIteration"],
     [TypeError, ErrorCode::DataTypeError, "RobotRaconteur.DataTypeError"]
   ].freeze
 

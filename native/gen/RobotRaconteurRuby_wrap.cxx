@@ -13057,6 +13057,21 @@ int32_t rrrb_element_number(const boost::intrusive_ptr<RobotRaconteur::MessageEl
     return n;
 }
 
+// Copies the bytes of str into the existing array a (memory reads fill a
+// buffer the core allocated). str must have exactly the array's byte size.
+void rrrb_array_copy_from_binary(const boost::intrusive_ptr<RobotRaconteur::RRBaseArray>& a, VALUE str)
+{
+    if (!a)
+        throw RobotRaconteur::NullValueException("null array");
+    if (!RB_TYPE_P(str, T_STRING))
+        throw RobotRaconteur::DataTypeException("expected a binary String");
+    size_t n = a->size() * a->ElementSize();
+    if (static_cast<size_t>(RSTRING_LEN(str)) != n)
+        throw RobotRaconteur::DataTypeException("array data has the wrong size");
+    if (n > 0)
+        memcpy(a->void_ptr(), RSTRING_PTR(str), n);
+}
+
 // The element's data (for calls taking MessageElementData)
 boost::intrusive_ptr<RobotRaconteur::MessageElementData> rrrb_element_data(
     const boost::intrusive_ptr<RobotRaconteur::MessageElement>& el)
@@ -98604,6 +98619,54 @@ _wrap_rrrb_element_number(int argc, VALUE *argv, VALUE self) {
   }
   vresult = SWIG_From_int(static_cast< int >(result));
   return vresult;
+fail:
+  return Qnil;
+}
+
+
+SWIGINTERN VALUE
+_wrap_rrrb_array_copy_from_binary(int argc, VALUE *argv, VALUE self) {
+  boost::intrusive_ptr< RobotRaconteur::RRBaseArray > *arg1 = 0 ;
+  VALUE arg2 = (VALUE) 0 ;
+  void *argp1 ;
+  int res1 = 0 ;
+  boost::intrusive_ptr< RobotRaconteur::RRBaseArray > tempnull1 ;
+  boost::intrusive_ptr< RobotRaconteur::RRBaseArray > temp1 ;
+  swig_ruby_owntype newmem1 ;
+  
+  if ((argc < 2) || (argc > 2)) {
+    rb_raise(rb_eArgError, "wrong # of arguments(%d for 2)",argc); SWIG_fail;
+  }
+  
+  
+  newmem1.datafree = 0; newmem1.own = 0;
+  res1 = SWIG_ConvertPtrAndOwn(argv[0], &argp1, SWIGTYPE_p_boost__shared_ptrT_RobotRaconteur__RRBaseArray_t,  0 , &newmem1);
+  if (!SWIG_IsOK(res1)) {
+    SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "boost::intrusive_ptr< RobotRaconteur::RRBaseArray > const &","rrrb_array_copy_from_binary", 1, argv[0] ));
+  }
+  if (argp1) {
+    temp1 = boost::intrusive_ptr<  RobotRaconteur::RRBaseArray >(reinterpret_cast< boost::shared_ptr< RobotRaconteur::RRBaseArray >* >(argp1)->get(),true);
+    if (newmem1.own & SWIG_CAST_NEW_MEMORY) delete reinterpret_cast< boost::shared_ptr< RobotRaconteur::RRBaseArray >* >(argp1);
+    arg1 = &temp1;
+  }
+  else {
+    arg1 = &tempnull1;
+  }
+  
+  arg2 = argv[1];
+  {
+    VALUE rrrb_exc = Qnil;
+    {
+      rrrb::CallError rrrb_err;
+      try {
+        rrrb_array_copy_from_binary((boost::intrusive_ptr< RobotRaconteur::RRBaseArray > const &)*arg1,arg2);
+      }
+      RRRB_CATCH_INTO(rrrb_err)
+      if (rrrb_err.pending) rrrb_exc = rrrb::error_info_to_ruby(rrrb_err.info);
+    }
+    if (!NIL_P(rrrb_exc)) rb_exc_raise(rrrb_exc);
+  }
+  return Qnil;
 fail:
   return Qnil;
 }
@@ -187561,6 +187624,7 @@ SWIGEXPORT void Init_robotraconteur_native(void) {
   rb_define_module_function(mNative, "rrrb_new_nested_element", VALUEFUNC(_wrap_rrrb_new_nested_element), -1);
   rb_define_module_function(mNative, "rrrb_new_numbered_nested_element", VALUEFUNC(_wrap_rrrb_new_numbered_nested_element), -1);
   rb_define_module_function(mNative, "rrrb_element_number", VALUEFUNC(_wrap_rrrb_element_number), -1);
+  rb_define_module_function(mNative, "rrrb_array_copy_from_binary", VALUEFUNC(_wrap_rrrb_array_copy_from_binary), -1);
   rb_define_module_function(mNative, "rrrb_element_data", VALUEFUNC(_wrap_rrrb_element_data), -1);
   rb_define_module_function(mNative, "rrrb_element_binary", VALUEFUNC(_wrap_rrrb_element_binary), -1);
   rb_define_module_function(mNative, "rrrb_element_nested", VALUEFUNC(_wrap_rrrb_element_nested), -1);
