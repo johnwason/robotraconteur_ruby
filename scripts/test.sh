@@ -7,6 +7,7 @@ cd "$(dirname "$0")/.."
 PREFIX=${RR_RUBY_PREFIX:-build/install}
 export RUBYLIB="$PWD/lib:$PWD/$PREFIX/lib/ruby${RUBYLIB:+:$RUBYLIB}"
 export RR_TEST_BIN=${RR_TEST_BIN:-$PWD/build/rr/test/out_reldebug/bin}
+export RR_SOURCE_DIR=${RR_SOURCE_DIR:-$(cd .. && pwd)/robotraconteur}
 
 targets=("$@")
 [ ${#targets[@]} -eq 0 ] && targets=(test/unit test/loopback test/interop test/crosscheck)
