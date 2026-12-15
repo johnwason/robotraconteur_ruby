@@ -63,6 +63,16 @@ boost::intrusive_ptr<RobotRaconteur::MessageElement> rrrb_new_nested_element(
         name, RobotRaconteur::CreateMessageElementNestedElementList(type, type_name, elements));
 }
 
+boost::intrusive_ptr<RobotRaconteur::MessageElement> rrrb_new_numbered_nested_element(
+    int32_t number, RobotRaconteur::DataTypes type, const std::string& type_name,
+    const std::vector<boost::intrusive_ptr<RobotRaconteur::MessageElement> >& elements)
+{
+    boost::intrusive_ptr<RobotRaconteur::MessageElement> el = RobotRaconteur::CreateMessageElement(
+        "", RobotRaconteur::CreateMessageElementNestedElementList(type, type_name, elements));
+    RobotRaconteur::MessageElement_SetElementNumber(el, number);
+    return el;
+}
+
 // Number of a numbered element (list, int32 map and array entries).
 int32_t rrrb_element_number(const boost::intrusive_ptr<RobotRaconteur::MessageElement>& el)
 {

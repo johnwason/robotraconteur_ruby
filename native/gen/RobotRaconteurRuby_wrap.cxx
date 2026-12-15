@@ -3469,6 +3469,350 @@ struct timeval rb_time_timeval(VALUE);
 #endif
 
 
+namespace swig {
+  template <class Type>
+  struct noconst_traits {
+    typedef Type noconst_type;
+  };
+
+  template <class Type>
+  struct noconst_traits<const Type> {
+    typedef Type noconst_type;
+  };
+
+  /*
+    type categories
+  */
+  struct pointer_category { };
+  struct value_category { };
+
+  /*
+    General traits that provides type_name and type_info
+  */
+  template <class Type> struct traits { };
+
+  template <class Type>
+  inline const char* type_name() {
+    return traits<typename noconst_traits<Type >::noconst_type >::type_name();
+  }
+
+  template <class Type> struct traits_info {
+    static swig_type_info *type_query(std::string name) {
+      name += " *";
+      return SWIG_TypeQuery(name.c_str());
+    }
+    static swig_type_info *type_info() {
+      static swig_type_info *info = type_query(type_name<Type>());
+      return info;
+    }
+  };
+
+  /*
+    Partial specialization for pointers (traits_info)
+  */
+  template <class Type> struct traits_info<Type *> {
+    static swig_type_info *type_query(std::string name) {
+      name += " *";
+      return SWIG_TypeQuery(name.c_str());
+    }
+    static swig_type_info *type_info() {
+      static swig_type_info *info = type_query(type_name<Type>());
+      return info;
+    }
+  };
+
+  template <class Type>
+  inline swig_type_info *type_info() {
+    return traits_info<Type>::type_info();
+  }
+
+  /*
+    Partial specialization for pointers (traits)
+  */
+  template <class Type> struct traits <Type *> {
+    typedef pointer_category category;
+    static std::string make_ptr_name(const char* name) {
+      std::string ptrname = name;
+      ptrname += " *";
+      return ptrname;
+    }
+    static const char* type_name() {
+      static std::string name = make_ptr_name(swig::type_name<Type>());
+      return name.c_str();
+    }
+  };
+
+  template <class Type, class Category>
+  struct traits_as { };
+
+  template <class Type, class Category>
+  struct traits_check { };
+
+}
+
+
+namespace swig {
+  template <class Type> struct traits_asptr;
+  template <class Type> struct traits_asval;
+  struct pointer_category;
+  template <class Type, class Category> struct traits_as;
+  template <class Type> struct traits_from;
+  template <class Type> struct traits_from_ptr;
+  template <class Type> struct noconst_traits;
+  template <class Type> swig_type_info* type_info();
+  template <class Type> const char* type_name();
+  template <class Type> VALUE from(const Type& val);
+}
+
+
+
+namespace swig {  
+  /*
+    Traits that provides the from method
+  */
+  template <class Type> struct traits_from_ptr {
+    static VALUE from(Type *val, int owner = 0) {
+      return SWIG_NewPointerObj(val, type_info<Type>(), owner);
+    }
+  };
+
+  template <class Type> struct traits_from {
+    static VALUE from(const Type& val) {
+      return traits_from_ptr<Type>::from(new Type(val), 1);
+    }
+  };
+
+  template <class Type> struct traits_from<Type *> {
+    static VALUE from(Type* val) {
+      return traits_from_ptr<Type>::from(val, 0);
+    }
+  };
+
+  template <class Type> struct traits_from<const Type *> {
+    static VALUE from(const Type* val) {
+      return traits_from_ptr<Type>::from(const_cast<Type*>(val), 0);
+    }
+  };
+
+
+  template <class Type>
+  inline VALUE from(const Type& val) {
+    return traits_from<Type>::from(val);
+  }
+
+  template <class Type>
+  inline VALUE from_ptr(Type* val, int owner) {
+    return traits_from_ptr<Type>::from(val, owner);
+  }
+
+  /*
+    Traits that provides the asval/as/check method
+  */
+  template <class Type>
+  struct traits_asptr {   
+    static int asptr(VALUE obj, Type **val) {
+      Type *p = 0;
+      swig_type_info *descriptor = type_info<Type>();
+      int res = descriptor ? SWIG_ConvertPtr(obj, (void **)&p, descriptor, 0) : SWIG_ERROR;
+      if (SWIG_IsOK(res)) {
+	if (val) *val = p;
+      }
+      return res;
+    }
+  }; 
+
+  template <class Type>
+  inline int asptr(VALUE obj, Type **vptr) {
+    return traits_asptr<Type>::asptr(obj, vptr);
+  }
+
+  template <class Type> 
+  struct traits_asval {
+    static int asval(VALUE obj, Type *val) {
+      if (val) {
+	Type *p = 0;
+	int res = traits_asptr<Type>::asptr(obj, &p);
+	if (!SWIG_IsOK(res)) return res;	
+	if (p) {
+	  typedef typename noconst_traits<Type>::noconst_type noconst_type;
+	  *(const_cast<noconst_type*>(val)) = *p;
+	  if (SWIG_IsNewObj(res)){
+	    delete p;
+	    res = SWIG_DelNewMask(res);
+	  }
+	  return res;
+	} else {
+	  return SWIG_ERROR;
+	}
+      } else {
+	return traits_asptr<Type>::asptr(obj, (Type **)(0));
+      }
+    }
+  };
+
+  template <class Type> struct traits_asval<Type*> {
+    static int asval(VALUE obj, Type **val) {
+      if (val) {
+        typedef typename noconst_traits<Type>::noconst_type noconst_type;
+        noconst_type *p = 0;
+        int res = traits_asptr<noconst_type>::asptr(obj,  &p);
+        if (SWIG_IsOK(res)) {
+          *(const_cast<noconst_type**>(val)) = p;
+	}
+	return res;
+      } else {
+	return traits_asptr<Type>::asptr(obj, (Type **)(0));
+      }
+    }
+  };
+  
+  template <class Type>
+  inline int asval(VALUE obj, Type *val) {
+    return traits_asval<Type>::asval(obj, val);
+  }
+
+  template <class Type> 
+  struct traits_as<Type, value_category> {
+    static Type as(VALUE obj) {
+      Type v;
+      int res = asval(obj, &v);
+      if (!SWIG_IsOK(res)) {
+	VALUE lastErr = rb_gv_get("$!");
+	if (lastErr == Qnil) {
+	  SWIG_Error(SWIG_TypeError,  swig::type_name<Type>());
+	}
+        throw std::invalid_argument("bad type");
+      }
+      return v;
+    }
+  };
+
+  template <class Type> 
+  struct traits_as<Type, pointer_category> {
+    static Type as(VALUE obj) {
+      Type *v = 0;      
+      int res = traits_asptr<Type>::asptr(obj, &v);
+      if (SWIG_IsOK(res) && v) {
+	if (SWIG_IsNewObj(res)) {
+	  Type r(*v);
+	  delete v;
+	  return r;
+	} else {
+	  return *v;
+	}
+      } else {
+	VALUE lastErr = rb_gv_get("$!");
+	if (lastErr == Qnil) {
+	  SWIG_Error(SWIG_TypeError,  swig::type_name<Type>());
+	}
+        throw std::invalid_argument("bad type");
+      }
+    }
+  };
+
+  template <class Type> 
+  struct traits_as<Type*, pointer_category> {
+    static Type* as(VALUE obj) {
+      Type *v = 0;      
+      int res = traits_asptr<Type>::asptr(obj, &v);
+      if (SWIG_IsOK(res)) {
+	return v;
+      } else {
+	VALUE lastErr = rb_gv_get("$!");
+	if (lastErr == Qnil) {
+	  SWIG_Error(SWIG_TypeError,  swig::type_name<Type>());
+	}
+        throw std::invalid_argument("bad type");
+      }
+    }
+  };
+
+  template <class Type>
+  inline Type as(VALUE obj) {
+    return traits_as< Type, typename traits< Type >::category >::as(obj);
+  }
+
+  template <class Type> 
+  struct traits_check<Type, value_category> {
+    static bool check(VALUE obj) {
+      int res = asval(obj, (Type *)(0));
+      return SWIG_IsOK(res) ? true : false;
+    }
+  };
+
+  template <class Type> 
+  struct traits_check<Type, pointer_category> {
+    static bool check(VALUE obj) {
+      int res = asptr(obj, (Type **)(0));
+      return SWIG_IsOK(res) ? true : false;
+    }
+  };
+
+  template <class Type>
+  inline bool check(VALUE obj) {
+    return traits_check<Type, typename traits<Type>::category>::check(obj);
+  }
+}
+
+
+template<class T> struct SWIG_intrusive_deleter {
+    void operator()(T *p) {
+        if (p) 
+          intrusive_ptr_release(p);
+    }
+};
+
+
+
+namespace swig {
+  template <class T> swig_type_info* rrrb_intrusive_shared_type() {
+    static swig_type_info* info = 0;
+    if (!info) {
+      std::string n = swig::type_name<boost::intrusive_ptr<T> >();
+      std::string::size_type p = n.find("intrusive_ptr");
+      if (p != std::string::npos) n.replace(p, 13, "shared_ptr");
+      n += " *";
+      info = SWIG_TypeQuery(n.c_str());
+    }
+    return info;
+  }
+
+  template <class T> struct traits_from<boost::intrusive_ptr<T> > {
+    static VALUE from(const boost::intrusive_ptr<T>& v) {
+      swig_type_info* ti = rrrb_intrusive_shared_type<T>();
+      if (!ti) rb_raise(rb_eTypeError, "no SWIG type for %s", swig::type_name<boost::intrusive_ptr<T> >());
+      boost::shared_ptr<T>* sp = 0;
+      if (v) {
+        intrusive_ptr_add_ref(v.get());
+        sp = new boost::shared_ptr<T>(v.get(), SWIG_intrusive_deleter<T>());
+      }
+      return SWIG_NewPointerObj(SWIG_as_voidptr(sp), ti, SWIG_POINTER_OWN);
+    }
+  };
+
+  template <class T> struct traits_asptr<boost::intrusive_ptr<T> > {
+    static int asptr(VALUE obj, boost::intrusive_ptr<T>** val) {
+      swig_type_info* ti = rrrb_intrusive_shared_type<T>();
+      if (!ti) return SWIG_ERROR;
+      if (NIL_P(obj)) {
+        if (val) *val = new boost::intrusive_ptr<T>();
+        return SWIG_NEWOBJ;
+      }
+      void* argp = 0;
+      swig_ruby_owntype newmem;
+      newmem.datafree = 0;
+      newmem.own = 0;
+      int res = SWIG_ConvertPtrAndOwn(obj, &argp, ti, 0, &newmem);
+      if (!SWIG_IsOK(res)) return res;
+      boost::shared_ptr<T>* sp = reinterpret_cast<boost::shared_ptr<T>*>(argp);
+      if (val) *val = new boost::intrusive_ptr<T>(sp ? sp->get() : 0, true);
+      if (newmem.own & SWIG_CAST_NEW_MEMORY) delete sp;
+      return val ? SWIG_NEWOBJ : SWIG_OK;
+    }
+  };
+}
+
+
 #include "rrrb_support.h"
 
 
@@ -3988,292 +4332,6 @@ SWIG_AsVal_std_string (VALUE obj, std::string *val)
     return res;
   }
   return SWIG_ERROR;
-}
-
-
-namespace swig {
-  template <class Type>
-  struct noconst_traits {
-    typedef Type noconst_type;
-  };
-
-  template <class Type>
-  struct noconst_traits<const Type> {
-    typedef Type noconst_type;
-  };
-
-  /*
-    type categories
-  */
-  struct pointer_category { };
-  struct value_category { };
-
-  /*
-    General traits that provides type_name and type_info
-  */
-  template <class Type> struct traits { };
-
-  template <class Type>
-  inline const char* type_name() {
-    return traits<typename noconst_traits<Type >::noconst_type >::type_name();
-  }
-
-  template <class Type> struct traits_info {
-    static swig_type_info *type_query(std::string name) {
-      name += " *";
-      return SWIG_TypeQuery(name.c_str());
-    }
-    static swig_type_info *type_info() {
-      static swig_type_info *info = type_query(type_name<Type>());
-      return info;
-    }
-  };
-
-  /*
-    Partial specialization for pointers (traits_info)
-  */
-  template <class Type> struct traits_info<Type *> {
-    static swig_type_info *type_query(std::string name) {
-      name += " *";
-      return SWIG_TypeQuery(name.c_str());
-    }
-    static swig_type_info *type_info() {
-      static swig_type_info *info = type_query(type_name<Type>());
-      return info;
-    }
-  };
-
-  template <class Type>
-  inline swig_type_info *type_info() {
-    return traits_info<Type>::type_info();
-  }
-
-  /*
-    Partial specialization for pointers (traits)
-  */
-  template <class Type> struct traits <Type *> {
-    typedef pointer_category category;
-    static std::string make_ptr_name(const char* name) {
-      std::string ptrname = name;
-      ptrname += " *";
-      return ptrname;
-    }
-    static const char* type_name() {
-      static std::string name = make_ptr_name(swig::type_name<Type>());
-      return name.c_str();
-    }
-  };
-
-  template <class Type, class Category>
-  struct traits_as { };
-
-  template <class Type, class Category>
-  struct traits_check { };
-
-}
-
-
-namespace swig {
-  template <class Type> struct traits_asptr;
-  template <class Type> struct traits_asval;
-  struct pointer_category;
-  template <class Type, class Category> struct traits_as;
-  template <class Type> struct traits_from;
-  template <class Type> struct traits_from_ptr;
-  template <class Type> struct noconst_traits;
-  template <class Type> swig_type_info* type_info();
-  template <class Type> const char* type_name();
-  template <class Type> VALUE from(const Type& val);
-}
-
-
-
-namespace swig {  
-  /*
-    Traits that provides the from method
-  */
-  template <class Type> struct traits_from_ptr {
-    static VALUE from(Type *val, int owner = 0) {
-      return SWIG_NewPointerObj(val, type_info<Type>(), owner);
-    }
-  };
-
-  template <class Type> struct traits_from {
-    static VALUE from(const Type& val) {
-      return traits_from_ptr<Type>::from(new Type(val), 1);
-    }
-  };
-
-  template <class Type> struct traits_from<Type *> {
-    static VALUE from(Type* val) {
-      return traits_from_ptr<Type>::from(val, 0);
-    }
-  };
-
-  template <class Type> struct traits_from<const Type *> {
-    static VALUE from(const Type* val) {
-      return traits_from_ptr<Type>::from(const_cast<Type*>(val), 0);
-    }
-  };
-
-
-  template <class Type>
-  inline VALUE from(const Type& val) {
-    return traits_from<Type>::from(val);
-  }
-
-  template <class Type>
-  inline VALUE from_ptr(Type* val, int owner) {
-    return traits_from_ptr<Type>::from(val, owner);
-  }
-
-  /*
-    Traits that provides the asval/as/check method
-  */
-  template <class Type>
-  struct traits_asptr {   
-    static int asptr(VALUE obj, Type **val) {
-      Type *p = 0;
-      swig_type_info *descriptor = type_info<Type>();
-      int res = descriptor ? SWIG_ConvertPtr(obj, (void **)&p, descriptor, 0) : SWIG_ERROR;
-      if (SWIG_IsOK(res)) {
-	if (val) *val = p;
-      }
-      return res;
-    }
-  }; 
-
-  template <class Type>
-  inline int asptr(VALUE obj, Type **vptr) {
-    return traits_asptr<Type>::asptr(obj, vptr);
-  }
-
-  template <class Type> 
-  struct traits_asval {
-    static int asval(VALUE obj, Type *val) {
-      if (val) {
-	Type *p = 0;
-	int res = traits_asptr<Type>::asptr(obj, &p);
-	if (!SWIG_IsOK(res)) return res;	
-	if (p) {
-	  typedef typename noconst_traits<Type>::noconst_type noconst_type;
-	  *(const_cast<noconst_type*>(val)) = *p;
-	  if (SWIG_IsNewObj(res)){
-	    delete p;
-	    res = SWIG_DelNewMask(res);
-	  }
-	  return res;
-	} else {
-	  return SWIG_ERROR;
-	}
-      } else {
-	return traits_asptr<Type>::asptr(obj, (Type **)(0));
-      }
-    }
-  };
-
-  template <class Type> struct traits_asval<Type*> {
-    static int asval(VALUE obj, Type **val) {
-      if (val) {
-        typedef typename noconst_traits<Type>::noconst_type noconst_type;
-        noconst_type *p = 0;
-        int res = traits_asptr<noconst_type>::asptr(obj,  &p);
-        if (SWIG_IsOK(res)) {
-          *(const_cast<noconst_type**>(val)) = p;
-	}
-	return res;
-      } else {
-	return traits_asptr<Type>::asptr(obj, (Type **)(0));
-      }
-    }
-  };
-  
-  template <class Type>
-  inline int asval(VALUE obj, Type *val) {
-    return traits_asval<Type>::asval(obj, val);
-  }
-
-  template <class Type> 
-  struct traits_as<Type, value_category> {
-    static Type as(VALUE obj) {
-      Type v;
-      int res = asval(obj, &v);
-      if (!SWIG_IsOK(res)) {
-	VALUE lastErr = rb_gv_get("$!");
-	if (lastErr == Qnil) {
-	  SWIG_Error(SWIG_TypeError,  swig::type_name<Type>());
-	}
-        throw std::invalid_argument("bad type");
-      }
-      return v;
-    }
-  };
-
-  template <class Type> 
-  struct traits_as<Type, pointer_category> {
-    static Type as(VALUE obj) {
-      Type *v = 0;      
-      int res = traits_asptr<Type>::asptr(obj, &v);
-      if (SWIG_IsOK(res) && v) {
-	if (SWIG_IsNewObj(res)) {
-	  Type r(*v);
-	  delete v;
-	  return r;
-	} else {
-	  return *v;
-	}
-      } else {
-	VALUE lastErr = rb_gv_get("$!");
-	if (lastErr == Qnil) {
-	  SWIG_Error(SWIG_TypeError,  swig::type_name<Type>());
-	}
-        throw std::invalid_argument("bad type");
-      }
-    }
-  };
-
-  template <class Type> 
-  struct traits_as<Type*, pointer_category> {
-    static Type* as(VALUE obj) {
-      Type *v = 0;      
-      int res = traits_asptr<Type>::asptr(obj, &v);
-      if (SWIG_IsOK(res)) {
-	return v;
-      } else {
-	VALUE lastErr = rb_gv_get("$!");
-	if (lastErr == Qnil) {
-	  SWIG_Error(SWIG_TypeError,  swig::type_name<Type>());
-	}
-        throw std::invalid_argument("bad type");
-      }
-    }
-  };
-
-  template <class Type>
-  inline Type as(VALUE obj) {
-    return traits_as< Type, typename traits< Type >::category >::as(obj);
-  }
-
-  template <class Type> 
-  struct traits_check<Type, value_category> {
-    static bool check(VALUE obj) {
-      int res = asval(obj, (Type *)(0));
-      return SWIG_IsOK(res) ? true : false;
-    }
-  };
-
-  template <class Type> 
-  struct traits_check<Type, pointer_category> {
-    static bool check(VALUE obj) {
-      int res = asptr(obj, (Type **)(0));
-      return SWIG_IsOK(res) ? true : false;
-    }
-  };
-
-  template <class Type>
-  inline bool check(VALUE obj) {
-    return traits_check<Type, typename traits<Type>::category>::check(obj);
-  }
 }
 
 
@@ -8074,14 +8132,6 @@ SWIGINTERN void std_map_Sl_std_string_Sc_std_string_Sg__erase__SWIG_2(std::map< 
 			return SWIG_From_std_string(m.str().to_string());
 		}
 	
-
-template<class T> struct SWIG_intrusive_deleter {
-    void operator()(T *p) {
-        if (p) 
-          intrusive_ptr_release(p);
-    }
-};
-
 
   namespace swig {
     template <>  struct traits< RobotRaconteur::ServicePathSegment > {
@@ -12861,6 +12911,16 @@ boost::intrusive_ptr<RobotRaconteur::MessageElement> rrrb_new_nested_element(
 {
     return RobotRaconteur::CreateMessageElement(
         name, RobotRaconteur::CreateMessageElementNestedElementList(type, type_name, elements));
+}
+
+boost::intrusive_ptr<RobotRaconteur::MessageElement> rrrb_new_numbered_nested_element(
+    int32_t number, RobotRaconteur::DataTypes type, const std::string& type_name,
+    const std::vector<boost::intrusive_ptr<RobotRaconteur::MessageElement> >& elements)
+{
+    boost::intrusive_ptr<RobotRaconteur::MessageElement> el = RobotRaconteur::CreateMessageElement(
+        "", RobotRaconteur::CreateMessageElementNestedElementList(type, type_name, elements));
+    RobotRaconteur::MessageElement_SetElementNumber(el, number);
+    return el;
 }
 
 // Number of a numbered element (list, int32 map and array entries).
@@ -98250,6 +98310,88 @@ _wrap_rrrb_new_nested_element(int argc, VALUE *argv, VALUE self) {
   return vresult;
 fail:
   if (SWIG_IsNewObj(res1)) delete arg1;
+  if (SWIG_IsNewObj(res3)) delete arg3;
+  if (SWIG_IsNewObj(res4)) delete arg4;
+  return Qnil;
+}
+
+
+SWIGINTERN VALUE
+_wrap_rrrb_new_numbered_nested_element(int argc, VALUE *argv, VALUE self) {
+  int32_t arg1 ;
+  RobotRaconteur::DataTypes arg2 ;
+  std::string *arg3 = 0 ;
+  std::vector< boost::intrusive_ptr< RobotRaconteur::MessageElement >,std::allocator< boost::intrusive_ptr< RobotRaconteur::MessageElement > > > *arg4 = 0 ;
+  int val1 ;
+  int ecode1 = 0 ;
+  int val2 ;
+  int ecode2 = 0 ;
+  int res3 = SWIG_OLDOBJ ;
+  int res4 = SWIG_OLDOBJ ;
+  boost::shared_ptr< RobotRaconteur::MessageElement > *smartresult = 0 ;
+  boost::intrusive_ptr< RobotRaconteur::MessageElement > result;
+  VALUE vresult = Qnil;
+  
+  if ((argc < 4) || (argc > 4)) {
+    rb_raise(rb_eArgError, "wrong # of arguments(%d for 4)",argc); SWIG_fail;
+  }
+  ecode1 = SWIG_AsVal_int(argv[0], &val1);
+  if (!SWIG_IsOK(ecode1)) {
+    SWIG_exception_fail(SWIG_ArgError(ecode1), Ruby_Format_TypeError( "", "int32_t","rrrb_new_numbered_nested_element", 1, argv[0] ));
+  } 
+  arg1 = static_cast< int32_t >(val1);
+  ecode2 = SWIG_AsVal_int(argv[1], &val2);
+  if (!SWIG_IsOK(ecode2)) {
+    SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "RobotRaconteur::DataTypes","rrrb_new_numbered_nested_element", 2, argv[1] ));
+  } 
+  arg2 = static_cast< RobotRaconteur::DataTypes >(val2);
+  {
+    std::string *ptr = (std::string *)0;
+    res3 = SWIG_AsPtr_std_string(argv[2], &ptr);
+    if (!SWIG_IsOK(res3)) {
+      SWIG_exception_fail(SWIG_ArgError(res3), Ruby_Format_TypeError( "", "std::string const &","rrrb_new_numbered_nested_element", 3, argv[2] )); 
+    }
+    if (!ptr) {
+      SWIG_exception_fail(SWIG_ValueError, Ruby_Format_TypeError("invalid null reference ", "std::string const &","rrrb_new_numbered_nested_element", 3, argv[2])); 
+    }
+    arg3 = ptr;
+  }
+  {
+    std::vector< boost::intrusive_ptr< RobotRaconteur::MessageElement >,std::allocator< boost::intrusive_ptr< RobotRaconteur::MessageElement > > > *ptr = (std::vector< boost::intrusive_ptr< RobotRaconteur::MessageElement >,std::allocator< boost::intrusive_ptr< RobotRaconteur::MessageElement > > > *)0;
+    res4 = swig::asptr(argv[3], &ptr);
+    if (!SWIG_IsOK(res4)) {
+      SWIG_exception_fail(SWIG_ArgError(res4), Ruby_Format_TypeError( "", "std::vector< boost::intrusive_ptr< RobotRaconteur::MessageElement >,std::allocator< boost::intrusive_ptr< RobotRaconteur::MessageElement > > > const &","rrrb_new_numbered_nested_element", 4, argv[3] )); 
+    }
+    if (!ptr) {
+      SWIG_exception_fail(SWIG_ValueError, Ruby_Format_TypeError("invalid null reference ", "std::vector< boost::intrusive_ptr< RobotRaconteur::MessageElement >,std::allocator< boost::intrusive_ptr< RobotRaconteur::MessageElement > > > const &","rrrb_new_numbered_nested_element", 4, argv[3])); 
+    }
+    arg4 = ptr;
+  }
+  {
+    VALUE rrrb_exc = Qnil;
+    {
+      rrrb::CallError rrrb_err;
+      try {
+        result = rrrb_new_numbered_nested_element(arg1,arg2,(std::string const &)*arg3,(std::vector< boost::intrusive_ptr< RobotRaconteur::MessageElement >,std::allocator< boost::intrusive_ptr< RobotRaconteur::MessageElement > > > const &)*arg4);
+      }
+      RRRB_CATCH_INTO(rrrb_err)
+      if (rrrb_err.pending) rrrb_exc = rrrb::error_info_to_ruby(rrrb_err.info);
+    }
+    if (!NIL_P(rrrb_exc)) rb_exc_raise(rrrb_exc);
+  }
+  
+  
+  if(*(&result)) {
+    intrusive_ptr_add_ref((&result)->get());
+    smartresult = new boost::shared_ptr<  RobotRaconteur::MessageElement >((&result)->get(),SWIG_intrusive_deleter<  RobotRaconteur::MessageElement >());
+  }
+  
+  vresult = SWIG_NewPointerObj(SWIG_as_voidptr(smartresult), SWIGTYPE_p_boost__shared_ptrT_RobotRaconteur__MessageElement_t, SWIG_POINTER_OWN);
+  
+  if (SWIG_IsNewObj(res3)) delete arg3;
+  if (SWIG_IsNewObj(res4)) delete arg4;
+  return vresult;
+fail:
   if (SWIG_IsNewObj(res3)) delete arg3;
   if (SWIG_IsNewObj(res4)) delete arg4;
   return Qnil;
@@ -187199,6 +187341,7 @@ SWIGEXPORT void Init_robotraconteur_native(void) {
   rb_define_module_function(mNative, "rrrb_new_numbered_element", VALUEFUNC(_wrap_rrrb_new_numbered_element), -1);
   rb_define_module_function(mNative, "rrrb_new_array_element", VALUEFUNC(_wrap_rrrb_new_array_element), -1);
   rb_define_module_function(mNative, "rrrb_new_nested_element", VALUEFUNC(_wrap_rrrb_new_nested_element), -1);
+  rb_define_module_function(mNative, "rrrb_new_numbered_nested_element", VALUEFUNC(_wrap_rrrb_new_numbered_nested_element), -1);
   rb_define_module_function(mNative, "rrrb_element_number", VALUEFUNC(_wrap_rrrb_element_number), -1);
   rb_define_module_function(mNative, "rrrb_element_binary", VALUEFUNC(_wrap_rrrb_element_binary), -1);
   rb_define_module_function(mNative, "rrrb_element_nested", VALUEFUNC(_wrap_rrrb_element_nested), -1);

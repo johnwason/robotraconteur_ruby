@@ -13,3 +13,16 @@ require "robotraconteur/version"
 require "robotraconteur/native"
 require "robotraconteur/errors"
 require "robotraconteur/types"
+require "robotraconteur/pack"
+require "robotraconteur/values"
+
+module RobotRaconteur
+  @node_type_context_mutex = Mutex.new
+
+  # TypeContext of the node's own registered service types
+  def self.node_type_context
+    @node_type_context_mutex.synchronize do
+      @node_type_context ||= TypeContext.new(Native::RobotRaconteurNode._get_s)
+    end
+  end
+end

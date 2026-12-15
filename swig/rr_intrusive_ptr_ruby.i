@@ -203,3 +203,59 @@ if ($owner) {
 %template() SWIG_INTRUSIVE_PTR_QNAMESPACE::intrusive_ptr< CONST TYPE >;
 
 %enddef
+
+// Element conversion for std::vector/std::map of intrusive_ptr (used by
+// %template containers, e.g. vectorptr_messageelement): an element is
+// exposed to Ruby as the shared_ptr wrapper of the pointee, as the typemaps
+// above do. The SWIG type of the shared_ptr is looked up from the
+// intrusive_ptr's type name, so this works for every %rr_intrusive_ptr type.
+%fragment("RRRB_IntrusiveTraits", "header", fragment="StdTraits", fragment="SWIG_intrusive_deleter") {
+#include <string>
+namespace swig {
+  template <class T> swig_type_info* rrrb_intrusive_shared_type() {
+    static swig_type_info* info = 0;
+    if (!info) {
+      std::string n = swig::type_name<boost::intrusive_ptr<T> >();
+      std::string::size_type p = n.find("intrusive_ptr");
+      if (p != std::string::npos) n.replace(p, 13, "shared_ptr");
+      n += " *";
+      info = SWIG_TypeQuery(n.c_str());
+    }
+    return info;
+  }
+
+  template <class T> struct traits_from<boost::intrusive_ptr<T> > {
+    static VALUE from(const boost::intrusive_ptr<T>& v) {
+      swig_type_info* ti = rrrb_intrusive_shared_type<T>();
+      if (!ti) rb_raise(rb_eTypeError, "no SWIG type for %s", swig::type_name<boost::intrusive_ptr<T> >());
+      boost::shared_ptr<T>* sp = 0;
+      if (v) {
+        intrusive_ptr_add_ref(v.get());
+        sp = new boost::shared_ptr<T>(v.get(), SWIG_intrusive_deleter<T>());
+      }
+      return SWIG_NewPointerObj(SWIG_as_voidptr(sp), ti, SWIG_POINTER_OWN);
+    }
+  };
+
+  template <class T> struct traits_asptr<boost::intrusive_ptr<T> > {
+    static int asptr(VALUE obj, boost::intrusive_ptr<T>** val) {
+      swig_type_info* ti = rrrb_intrusive_shared_type<T>();
+      if (!ti) return SWIG_ERROR;
+      if (NIL_P(obj)) {
+        if (val) *val = new boost::intrusive_ptr<T>();
+        return SWIG_NEWOBJ;
+      }
+      void* argp = 0;
+      swig_ruby_owntype newmem;
+      newmem.datafree = 0;
+      newmem.own = 0;
+      int res = SWIG_ConvertPtrAndOwn(obj, &argp, ti, 0, &newmem);
+      if (!SWIG_IsOK(res)) return res;
+      boost::shared_ptr<T>* sp = reinterpret_cast<boost::shared_ptr<T>*>(argp);
+      if (val) *val = new boost::intrusive_ptr<T>(sp ? sp->get() : 0, true);
+      if (newmem.own & SWIG_CAST_NEW_MEMORY) delete sp;
+      return val ? SWIG_NEWOBJ : SWIG_OK;
+    }
+  };
+}
+}

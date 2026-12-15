@@ -37,6 +37,7 @@ using namespace std;
 %include "typemaps.i"
 
 %include "rr_intrusive_ptr_ruby.i"
+%fragment("RRRB_IntrusiveTraits");
 %define %rr_intrusive_ptr( TYPE )
 %intrusive_ptr( TYPE )
 %enddef
