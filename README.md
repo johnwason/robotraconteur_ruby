@@ -145,7 +145,7 @@ Timeouts are in seconds, and times are Ruby `Time` objects.
 ### Also provided
 
 - **Member types:** pipes and wires, with `PipeBroadcaster`, `WireBroadcaster`, `WireUnicastReceiver` and `BroadcastDownsampler`, plus memories and generators.
-- **Objects:** object locks, monitor locks, `ServerContext` and `ServerEndpoint`.
+- **Objects:** object locks, `ServerContext` and `ServerEndpoint`, and monitor locks. A service object accepts monitor locks only if it defines `rr_monitor_enter(timeout)` and `rr_monitor_exit`, for example by delegating to a `ServiceMonitorLock`, as in the Python and C++ bindings.
 - **Subscriptions:** by URL and by type, with filters, wire/pipe/sub-object subscriptions, `ServiceInfo2Subscription` and `ServiceSubscriptionManager`.
 - **Discovery:** `find_service_by_type` and `find_node_by_id`/`find_node_by_name`.
 - **Security:** `PasswordFileUserAuthenticator`, Ruby authenticators and `ServiceSecurityPolicy`.
