@@ -1,0 +1,27 @@
+# syntax=docker/dockerfile:1
+# Dev/build image for the Robot Raconteur Ruby bindings (Linux x86_64).
+# Builds run in this image with --network=none; only building the image
+# itself needs the network (apt packages and the numo-narray gem).
+FROM docker.io/library/ubuntu:24.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN rm -f /etc/apt/apt.conf.d/docker-clean \
+ && echo 'Binary::apt::APT::Keep-Downloaded-Packages "true";' > /etc/apt/apt.conf.d/keep-cache
+
+RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
+    --mount=type=cache,target=/var/lib/apt/lists,sharing=locked \
+    apt-get update \
+ && apt-get install -y --no-install-recommends \
+      cmake ninja-build g++ ccache swig curl ca-certificates \
+      libboost-all-dev libssl-dev libdbus-1-dev libbluetooth-dev libusb-1.0-0-dev \
+      libgtest-dev git make python3 binutils file pkg-config gdb \
+      ruby-full ruby-dev ruby-minitest rake
+
+# Numo::NArray (numerics, the Ruby counterpart of numpy). Installed system wide.
+ARG NUMO_GEM=numo-narray
+RUN gem install --no-document "$NUMO_GEM"
+
+ENV CCACHE_DIR=/cache/ccache
+
+WORKDIR /work/robotraconteur_ruby
