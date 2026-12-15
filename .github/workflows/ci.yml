@@ -1,0 +1,107 @@
+name: CI
+
+on:
+  push:
+  workflow_dispatch:
+
+# The jobs only read the repository. Actions are pinned to commit SHAs
+# (version in the comment).
+permissions:
+  contents: read
+
+env:
+  # Robot Raconteur core: the commit the SWIG wrapper is generated from
+  # (the default of scripts/build_native.sh)
+  RR_REPO: robotraconteur/robotraconteur
+  RR_REF: 778095fa97dbe6418866d57290de7b2f32e00ccc
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          path: robotraconteur_ruby
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          repository: ${{ env.RR_REPO }}
+          ref: ${{ env.RR_REF }}
+          path: robotraconteur
+      - name: Restore dev image
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ runner.temp }}/rr-ruby-dev.tar
+          key: rr-ruby-dev-${{ hashFiles('robotraconteur_ruby/docker/Dockerfile.dev') }}
+      - name: Load or build dev image
+        run: |
+          if [ -f "${{ runner.temp }}/rr-ruby-dev.tar" ]; then
+            podman load -i "${{ runner.temp }}/rr-ruby-dev.tar"
+          else
+            robotraconteur_ruby/scripts/podman.sh image
+            podman save -o "${{ runner.temp }}/rr-ruby-dev.tar" localhost/rr-ruby-dev:latest
+          fi
+      - name: Restore build caches
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ runner.temp }}/rr-ruby-cache
+          key: rr-ruby-cache-${{ env.RR_REF }}-${{ github.sha }}
+          restore-keys: |
+            rr-ruby-cache-${{ env.RR_REF }}-
+            rr-ruby-cache-
+      - name: Build
+        env:
+          RRRB_CACHE_DIR: ${{ runner.temp }}/rr-ruby-cache
+          RR_SRC_DIR: ${{ github.workspace }}/robotraconteur
+          JOBS: "4"
+          # also the C++ test server and clients of the interop/crosscheck tests
+          RR_TESTING: "ON"
+        run: robotraconteur_ruby/scripts/podman.sh build
+      - name: Test (no network)
+        env:
+          RRRB_CACHE_DIR: ${{ runner.temp }}/rr-ruby-cache
+          RR_SRC_DIR: ${{ github.workspace }}/robotraconteur
+        run: robotraconteur_ruby/scripts/podman.sh test
+      - name: Check committed SWIG sources are up to date
+        env:
+          RRRB_CACHE_DIR: ${{ runner.temp }}/rr-ruby-cache
+          RR_SRC_DIR: ${{ github.workspace }}/robotraconteur
+        run: |
+          robotraconteur_ruby/scripts/podman.sh regen
+          git -C robotraconteur_ruby diff --exit-code --stat -- native lib/robotraconteur/errors_gen.rb \
+            || { echo "::error::committed SWIG sources are out of date: run scripts/podman.sh regen"; exit 1; }
+
+  # The user build from the README on a plain runner: scripts/build_native.sh,
+  # then the gem, installed against that build, running the example.
+  linux-user-build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          path: robotraconteur_ruby
+      - name: apt
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential cmake ninja-build git ruby-full ruby-dev \
+            libboost-all-dev libssl-dev libdbus-1-dev libbluetooth-dev libusb-1.0-0-dev
+          sudo gem install --no-document numo-narray minitest
+      - name: Build and install the native extension
+        # No RR_SRC: the script fetches its default core commit, as for a user
+        env:
+          JOBS: "4"
+        run: |
+          grep -q "RR_GIT_REF:-${{ env.RR_REF }}" robotraconteur_ruby/scripts/build_native.sh \
+            || { echo "::error::build_native.sh default core differs from RR_REF"; exit 1; }
+          robotraconteur_ruby/scripts/build_native.sh "$HOME/rr-ruby"
+      - name: Build and install the gem, run the example
+        run: |
+          cd robotraconteur_ruby
+          gem build robotraconteur.gemspec
+          export GEM_HOME=$HOME/gems
+          RR_RUBY_PREFIX=$HOME/rr-ruby gem install --local ./robotraconteur-*.gem
+          cd "$RUNNER_TEMP"
+          ruby -e 'require "robotraconteur"; puts RobotRaconteur::RRN.robot_raconteur_version'
+          ruby -I "$GITHUB_WORKSPACE/robotraconteur_ruby/test" \
+            "$GITHUB_WORKSPACE/robotraconteur_ruby/test/examples/test_reynard.rb"

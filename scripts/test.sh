@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Runs the Ruby tests against the extension built by scripts/build.sh.
-#   scripts/test.sh [test files or dirs...]   (default: test/unit test/loopback test/interop test/crosscheck)
+#   scripts/test.sh [test files or dirs...]   (default: test/unit test/loopback test/interop test/crosscheck test/examples)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -10,7 +10,7 @@ export RR_TEST_BIN=${RR_TEST_BIN:-$PWD/build/rr/test/out_reldebug/bin}
 export RR_SOURCE_DIR=${RR_SOURCE_DIR:-$(cd .. && pwd)/robotraconteur}
 
 targets=("$@")
-[ ${#targets[@]} -eq 0 ] && targets=(test/unit test/loopback test/interop test/crosscheck)
+[ ${#targets[@]} -eq 0 ] && targets=(test/unit test/loopback test/interop test/crosscheck test/examples)
 
 files=()
 for t in "${targets[@]}"; do
