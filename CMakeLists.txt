@@ -41,14 +41,17 @@ rrrb_rbconfig(RRRB_RUBY_DLEXT DLEXT)
 rrrb_rbconfig(RRRB_RUBY_VERSION ruby_version)
 message(STATUS "Ruby ${RRRB_RUBY_VERSION}: ${RRRB_RUBY_HDRDIR}")
 
-# The C++ wrapper depends on the data model: int64_t is long on LP64
-# (Linux, macOS) and long long on LLP64 (Windows).
-include(CheckTypeSize)
-check_type_size("long" RRRB_SIZEOF_LONG)
-if(RRRB_SIZEOF_LONG EQUAL 8)
-    set(RRRB_DATA_MODEL lp64)
+# The C++ wrapper depends on the type of int64_t: long on Linux (LP64), long
+# long on macOS (LP64, but int64_t is long long) and Windows (LLP64).
+include(CheckCXXSourceCompiles)
+check_cxx_source_compiles("#include <cstdint>
+#include <type_traits>
+static_assert(std::is_same<std::int64_t, long>::value, \"\");
+int main() { return 0; }" RRRB_INT64_IS_LONG)
+if(RRRB_INT64_IS_LONG)
+    set(RRRB_DATA_MODEL int64_long)
 else()
-    set(RRRB_DATA_MODEL llp64)
+    set(RRRB_DATA_MODEL int64_longlong)
 endif()
 set(RRRB_WRAP_DIR "${CMAKE_SOURCE_DIR}/native/gen/${RRRB_DATA_MODEL}")
 set(RRRB_WRAP_CXX "${RRRB_WRAP_DIR}/RobotRaconteurRuby_wrap.cxx")

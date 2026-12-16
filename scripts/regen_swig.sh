@@ -5,8 +5,8 @@
 #   scripts/podman.sh regen      (RR_SRC_DIR selects the core checkout)
 #
 # Writes:
-#   native/gen/lp64/RobotRaconteurRuby_wrap.cxx, .h    C++ side, int64_t is long (Linux, macOS)
-#   native/gen/llp64/RobotRaconteurRuby_wrap.cxx, .h   C++ side, int64_t is long long (Windows)
+#   native/gen/int64_long/RobotRaconteurRuby_wrap.cxx, .h       C++ side, int64_t is long (Linux)
+#   native/gen/int64_longlong/RobotRaconteurRuby_wrap.cxx, .h   C++ side, int64_t is long long (macOS, Windows)
 #   lib/robotraconteur/errors_gen.rb             error classes from the core headers
 # CI runs this and fails if the result differs from what is committed.
 set -euo pipefail
@@ -15,12 +15,12 @@ RR_SRC=${RR_SRC:-/work/robotraconteur}
 cd "$RB_DIR"
 T=$(mktemp -d)
 trap 'rm -rf "$T"' EXIT
-rm -rf native/gen && mkdir -p native/gen/lp64 native/gen/llp64
+rm -rf native/gen && mkdir -p native/gen/int64_long native/gen/int64_longlong
 
-for model in lp64 llp64; do
+for model in int64_long int64_longlong; do
   mkdir -p "$T/$model"
   wordsize=""
-  [ "$model" = lp64 ] && wordsize=-DSWIGWORDSIZE64
+  [ "$model" = int64_long ] && wordsize=-DSWIGWORDSIZE64
   swig -ruby -c++ -initname robotraconteur_native $wordsize \
     -Iswig -I"$RR_SRC/SWIG" -I"$RR_SRC/RobotRaconteurCore/include" \
     -outdir "$T/$model" -o "$T/$model/RobotRaconteurRuby_wrap.cxx" \
