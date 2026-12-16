@@ -21,8 +21,9 @@ definitions, so there is no code generator. Services are plain Ruby objects.
 Numeric arrays are [Numo](https://github.com/ruby-numo/numo-narray) arrays,
 just as the Python bindings use numpy.
 
-Version 0.1.0, for Robot Raconteur 1.3 and later. Supported platform: Linux
-x86_64 (see [Known limits](#known-limits)). The core is linked statically into
+Version 0.1.0, for Robot Raconteur 1.3 and later. Platforms built and tested in
+CI: Linux x86_64, macOS (Apple silicon, Homebrew) and Windows x64 (MSYS2 UCRT64,
+the toolchain of RubyInstaller); see [Known limits](#known-limits). The core is linked statically into
 the extension.
 
 ## Layout
@@ -52,6 +53,27 @@ sudo apt-get install build-essential cmake ninja-build git ruby-full ruby-dev \
   libboost-all-dev libssl-dev libdbus-1-dev libbluetooth-dev libusb-1.0-0-dev
 gem install numo-narray
 ```
+
+On macOS (Homebrew), point the build at Homebrew's OpenSSL and Boost:
+
+```bash
+brew install boost openssl@3 ruby ninja
+export PATH="$(brew --prefix ruby)/bin:$PATH"
+gem install numo-narray
+PREFIX_PATH="$(brew --prefix openssl@3);$(brew --prefix boost)" scripts/build_native.sh ~/rr-ruby
+```
+
+On Windows, use an MSYS2 UCRT64 shell (also what RubyInstaller's devkit
+provides). The Windows build needs no OpenSSL, D-Bus, libusb or BlueZ. GCC 15
+defaults to C23, which numo-narray's C code is not, so build it as C17:
+
+```bash
+pacman -S git make mingw-w64-ucrt-x86_64-{gcc,cmake,ninja,boost,ruby}
+gem install numo-narray -- --with-cflags=-std=gnu17
+scripts/build_native.sh ~/rr-ruby
+```
+
+On Windows, set `RUBYLIB` with `;` and Windows paths (`cygpath -m`).
 
 ### Into a prefix
 
@@ -191,8 +213,10 @@ discovery.
 
 ## Known limits
 
-- **Platform:** Linux x86_64 only for now. Windows and macOS need build work
-  in `build_native.sh` and `extconf.rb`.
+- **Platforms:** Linux x86_64, macOS and Windows x64 (MinGW-w64 UCRT64 Ruby, as
+  RubyInstaller and MSYS2 ship). MSVC-built Ruby is not supported. The interop
+  and crosscheck tests against the C++ test programs run on Linux only; macOS
+  and Windows CI runs the unit, loopback and example tests.
 - **Byte order:** little-endian hosts only. Numeric arrays are copied as raw
   bytes in the wire's little-endian order.
 - **Interrupting calls:** a blocking call (a function call, or a wait on a
