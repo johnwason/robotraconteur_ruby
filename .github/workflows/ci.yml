@@ -139,7 +139,9 @@ jobs:
       - name: Ruby gems
         run: |
           ruby -v
-          gem install --no-document numo-narray minitest
+          # numo-narray's C is not valid C23, the default of GCC 15
+          gem install --no-document numo-narray -- --with-cflags=-std=gnu17
+          gem install --no-document minitest
       - name: Build and install the native extension
         run: |
           RR_SRC=$(cygpath -u "$GITHUB_WORKSPACE")/robotraconteur JOBS=4 \
