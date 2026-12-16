@@ -81,13 +81,13 @@ RR_SRC=$(cd "$RR_SRC" && pwd)
 echo "build_native: core $RR_SRC ($(git -C "$RR_SRC" describe --tags --always 2>/dev/null || echo unknown)) -> $PREFIX"
 
 if [ "${SKIP_CORE:-0}" != 1 ]; then
-  cmake -S "$RR_SRC" -B "$CORE_BUILD_DIR" "${GEN[@]}" \
+  cmake -S "$RR_SRC" -B "$CORE_BUILD_DIR" ${GEN[@]+"${GEN[@]}"} \
     -DCMAKE_BUILD_TYPE="$BUILD_TYPE" -DCMAKE_INSTALL_PREFIX="$PREFIX" ${PREFIX_PATH:+"-DCMAKE_PREFIX_PATH=$PREFIX_PATH"} \
     -DBUILD_SHARED_LIBS=OFF -DCMAKE_POSITION_INDEPENDENT_CODE=ON \
     -DBUILD_GEN=OFF -DBUILD_TESTING=OFF -DBUILD_DOCUMENTATION=OFF \
-    "${EXTRA[@]}" "${CORE_EXTRA[@]}"
+    ${EXTRA[@]+"${EXTRA[@]}"} ${CORE_EXTRA[@]+"${CORE_EXTRA[@]}"}
   if [ ${#TARGETS[@]} -gt 0 ]; then
-    cmake --build "$CORE_BUILD_DIR" -j "$JOBS" --target "${TARGETS[@]}"
+    cmake --build "$CORE_BUILD_DIR" -j "$JOBS" --target ${TARGETS[@]+"${TARGETS[@]}"}
   else
     cmake --build "$CORE_BUILD_DIR" -j "$JOBS"
   fi
@@ -95,9 +95,9 @@ if [ "${SKIP_CORE:-0}" != 1 ]; then
   cmake --install "$CORE_BUILD_DIR" --component Unspecified > /dev/null
 fi
 
-cmake -S "$RB_DIR" -B "$BUILD_DIR/ruby" "${GEN[@]}" \
+cmake -S "$RB_DIR" -B "$BUILD_DIR/ruby" ${GEN[@]+"${GEN[@]}"} \
   -DCMAKE_BUILD_TYPE="$BUILD_TYPE" -DCMAKE_INSTALL_PREFIX="$PREFIX" "-DCMAKE_PREFIX_PATH=$PREFIX${PREFIX_PATH:+;$PREFIX_PATH}" \
-  -DRR_SOURCE_DIR="$RR_SRC" ${RUBY_EXECUTABLE:+"-DRUBY_EXECUTABLE=$RUBY_EXECUTABLE"} "${EXTRA[@]}"
+  -DRR_SOURCE_DIR="$RR_SRC" ${RUBY_EXECUTABLE:+"-DRUBY_EXECUTABLE=$RUBY_EXECUTABLE"} ${EXTRA[@]+"${EXTRA[@]}"}
 cmake --build "$BUILD_DIR/ruby" -j "$JOBS"
 cmake --install "$BUILD_DIR/ruby"
 
