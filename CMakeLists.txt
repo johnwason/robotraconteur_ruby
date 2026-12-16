@@ -41,7 +41,16 @@ rrrb_rbconfig(RRRB_RUBY_DLEXT DLEXT)
 rrrb_rbconfig(RRRB_RUBY_VERSION ruby_version)
 message(STATUS "Ruby ${RRRB_RUBY_VERSION}: ${RRRB_RUBY_HDRDIR}")
 
-set(RRRB_WRAP_DIR "${CMAKE_SOURCE_DIR}/native/gen")
+# The C++ wrapper depends on the data model: int64_t is long on LP64
+# (Linux, macOS) and long long on LLP64 (Windows).
+include(CheckTypeSize)
+check_type_size("long" RRRB_SIZEOF_LONG)
+if(RRRB_SIZEOF_LONG EQUAL 8)
+    set(RRRB_DATA_MODEL lp64)
+else()
+    set(RRRB_DATA_MODEL llp64)
+endif()
+set(RRRB_WRAP_DIR "${CMAKE_SOURCE_DIR}/native/gen/${RRRB_DATA_MODEL}")
 set(RRRB_WRAP_CXX "${RRRB_WRAP_DIR}/RobotRaconteurRuby_wrap.cxx")
 
 add_library(robotraconteur_native MODULE "${RRRB_WRAP_CXX}" "${RR_SOURCE_DIR}/SWIG/RobotRaconteurWrapped.cpp")
@@ -57,6 +66,15 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
     # Ruby symbols resolve from the loading process. Keep the static core's
     # symbols private so other extensions linking another core cannot clash.
     target_link_options(robotraconteur_native PRIVATE "-Wl,--exclude-libs,ALL")
+elseif(WIN32)
+    # Windows extensions link the Ruby DLL's import library (RubyInstaller /
+    # MSYS2: libdir/libx64-ucrt-rubyNNN.dll.a). Boost and the C++ runtime are static.
+    rrrb_rbconfig(RRRB_RUBY_LIBDIR libdir)
+    rrrb_rbconfig(RRRB_RUBY_LIBRUBY LIBRUBY)
+    target_link_libraries(robotraconteur_native PRIVATE "${RRRB_RUBY_LIBDIR}/${RRRB_RUBY_LIBRUBY}")
+    if(MINGW)
+        target_link_options(robotraconteur_native PRIVATE -static-libgcc -static-libstdc++)
+    endif()
 elseif(APPLE)
     target_link_options(robotraconteur_native PRIVATE "-undefined" "dynamic_lookup")
 endif()

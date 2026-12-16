@@ -15,7 +15,7 @@ Gem::Specification.new do |s|
   s.required_ruby_version = ">= 3.0"
   s.metadata = { "rubygems_mfa_required" => "true" }
 
-  s.files = Dir["lib/**/*.rb", "ext/**/extconf.rb", "swig/*", "native/gen/*", "cmake/*", "CMakeLists.txt",
+  s.files = Dir["lib/**/*.rb", "ext/**/extconf.rb", "swig/*", "native/gen/**/*", "cmake/*", "CMakeLists.txt",
                 "scripts/build_native.sh", "examples/**/*", "README.md", "LICENSE.txt"]
   s.require_paths = ["lib"]
   s.extensions = ["ext/robotraconteur/extconf.rb"]

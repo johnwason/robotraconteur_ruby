@@ -5,9 +5,13 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 PREFIX=${RR_RUBY_PREFIX:-build/install}
-export RUBYLIB="$PWD/lib:$PWD/$PREFIX/lib/ruby${RUBYLIB:+:$RUBYLIB}"
-export RR_TEST_BIN=${RR_TEST_BIN:-$PWD/build/rr/test/out_reldebug/bin}
-export RR_SOURCE_DIR=${RR_SOURCE_DIR:-$(cd .. && pwd)/robotraconteur}
+case "$PREFIX" in /*|[A-Za-z]:*) ;; *) PREFIX=$PWD/$PREFIX ;; esac
+# Windows (MSYS2): Ruby is a native program, so give it Windows paths and ';'
+native_path() { if command -v cygpath > /dev/null; then cygpath -m "$1"; else echo "$1"; fi; }
+SEP=$(ruby -e 'print File::PATH_SEPARATOR')
+export RUBYLIB="$(native_path "$PWD/lib")$SEP$(native_path "$PREFIX/lib/ruby")${RUBYLIB:+$SEP$RUBYLIB}"
+export RR_TEST_BIN=$(native_path "${RR_TEST_BIN:-$PWD/build/rr/test/out_reldebug/bin}")
+export RR_SOURCE_DIR=$(native_path "${RR_SOURCE_DIR:-$(cd .. && pwd)/robotraconteur}")
 
 targets=("$@")
 [ ${#targets[@]} -eq 0 ] && targets=(test/unit test/loopback test/interop test/crosscheck test/examples)

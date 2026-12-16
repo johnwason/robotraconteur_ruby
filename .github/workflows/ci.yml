@@ -105,3 +105,96 @@ jobs:
           ruby -e 'require "robotraconteur"; puts RobotRaconteur::RRN.robot_raconteur_version'
           ruby -I "$GITHUB_WORKSPACE/robotraconteur_ruby/test" \
             "$GITHUB_WORKSPACE/robotraconteur_ruby/test/examples/test_reynard.rb"
+
+  # Windows user build: MSYS2 UCRT64 (the toolchain of RubyInstaller), the core
+  # built by scripts/build_native.sh with static Boost, then the gem and tests.
+  windows-user-build:
+    runs-on: windows-2022
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          path: robotraconteur_ruby
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          repository: ${{ env.RR_REPO }}
+          ref: ${{ env.RR_REF }}
+          path: robotraconteur
+      - uses: msys2/setup-msys2@3c51bf698df1e37b2261f53cb67797b97761185c # v2.34.0
+        with:
+          msystem: UCRT64
+          update: true
+          install: >-
+            git
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-cmake
+            mingw-w64-ucrt-x86_64-ninja
+            mingw-w64-ucrt-x86_64-boost
+            mingw-w64-ucrt-x86_64-ruby
+      - name: Ruby gems
+        run: |
+          ruby -v
+          gem install --no-document numo-narray minitest
+      - name: Build and install the native extension
+        run: |
+          RR_SRC=$(cygpath -u "$GITHUB_WORKSPACE")/robotraconteur JOBS=4 \
+            robotraconteur_ruby/scripts/build_native.sh "$HOME/rr-ruby"
+      - name: Test (unit, loopback, example)
+        working-directory: robotraconteur_ruby
+        run: |
+          RR_RUBY_PREFIX=$HOME/rr-ruby RR_SOURCE_DIR=$(cygpath -u "$GITHUB_WORKSPACE")/robotraconteur \
+            scripts/test.sh test/unit test/loopback test/examples
+      - name: Build and install the gem, run the example
+        working-directory: robotraconteur_ruby
+        run: |
+          gem build robotraconteur.gemspec
+          RR_RUBY_PREFIX=$HOME/rr-ruby gem install --local ./robotraconteur-*.gem
+          cd "$RUNNER_TEMP"
+          ruby -e 'require "robotraconteur"; puts RobotRaconteur::RRN.robot_raconteur_version'
+
+  # macOS user build (Apple silicon): Homebrew dependencies, scripts/build_native.sh,
+  # then the gem and tests.
+  macos-user-build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          path: robotraconteur_ruby
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          repository: ${{ env.RR_REPO }}
+          ref: ${{ env.RR_REF }}
+          path: robotraconteur
+      - name: Homebrew
+        run: |
+          brew install boost openssl@3 ruby ninja
+          RUBY_BIN=$(brew --prefix ruby)/bin
+          echo "$RUBY_BIN" >> "$GITHUB_PATH"
+          echo "$("$RUBY_BIN/gem" environment gemdir)/bin" >> "$GITHUB_PATH"
+      - name: Ruby gems
+        run: |
+          ruby -v
+          gem install --no-document numo-narray minitest
+      - name: Build and install the native extension
+        run: |
+          RR_SRC=$GITHUB_WORKSPACE/robotraconteur JOBS=4 \
+            PREFIX_PATH="$(brew --prefix openssl@3);$(brew --prefix boost)" \
+            robotraconteur_ruby/scripts/build_native.sh "$HOME/rr-ruby"
+      - name: Test (unit, loopback, example)
+        working-directory: robotraconteur_ruby
+        run: |
+          RR_RUBY_PREFIX=$HOME/rr-ruby RR_SOURCE_DIR=$GITHUB_WORKSPACE/robotraconteur \
+            scripts/test.sh test/unit test/loopback test/examples
+      - name: Build and install the gem, run the example
+        working-directory: robotraconteur_ruby
+        run: |
+          gem build robotraconteur.gemspec
+          RR_RUBY_PREFIX=$HOME/rr-ruby gem install --local ./robotraconteur-*.gem
+          cd "$RUNNER_TEMP"
+          ruby -e 'require "robotraconteur"; puts RobotRaconteur::RRN.robot_raconteur_version'

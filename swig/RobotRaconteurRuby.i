@@ -16,6 +16,20 @@
 #pragma SWIG nowarn=473
 #pragma SWIG nowarn=801
 
+// Windows (MinGW Ruby): ruby.h pulls in ruby/win32.h, which redefines socket
+// and file functions (send, close, connect, ...) as macros. Include the core,
+// with Boost.Asio and Winsock, before SWIG's runtime includes ruby.h.
+%begin %{
+#if defined(_WIN32)
+#include <RobotRaconteur.h>
+#include "RobotRaconteurWrapped.h"
+#include <RobotRaconteur/RobotRaconteurServiceIndex_stubskel.h>
+#include <boost/lexical_cast.hpp>
+#include <boost/foreach.hpp>
+#include <boost/atomic.hpp>
+#endif
+%}
+
 %{
 #include <RobotRaconteur.h>
 #include "RobotRaconteurWrapped.h"

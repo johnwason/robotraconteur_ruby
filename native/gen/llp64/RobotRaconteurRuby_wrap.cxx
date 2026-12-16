@@ -6,6 +6,16 @@
  * the SWIG interface file instead.
  * ----------------------------------------------------------------------------- */
 
+#if defined(_WIN32)
+#include <RobotRaconteur.h>
+#include "RobotRaconteurWrapped.h"
+#include <RobotRaconteur/RobotRaconteurServiceIndex_stubskel.h>
+#include <boost/lexical_cast.hpp>
+#include <boost/foreach.hpp>
+#include <boost/atomic.hpp>
+#endif
+
+
 
 #define SWIG_VERSION 0x040200
 #define SWIGRUBY
@@ -2464,7 +2474,7 @@ namespace Swig {
 #define SWIGTYPE_p_difference_type swig_types[247]
 #define SWIGTYPE_p_int swig_types[248]
 #define SWIGTYPE_p_key_type swig_types[249]
-#define SWIGTYPE_p_long swig_types[250]
+#define SWIGTYPE_p_long_long swig_types[250]
 #define SWIGTYPE_p_mapped_type swig_types[251]
 #define SWIGTYPE_p_p_void swig_types[252]
 #define SWIGTYPE_p_short swig_types[253]
@@ -2499,7 +2509,7 @@ namespace Swig {
 #define SWIGTYPE_p_std__allocatorT_std__string_t swig_types[282]
 #define SWIGTYPE_p_std__allocatorT_unsigned_char_t swig_types[283]
 #define SWIGTYPE_p_std__allocatorT_unsigned_int_t swig_types[284]
-#define SWIGTYPE_p_std__allocatorT_unsigned_long_t swig_types[285]
+#define SWIGTYPE_p_std__allocatorT_unsigned_long_long_t swig_types[285]
 #define SWIGTYPE_p_std__lessT_RobotRaconteur__ServiceSubscriptionClientID_t swig_types[286]
 #define SWIGTYPE_p_std__lessT_std__string_t swig_types[287]
 #define SWIGTYPE_p_std__mapT_RobotRaconteur__ServiceSubscriptionClientID_RobotRaconteur__ServiceInfo2Wrapped_t swig_types[288]
@@ -2549,7 +2559,7 @@ namespace Swig {
 #define SWIGTYPE_p_swig__Iterator swig_types[332]
 #define SWIGTYPE_p_unsigned_char swig_types[333]
 #define SWIGTYPE_p_unsigned_int swig_types[334]
-#define SWIGTYPE_p_unsigned_long swig_types[335]
+#define SWIGTYPE_p_unsigned_long_long swig_types[335]
 #define SWIGTYPE_p_unsigned_short swig_types[336]
 #define SWIGTYPE_p_value_type swig_types[337]
 #define SWIGTYPE_p_void swig_types[338]
@@ -3435,13 +3445,6 @@ SWIG_From_ptrdiff_t  (ptrdiff_t value)
 
 
 #include <stdint.h>		// Use the C99 official header
-
-
-#if !defined(SWIG_NO_WORDSIZE64_CHECK)
-#if (__WORDSIZE == 32) || (LONG_MAX == INT_MAX)
-# error "SWIG generated code is invalid on this 32-bit architecture, please regenerate without defining SWIGWORDSIZE64 or define SWIGWORDSIZE32"
-#endif
-#endif
 
 
 #ifdef __cplusplus
@@ -7402,41 +7405,41 @@ SWIGINTERN std::vector< unsigned char >::iterator std_vector_Sl_uint8_t_Sg__inse
 SWIGINTERN void std_vector_Sl_uint8_t_Sg__insert__SWIG_2(std::vector< uint8_t > *self,std::vector< unsigned char >::iterator pos,std::vector< unsigned char >::size_type n,std::vector< unsigned char >::value_type const &x){ self->insert(pos, n, x); }
 
 namespace swig {
-  template <> struct traits< unsigned long > {
+  template <> struct traits< unsigned long long > {
     typedef value_category category;
-    static const char* type_name() { return"unsigned long"; }
+    static const char* type_name() { return"unsigned long long"; }
   };
-  template <>  struct traits_asval< unsigned long > {
-    typedef unsigned long value_type;
+  template <>  struct traits_asval< unsigned long long > {
+    typedef unsigned long long value_type;
     static int asval(VALUE obj, value_type *val) {
-      return SWIG_AsVal_unsigned_SS_long (obj, val);
+      return SWIG_AsVal_unsigned_SS_long_SS_long (obj, val);
     }
   };
-  template <>  struct traits_from< unsigned long > {
-    typedef unsigned long value_type;
+  template <>  struct traits_from< unsigned long long > {
+    typedef unsigned long long value_type;
     static VALUE from(const value_type& val) {
-      return SWIG_From_unsigned_SS_long  (val);
+      return SWIG_From_unsigned_SS_long_SS_long  (val);
     }
   };
 }
 
 
       namespace swig {
-	template <>  struct traits<std::vector< unsigned long, std::allocator< unsigned long > > > {
+	template <>  struct traits<std::vector< unsigned long long, std::allocator< unsigned long long > > > {
 	  typedef pointer_category category;
 	  static const char* type_name() {
-	    return "std::vector<" "unsigned long" "," "std::allocator< unsigned long >" " >";
+	    return "std::vector<" "unsigned long long" "," "std::allocator< unsigned long long >" " >";
 	  }
 	};
       }
     
-SWIGINTERN std::vector< unsigned long,std::allocator< unsigned long > > *std_vector_Sl_uint64_t_Sg__dup(std::vector< uint64_t > *self){
-      return new std::vector< unsigned long,std::allocator< unsigned long > >(*self);
+SWIGINTERN std::vector< unsigned long long,std::allocator< unsigned long long > > *std_vector_Sl_uint64_t_Sg__dup(std::vector< uint64_t > *self){
+      return new std::vector< unsigned long long,std::allocator< unsigned long long > >(*self);
     }
 SWIGINTERN VALUE std_vector_Sl_uint64_t_Sg__inspect(std::vector< uint64_t > *self){
-      std::vector< unsigned long,std::allocator< unsigned long > >::const_iterator i = self->begin();
-      std::vector< unsigned long,std::allocator< unsigned long > >::const_iterator e = self->end();
-      const char *type_name = swig::type_name< std::vector< unsigned long,std::allocator< unsigned long > > >();
+      std::vector< unsigned long long,std::allocator< unsigned long long > >::const_iterator i = self->begin();
+      std::vector< unsigned long long,std::allocator< unsigned long long > >::const_iterator e = self->end();
+      const char *type_name = swig::type_name< std::vector< unsigned long long,std::allocator< unsigned long long > > >();
       VALUE str = rb_str_new2(type_name);
       str = rb_str_cat2( str, " [" );
       bool comma = false;
@@ -7444,7 +7447,7 @@ SWIGINTERN VALUE std_vector_Sl_uint64_t_Sg__inspect(std::vector< uint64_t > *sel
       for ( ; i != e; ++i, comma = true )
 	{
 	  if (comma) str = rb_str_cat2( str, "," );
-	  tmp = swig::from< std::vector< unsigned long,std::allocator< unsigned long > >::value_type >( *i );
+	  tmp = swig::from< std::vector< unsigned long long,std::allocator< unsigned long long > >::value_type >( *i );
 	  tmp = rb_inspect( tmp );
 	  str = rb_str_buf_append( str, tmp );
 	}
@@ -7452,133 +7455,133 @@ SWIGINTERN VALUE std_vector_Sl_uint64_t_Sg__inspect(std::vector< uint64_t > *sel
       return str;
     }
 SWIGINTERN VALUE std_vector_Sl_uint64_t_Sg__to_a(std::vector< uint64_t > *self){
-      std::vector< unsigned long,std::allocator< unsigned long > >::const_iterator i = self->begin();
-      std::vector< unsigned long,std::allocator< unsigned long > >::const_iterator e = self->end();
+      std::vector< unsigned long long,std::allocator< unsigned long long > >::const_iterator i = self->begin();
+      std::vector< unsigned long long,std::allocator< unsigned long long > >::const_iterator e = self->end();
       VALUE ary = rb_ary_new2( std::distance( i, e ) );
       VALUE tmp;
       for ( ; i != e; ++i )
 	{
-	  tmp = swig::from< std::vector< unsigned long,std::allocator< unsigned long > >::value_type >( *i );
+	  tmp = swig::from< std::vector< unsigned long long,std::allocator< unsigned long long > >::value_type >( *i );
 	  rb_ary_push( ary, tmp );
 	}
       return ary;
     }
 SWIGINTERN VALUE std_vector_Sl_uint64_t_Sg__to_s(std::vector< uint64_t > *self){
-      std::vector< unsigned long,std::allocator< unsigned long > >::iterator i = self->begin();
-      std::vector< unsigned long,std::allocator< unsigned long > >::iterator e = self->end();
+      std::vector< unsigned long long,std::allocator< unsigned long long > >::iterator i = self->begin();
+      std::vector< unsigned long long,std::allocator< unsigned long long > >::iterator e = self->end();
       VALUE str = rb_str_new2( "" );
       VALUE tmp;
       for ( ; i != e; ++i )
 	{
-	  tmp = swig::from< std::vector< unsigned long,std::allocator< unsigned long > >::value_type >( *i );
+	  tmp = swig::from< std::vector< unsigned long long,std::allocator< unsigned long long > >::value_type >( *i );
 	  tmp = rb_obj_as_string( tmp );
 	  str = rb_str_buf_append( str, tmp );
 	}
       return str;
     }
-SWIGINTERN VALUE std_vector_Sl_uint64_t_Sg__slice(std::vector< uint64_t > *self,std::vector< unsigned long >::difference_type i,std::vector< unsigned long >::difference_type length){
+SWIGINTERN VALUE std_vector_Sl_uint64_t_Sg__slice(std::vector< uint64_t > *self,std::vector< unsigned long long >::difference_type i,std::vector< unsigned long long >::difference_type length){
       if ( length < 0 )
         return Qnil;
       std::size_t len = self->size();
       if ( i < 0 ) {
-        if ( i + static_cast<std::vector< unsigned long,std::allocator< unsigned long > >::difference_type>(len) < 0 )
+        if ( i + static_cast<std::vector< unsigned long long,std::allocator< unsigned long long > >::difference_type>(len) < 0 )
           return Qnil;
         else
           i = len + i;
       }
-      std::vector< unsigned long,std::allocator< unsigned long > >::difference_type j = length + i;
-      if ( j > static_cast<std::vector< unsigned long,std::allocator< unsigned long > >::difference_type>(len) )
+      std::vector< unsigned long long,std::allocator< unsigned long long > >::difference_type j = length + i;
+      if ( j > static_cast<std::vector< unsigned long long,std::allocator< unsigned long long > >::difference_type>(len) )
         j = len;
 
       VALUE r = Qnil;
       try {
-	r = swig::from< const std::vector< unsigned long,std::allocator< unsigned long > >* >( swig::getslice(self, i, j) );
+	r = swig::from< const std::vector< unsigned long long,std::allocator< unsigned long long > >* >( swig::getslice(self, i, j) );
       }
       catch( const std::out_of_range& ) {
       }
       return r;
     }
-SWIGINTERN std::vector< unsigned long,std::allocator< unsigned long > > *std_vector_Sl_uint64_t_Sg__each(std::vector< uint64_t > *self){
+SWIGINTERN std::vector< unsigned long long,std::allocator< unsigned long long > > *std_vector_Sl_uint64_t_Sg__each(std::vector< uint64_t > *self){
 	if ( !rb_block_given_p() )
 	  rb_raise( rb_eArgError, "no block given");
 
 	VALUE r;
-	std::vector< unsigned long,std::allocator< unsigned long > >::const_iterator i = self->begin();
-	std::vector< unsigned long,std::allocator< unsigned long > >::const_iterator e = self->end();
+	std::vector< unsigned long long,std::allocator< unsigned long long > >::const_iterator i = self->begin();
+	std::vector< unsigned long long,std::allocator< unsigned long long > >::const_iterator e = self->end();
 	for ( ; i != e; ++i )
 	  {
-	    r = swig::from< std::vector< unsigned long,std::allocator< unsigned long > >::value_type >(*i);
+	    r = swig::from< std::vector< unsigned long long,std::allocator< unsigned long long > >::value_type >(*i);
 	    rb_yield(r);
 	  }
 	
 	return self;
       }
-SWIGINTERN VALUE std_vector_Sl_uint64_t_Sg____delete2__(std::vector< uint64_t > *self,std::vector< unsigned long >::value_type const &i){
+SWIGINTERN VALUE std_vector_Sl_uint64_t_Sg____delete2__(std::vector< uint64_t > *self,std::vector< unsigned long long >::value_type const &i){
       VALUE r = Qnil;
       return r;
     }
-SWIGINTERN std::vector< unsigned long,std::allocator< unsigned long > > *std_vector_Sl_uint64_t_Sg__select(std::vector< uint64_t > *self){
+SWIGINTERN std::vector< unsigned long long,std::allocator< unsigned long long > > *std_vector_Sl_uint64_t_Sg__select(std::vector< uint64_t > *self){
       if ( !rb_block_given_p() )
 	rb_raise( rb_eArgError, "no block given" );
 
-      std::vector< unsigned long,std::allocator< unsigned long > >* r = new std::vector< unsigned long,std::allocator< unsigned long > >();
-      std::vector< unsigned long,std::allocator< unsigned long > >::const_iterator i = self->begin();
-      std::vector< unsigned long,std::allocator< unsigned long > >::const_iterator e = self->end();
+      std::vector< unsigned long long,std::allocator< unsigned long long > >* r = new std::vector< unsigned long long,std::allocator< unsigned long long > >();
+      std::vector< unsigned long long,std::allocator< unsigned long long > >::const_iterator i = self->begin();
+      std::vector< unsigned long long,std::allocator< unsigned long long > >::const_iterator e = self->end();
       for ( ; i != e; ++i )
 	{
-	  VALUE v = swig::from< std::vector< unsigned long,std::allocator< unsigned long > >::value_type >(*i);
+	  VALUE v = swig::from< std::vector< unsigned long long,std::allocator< unsigned long long > >::value_type >(*i);
 	  if ( RTEST( rb_yield(v) ) )
 	    self->insert( r->end(), *i);
 	}
 	
       return r;
     }
-SWIGINTERN VALUE std_vector_Sl_uint64_t_Sg__delete_at(std::vector< uint64_t > *self,std::vector< unsigned long >::difference_type i){
+SWIGINTERN VALUE std_vector_Sl_uint64_t_Sg__delete_at(std::vector< uint64_t > *self,std::vector< unsigned long long >::difference_type i){
       VALUE r = Qnil;
       try {
-	std::vector< unsigned long,std::allocator< unsigned long > >::iterator at = swig::getpos(self, i);
-	r = swig::from< std::vector< unsigned long,std::allocator< unsigned long > >::value_type >( *(at) );
+	std::vector< unsigned long long,std::allocator< unsigned long long > >::iterator at = swig::getpos(self, i);
+	r = swig::from< std::vector< unsigned long long,std::allocator< unsigned long long > >::value_type >( *(at) );
 	self->erase(at); 
       }
       catch (const std::out_of_range&) {
       }
       return r;
     }
-SWIGINTERN VALUE std_vector_Sl_uint64_t_Sg__at(std::vector< uint64_t > const *self,std::vector< unsigned long >::difference_type i){
+SWIGINTERN VALUE std_vector_Sl_uint64_t_Sg__at(std::vector< uint64_t > const *self,std::vector< unsigned long long >::difference_type i){
       VALUE r = Qnil;
       try {
-	r = swig::from< std::vector< unsigned long,std::allocator< unsigned long > >::value_type >( *(swig::cgetpos(self, i)) );
+	r = swig::from< std::vector< unsigned long long,std::allocator< unsigned long long > >::value_type >( *(swig::cgetpos(self, i)) );
       }
       catch( const std::out_of_range& ) {
       }
       return r;
     }
-SWIGINTERN VALUE std_vector_Sl_uint64_t_Sg____getitem____SWIG_0(std::vector< uint64_t > const *self,std::vector< unsigned long >::difference_type i,std::vector< unsigned long >::difference_type length){
+SWIGINTERN VALUE std_vector_Sl_uint64_t_Sg____getitem____SWIG_0(std::vector< uint64_t > const *self,std::vector< unsigned long long >::difference_type i,std::vector< unsigned long long >::difference_type length){
       if ( length < 0 )
         return Qnil;
       std::size_t len = self->size();
       if ( i < 0 ) {
-        if ( i + static_cast<std::vector< unsigned long,std::allocator< unsigned long > >::difference_type>(len) < 0 )
+        if ( i + static_cast<std::vector< unsigned long long,std::allocator< unsigned long long > >::difference_type>(len) < 0 )
           return Qnil;
         else
           i = len + i;
       }
-      std::vector< unsigned long,std::allocator< unsigned long > >::difference_type j = length + i;
-      if ( j > static_cast<std::vector< unsigned long,std::allocator< unsigned long > >::difference_type>(len) )
+      std::vector< unsigned long long,std::allocator< unsigned long long > >::difference_type j = length + i;
+      if ( j > static_cast<std::vector< unsigned long long,std::allocator< unsigned long long > >::difference_type>(len) )
         j = len;
 
       VALUE r = Qnil;
       try {
-	r = swig::from< const std::vector< unsigned long,std::allocator< unsigned long > >* >( swig::getslice(self, i, j) );
+	r = swig::from< const std::vector< unsigned long long,std::allocator< unsigned long long > >* >( swig::getslice(self, i, j) );
       }
       catch( const std::out_of_range& ) {
       }
       return r;
     }
-SWIGINTERN VALUE std_vector_Sl_uint64_t_Sg____getitem____SWIG_1(std::vector< uint64_t > const *self,std::vector< unsigned long >::difference_type i){
+SWIGINTERN VALUE std_vector_Sl_uint64_t_Sg____getitem____SWIG_1(std::vector< uint64_t > const *self,std::vector< unsigned long long >::difference_type i){
       VALUE r = Qnil;
       try {
-	r = swig::from< std::vector< unsigned long,std::allocator< unsigned long > >::value_type >( *(swig::cgetpos(self, i)) );
+	r = swig::from< std::vector< unsigned long long,std::allocator< unsigned long long > >::value_type >( *(swig::cgetpos(self, i)) );
       }
       catch( const std::out_of_range& ) {
       }
@@ -7614,80 +7617,80 @@ SWIGINTERN VALUE std_vector_Sl_uint64_t_Sg____getitem____SWIG_2(std::vector< uin
       if ( e >= len ) e = len - 1;
       if ( s == len ) e = len - 1;
 
-      return swig::from< std::vector< unsigned long,std::allocator< unsigned long > >* >( swig::getslice(self, s, e+1) );
+      return swig::from< std::vector< unsigned long long,std::allocator< unsigned long long > >* >( swig::getslice(self, s, e+1) );
     }
-SWIGINTERN VALUE std_vector_Sl_uint64_t_Sg____setitem____SWIG_0(std::vector< uint64_t > *self,std::vector< unsigned long >::difference_type i,std::vector< unsigned long >::value_type const &x){
-	if ( i >= static_cast<std::vector< unsigned long,std::allocator< unsigned long > >::difference_type>( self->size()) )
+SWIGINTERN VALUE std_vector_Sl_uint64_t_Sg____setitem____SWIG_0(std::vector< uint64_t > *self,std::vector< unsigned long long >::difference_type i,std::vector< unsigned long long >::value_type const &x){
+	if ( i >= static_cast<std::vector< unsigned long long,std::allocator< unsigned long long > >::difference_type>( self->size()) )
           swig::resize( self, i+1, x );
         else
           *(swig::getpos(self, i)) = x;
 
-	return swig::from< std::vector< unsigned long,std::allocator< unsigned long > >::value_type >( x );
+	return swig::from< std::vector< unsigned long long,std::allocator< unsigned long long > >::value_type >( x );
       }
-SWIGINTERN VALUE std_vector_Sl_uint64_t_Sg____setitem____SWIG_1(std::vector< uint64_t > *self,std::vector< unsigned long >::difference_type i,std::vector< unsigned long >::difference_type length,std::vector< unsigned long,std::allocator< unsigned long > > const &v){
+SWIGINTERN VALUE std_vector_Sl_uint64_t_Sg____setitem____SWIG_1(std::vector< uint64_t > *self,std::vector< unsigned long long >::difference_type i,std::vector< unsigned long long >::difference_type length,std::vector< unsigned long long,std::allocator< unsigned long long > > const &v){
 
       if ( length < 0 )
         return Qnil;
       std::size_t len = self->size();
       if ( i < 0 ) {
-        if ( i + static_cast<std::vector< unsigned long,std::allocator< unsigned long > >::difference_type>(len) < 0 )
+        if ( i + static_cast<std::vector< unsigned long long,std::allocator< unsigned long long > >::difference_type>(len) < 0 )
           return Qnil;
         else
           i = len + i;
       }
-      std::vector< unsigned long,std::allocator< unsigned long > >::difference_type j = length + i;
-      if ( j > static_cast<std::vector< unsigned long,std::allocator< unsigned long > >::difference_type>(len) ) {
+      std::vector< unsigned long long,std::allocator< unsigned long long > >::difference_type j = length + i;
+      if ( j > static_cast<std::vector< unsigned long long,std::allocator< unsigned long long > >::difference_type>(len) ) {
         swig::resize( self, j, *(v.begin()) );
       }
 
       VALUE r = Qnil;
       swig::setslice(self, i, j, v);
-      r = swig::from< const std::vector< unsigned long,std::allocator< unsigned long > >* >( &v );
+      r = swig::from< const std::vector< unsigned long long,std::allocator< unsigned long long > >* >( &v );
       return r;
     }
-SWIGINTERN std::vector< unsigned long,std::allocator< unsigned long > > *std_vector_Sl_uint64_t_Sg__reject_bang(std::vector< uint64_t > *self){
+SWIGINTERN std::vector< unsigned long long,std::allocator< unsigned long long > > *std_vector_Sl_uint64_t_Sg__reject_bang(std::vector< uint64_t > *self){
       if ( !rb_block_given_p() )
 	rb_raise( rb_eArgError, "no block given" );
 
       self->erase( std::remove_if( self->begin(), self->end(),
-            swig::yield< std::vector< unsigned long,std::allocator< unsigned long > >::value_type >() ), self->end() );
+            swig::yield< std::vector< unsigned long long,std::allocator< unsigned long long > >::value_type >() ), self->end() );
       return self;
     }
 SWIGINTERN VALUE std_vector_Sl_uint64_t_Sg__pop(std::vector< uint64_t > *self){
       if (self->empty()) return Qnil;
-      std::vector< unsigned long,std::allocator< unsigned long > >::value_type x = self->back();
+      std::vector< unsigned long long,std::allocator< unsigned long long > >::value_type x = self->back();
       self->pop_back();
-      return swig::from< std::vector< unsigned long,std::allocator< unsigned long > >::value_type >( x );
+      return swig::from< std::vector< unsigned long long,std::allocator< unsigned long long > >::value_type >( x );
     }
-SWIGINTERN std::vector< unsigned long >::value_type const std_vector_Sl_uint64_t_Sg__push(std::vector< uint64_t > *self,std::vector< unsigned long >::value_type const &e){
+SWIGINTERN std::vector< unsigned long long >::value_type const std_vector_Sl_uint64_t_Sg__push(std::vector< uint64_t > *self,std::vector< unsigned long long >::value_type const &e){
       self->push_back( e );
       return e;
     }
-SWIGINTERN std::vector< unsigned long,std::allocator< unsigned long > > *std_vector_Sl_uint64_t_Sg__reject(std::vector< uint64_t > *self){
+SWIGINTERN std::vector< unsigned long long,std::allocator< unsigned long long > > *std_vector_Sl_uint64_t_Sg__reject(std::vector< uint64_t > *self){
       if ( !rb_block_given_p() )
 	rb_raise( rb_eArgError, "no block given" );
 
-      std::vector< unsigned long,std::allocator< unsigned long > >* r = new std::vector< unsigned long,std::allocator< unsigned long > >();
+      std::vector< unsigned long long,std::allocator< unsigned long long > >* r = new std::vector< unsigned long long,std::allocator< unsigned long long > >();
       std::remove_copy_if( self->begin(), self->end(),              
 			   std::back_inserter(*r),
-			   swig::yield< std::vector< unsigned long,std::allocator< unsigned long > >::value_type >() );
+			   swig::yield< std::vector< unsigned long long,std::allocator< unsigned long long > >::value_type >() );
       return r;
     }
 SWIGINTERN VALUE std_vector_Sl_uint64_t_Sg__shift(std::vector< uint64_t > *self){
       if (self->empty()) return Qnil;
-      std::vector< unsigned long,std::allocator< unsigned long > >::value_type x = self->front();
+      std::vector< unsigned long long,std::allocator< unsigned long long > >::value_type x = self->front();
       self->erase( self->begin() );
-      return swig::from< std::vector< unsigned long,std::allocator< unsigned long > >::value_type >( x );
+      return swig::from< std::vector< unsigned long long,std::allocator< unsigned long long > >::value_type >( x );
     }
-SWIGINTERN std::vector< unsigned long,std::allocator< unsigned long > > *std_vector_Sl_uint64_t_Sg__insert__SWIG_0(std::vector< uint64_t > *self,std::vector< unsigned long >::difference_type pos,int argc,VALUE *argv,...){
+SWIGINTERN std::vector< unsigned long long,std::allocator< unsigned long long > > *std_vector_Sl_uint64_t_Sg__insert__SWIG_0(std::vector< uint64_t > *self,std::vector< unsigned long long >::difference_type pos,int argc,VALUE *argv,...){
       std::size_t len = self->size();
       std::size_t   i = swig::check_index( pos, len, true );
-      std::vector< unsigned long,std::allocator< unsigned long > >::iterator start;
+      std::vector< unsigned long long,std::allocator< unsigned long long > >::iterator start;
 
       VALUE elem = argv[0];
       int idx = 0;
       try {
-	std::vector< unsigned long,std::allocator< unsigned long > >::value_type val = swig::as<std::vector< unsigned long,std::allocator< unsigned long > >::value_type>( elem );
+	std::vector< unsigned long long,std::allocator< unsigned long long > >::value_type val = swig::as<std::vector< unsigned long long,std::allocator< unsigned long long > >::value_type>( elem );
 	if ( i >= len ) {
 	  self->resize(i-1, val);
 	  return self;
@@ -7699,7 +7702,7 @@ SWIGINTERN std::vector< unsigned long,std::allocator< unsigned long > > *std_vec
 	for ( ++idx; idx < argc; ++idx )
 	  {
 	    elem = argv[idx];
-	    val = swig::as<std::vector< unsigned long,std::allocator< unsigned long > >::value_type>( elem );
+	    val = swig::as<std::vector< unsigned long long,std::allocator< unsigned long long > >::value_type>( elem );
 	    self->insert( start++, val );
 	  }
 
@@ -7708,37 +7711,37 @@ SWIGINTERN std::vector< unsigned long,std::allocator< unsigned long > > *std_vec
 	{
 	  rb_raise( rb_eArgError, "%s",
 		    Ruby_Format_TypeError( "", 
-					   swig::type_name<std::vector< unsigned long,std::allocator< unsigned long > >::value_type>(),
+					   swig::type_name<std::vector< unsigned long long,std::allocator< unsigned long long > >::value_type>(),
 					   __FUNCTION__, idx+2, elem ));
 	}
 
 
       return self;
     }
-SWIGINTERN std::vector< unsigned long,std::allocator< unsigned long > > *std_vector_Sl_uint64_t_Sg__unshift(std::vector< uint64_t > *self,int argc,VALUE *argv,...){
+SWIGINTERN std::vector< unsigned long long,std::allocator< unsigned long long > > *std_vector_Sl_uint64_t_Sg__unshift(std::vector< uint64_t > *self,int argc,VALUE *argv,...){
       for ( int idx = argc-1; idx >= 0; --idx )
 	{
-	  std::vector< unsigned long,std::allocator< unsigned long > >::iterator start = self->begin();
+	  std::vector< unsigned long long,std::allocator< unsigned long long > >::iterator start = self->begin();
 	  VALUE elem = argv[idx];
 	  try {
-	    std::vector< unsigned long,std::allocator< unsigned long > >::value_type val = swig::as<std::vector< unsigned long,std::allocator< unsigned long > >::value_type>( elem );
+	    std::vector< unsigned long long,std::allocator< unsigned long long > >::value_type val = swig::as<std::vector< unsigned long long,std::allocator< unsigned long long > >::value_type>( elem );
 	    self->insert( start, val );
 	  }
 	  catch(const std::invalid_argument &)
 	    {
 	      rb_raise( rb_eArgError, "%s",
 			Ruby_Format_TypeError( "", 
-					       swig::type_name<std::vector< unsigned long,std::allocator< unsigned long > >::value_type>(),
+					       swig::type_name<std::vector< unsigned long long,std::allocator< unsigned long long > >::value_type>(),
 					       __FUNCTION__, idx+2, elem ));
 	    }
 	}
 
       return self;
     }
-SWIGINTERN std::vector< unsigned long >::iterator std_vector_Sl_uint64_t_Sg__erase__SWIG_0(std::vector< uint64_t > *self,std::vector< unsigned long >::iterator pos){ return self->erase(pos); }
-SWIGINTERN std::vector< unsigned long >::iterator std_vector_Sl_uint64_t_Sg__erase__SWIG_1(std::vector< uint64_t > *self,std::vector< unsigned long >::iterator first,std::vector< unsigned long >::iterator last){ return self->erase(first, last); }
-SWIGINTERN std::vector< unsigned long >::iterator std_vector_Sl_uint64_t_Sg__insert__SWIG_1(std::vector< uint64_t > *self,std::vector< unsigned long >::iterator pos,std::vector< unsigned long >::value_type const &x){ return self->insert(pos, x); }
-SWIGINTERN void std_vector_Sl_uint64_t_Sg__insert__SWIG_2(std::vector< uint64_t > *self,std::vector< unsigned long >::iterator pos,std::vector< unsigned long >::size_type n,std::vector< unsigned long >::value_type const &x){ self->insert(pos, n, x); }
+SWIGINTERN std::vector< unsigned long long >::iterator std_vector_Sl_uint64_t_Sg__erase__SWIG_0(std::vector< uint64_t > *self,std::vector< unsigned long long >::iterator pos){ return self->erase(pos); }
+SWIGINTERN std::vector< unsigned long long >::iterator std_vector_Sl_uint64_t_Sg__erase__SWIG_1(std::vector< uint64_t > *self,std::vector< unsigned long long >::iterator first,std::vector< unsigned long long >::iterator last){ return self->erase(first, last); }
+SWIGINTERN std::vector< unsigned long long >::iterator std_vector_Sl_uint64_t_Sg__insert__SWIG_1(std::vector< uint64_t > *self,std::vector< unsigned long long >::iterator pos,std::vector< unsigned long long >::value_type const &x){ return self->insert(pos, x); }
+SWIGINTERN void std_vector_Sl_uint64_t_Sg__insert__SWIG_2(std::vector< uint64_t > *self,std::vector< unsigned long long >::iterator pos,std::vector< unsigned long long >::size_type n,std::vector< unsigned long long >::value_type const &x){ self->insert(pos, n, x); }
 
   namespace swig {
 
@@ -19482,8 +19485,8 @@ void SwigDirector_WrappedPodArrayMemoryClientBuffer::UnpackReadResult(boost::int
   }
   obj0 = SWIG_NewPointerObj(SWIG_as_voidptr(smartarg1), SWIGTYPE_p_boost__shared_ptrT_RobotRaconteur__MessageElementNestedElementList_t, SWIG_POINTER_OWN);
   
-  obj1 = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(bufferpos));
-  obj2 = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(count));
+  obj1 = SWIG_From_unsigned_SS_long_SS_long(static_cast< unsigned long long >(bufferpos));
+  obj2 = SWIG_From_unsigned_SS_long_SS_long(static_cast< unsigned long long >(count));
   swig_bargs.recv = swig_get_self();
   swig_bargs.id = rb_intern("UnpackReadResult");
   swig_bargs.argc = 3;
@@ -19513,8 +19516,8 @@ boost::intrusive_ptr< RobotRaconteur::MessageElementNestedElementList > SwigDire
   swig_ruby_owntype newmem ;
   
   boost::intrusive_ptr< RobotRaconteur::MessageElementNestedElementList > c_result;
-  obj0 = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(bufferpos));
-  obj1 = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(count));
+  obj0 = SWIG_From_unsigned_SS_long_SS_long(static_cast< unsigned long long >(bufferpos));
+  obj1 = SWIG_From_unsigned_SS_long_SS_long(static_cast< unsigned long long >(count));
   swig_bargs.recv = swig_get_self();
   swig_bargs.id = rb_intern("PackWriteRequest");
   swig_bargs.argc = 2;
@@ -19558,8 +19561,8 @@ uint64_t SwigDirector_WrappedPodArrayMemoryClientBuffer::GetBufferLength() {
     VALUE lastErr = rb_gv_get("$!");
     WrappedPodArrayMemoryClientBuffer_GetBufferLength_rescue(reinterpret_cast<VALUE>(&swig_bargs), lastErr);
   }
-  unsigned long swig_val;
-  int swig_res = SWIG_AsVal_unsigned_SS_long(result, &swig_val);
+  unsigned long long swig_val;
+  int swig_res = SWIG_AsVal_unsigned_SS_long_SS_long(result, &swig_val);
   if (!SWIG_IsOK(swig_res)) {
     Swig::DirectorTypeMismatchException::raise(SWIG_ErrorType(SWIG_ArgError(swig_res)), "in output value of type '""uint64_t""'");
   }
@@ -19596,8 +19599,8 @@ void SwigDirector_WrappedPodMultiDimArrayMemoryClientBuffer::UnpackReadResult(bo
   }
   obj0 = SWIG_NewPointerObj(SWIG_as_voidptr(smartarg1), SWIGTYPE_p_boost__shared_ptrT_RobotRaconteur__MessageElementNestedElementList_t, SWIG_POINTER_OWN);
   
-  obj1 = swig::from(static_cast< std::vector< unsigned long,std::allocator< unsigned long > > >(bufferpos));
-  obj2 = swig::from(static_cast< std::vector< unsigned long,std::allocator< unsigned long > > >(count));
+  obj1 = swig::from(static_cast< std::vector< unsigned long long,std::allocator< unsigned long long > > >(bufferpos));
+  obj2 = swig::from(static_cast< std::vector< unsigned long long,std::allocator< unsigned long long > > >(count));
   swig_bargs.recv = swig_get_self();
   swig_bargs.id = rb_intern("UnpackReadResult");
   swig_bargs.argc = 3;
@@ -19627,8 +19630,8 @@ boost::intrusive_ptr< RobotRaconteur::MessageElementNestedElementList > SwigDire
   swig_ruby_owntype newmem ;
   
   boost::intrusive_ptr< RobotRaconteur::MessageElementNestedElementList > c_result;
-  obj0 = swig::from(static_cast< std::vector< unsigned long,std::allocator< unsigned long > > >(bufferpos));
-  obj1 = swig::from(static_cast< std::vector< unsigned long,std::allocator< unsigned long > > >(count));
+  obj0 = swig::from(static_cast< std::vector< unsigned long long,std::allocator< unsigned long long > > >(bufferpos));
+  obj1 = swig::from(static_cast< std::vector< unsigned long long,std::allocator< unsigned long long > > >(count));
   swig_bargs.recv = swig_get_self();
   swig_bargs.id = rb_intern("PackWriteRequest");
   swig_bargs.argc = 2;
@@ -19684,8 +19687,8 @@ uint64_t SwigDirector_WrappedArrayMemoryDirector::Length() {
     VALUE lastErr = rb_gv_get("$!");
     WrappedArrayMemoryDirector_Length_rescue(reinterpret_cast<VALUE>(&swig_bargs), lastErr);
   }
-  unsigned long swig_val;
-  int swig_res = SWIG_AsVal_unsigned_SS_long(result, &swig_val);
+  unsigned long long swig_val;
+  int swig_res = SWIG_AsVal_unsigned_SS_long_SS_long(result, &swig_val);
   if (!SWIG_IsOK(swig_res)) {
     Swig::DirectorTypeMismatchException::raise(SWIG_ErrorType(SWIG_ArgError(swig_res)), "in output value of type '""uint64_t""'");
   }
@@ -19706,7 +19709,7 @@ void SwigDirector_WrappedArrayMemoryDirector::Read(uint64_t memorypos,boost::int
   Swig::body_args swig_bargs ;
   int status ;
   
-  obj0 = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(memorypos));
+  obj0 = SWIG_From_unsigned_SS_long_SS_long(static_cast< unsigned long long >(memorypos));
   
   
   if(*(&buffer)) {
@@ -19715,8 +19718,8 @@ void SwigDirector_WrappedArrayMemoryDirector::Read(uint64_t memorypos,boost::int
   }
   obj1 = SWIG_NewPointerObj(SWIG_as_voidptr(smartarg2), SWIGTYPE_p_boost__shared_ptrT_RobotRaconteur__RRBaseArray_t, SWIG_POINTER_OWN);
   
-  obj2 = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(bufferpos));
-  obj3 = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(count));
+  obj2 = SWIG_From_unsigned_SS_long_SS_long(static_cast< unsigned long long >(bufferpos));
+  obj3 = SWIG_From_unsigned_SS_long_SS_long(static_cast< unsigned long long >(count));
   swig_bargs.recv = swig_get_self();
   swig_bargs.id = rb_intern("Read");
   swig_bargs.argc = 4;
@@ -19746,7 +19749,7 @@ void SwigDirector_WrappedArrayMemoryDirector::Write(uint64_t memorypos,boost::in
   Swig::body_args swig_bargs ;
   int status ;
   
-  obj0 = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(memorypos));
+  obj0 = SWIG_From_unsigned_SS_long_SS_long(static_cast< unsigned long long >(memorypos));
   
   
   if(*(&buffer)) {
@@ -19755,8 +19758,8 @@ void SwigDirector_WrappedArrayMemoryDirector::Write(uint64_t memorypos,boost::in
   }
   obj1 = SWIG_NewPointerObj(SWIG_as_voidptr(smartarg2), SWIGTYPE_p_boost__shared_ptrT_RobotRaconteur__RRBaseArray_t, SWIG_POINTER_OWN);
   
-  obj2 = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(bufferpos));
-  obj3 = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(count));
+  obj2 = SWIG_From_unsigned_SS_long_SS_long(static_cast< unsigned long long >(bufferpos));
+  obj3 = SWIG_From_unsigned_SS_long_SS_long(static_cast< unsigned long long >(count));
   swig_bargs.recv = swig_get_self();
   swig_bargs.id = rb_intern("Write");
   swig_bargs.argc = 4;
@@ -19800,7 +19803,7 @@ std::vector< uint64_t,std::allocator< uint64_t > > SwigDirector_WrappedMultiDimA
     VALUE lastErr = rb_gv_get("$!");
     WrappedMultiDimArrayMemoryDirector_Dimensions_rescue(reinterpret_cast<VALUE>(&swig_bargs), lastErr);
   }
-  std::vector< unsigned long,std::allocator< unsigned long > > *swig_optr = 0;
+  std::vector< unsigned long long,std::allocator< unsigned long long > > *swig_optr = 0;
   int swig_ores = swig::asptr(result, &swig_optr);
   if (!SWIG_IsOK(swig_ores) || !swig_optr) {
     Swig::DirectorTypeMismatchException::raise(SWIG_ErrorType(SWIG_ArgError((swig_optr ? swig_ores : SWIG_TypeError))), "in output value of type '""std::vector< uint64_t,std::allocator< uint64_t > >""'");
@@ -19828,8 +19831,8 @@ uint64_t SwigDirector_WrappedMultiDimArrayMemoryDirector::DimCount() {
     VALUE lastErr = rb_gv_get("$!");
     WrappedMultiDimArrayMemoryDirector_DimCount_rescue(reinterpret_cast<VALUE>(&swig_bargs), lastErr);
   }
-  unsigned long swig_val;
-  int swig_res = SWIG_AsVal_unsigned_SS_long(result, &swig_val);
+  unsigned long long swig_val;
+  int swig_res = SWIG_AsVal_unsigned_SS_long_SS_long(result, &swig_val);
   if (!SWIG_IsOK(swig_res)) {
     Swig::DirectorTypeMismatchException::raise(SWIG_ErrorType(SWIG_ArgError(swig_res)), "in output value of type '""uint64_t""'");
   }
@@ -19910,8 +19913,8 @@ uint64_t SwigDirector_WrappedPodArrayMemoryDirector::Length() {
     VALUE lastErr = rb_gv_get("$!");
     WrappedPodArrayMemoryDirector_Length_rescue(reinterpret_cast<VALUE>(&swig_bargs), lastErr);
   }
-  unsigned long swig_val;
-  int swig_res = SWIG_AsVal_unsigned_SS_long(result, &swig_val);
+  unsigned long long swig_val;
+  int swig_res = SWIG_AsVal_unsigned_SS_long_SS_long(result, &swig_val);
   if (!SWIG_IsOK(swig_res)) {
     Swig::DirectorTypeMismatchException::raise(SWIG_ErrorType(SWIG_ArgError(swig_res)), "in output value of type '""uint64_t""'");
   }
@@ -19934,9 +19937,9 @@ boost::intrusive_ptr< RobotRaconteur::MessageElementNestedElementList > SwigDire
   swig_ruby_owntype newmem ;
   
   boost::intrusive_ptr< RobotRaconteur::MessageElementNestedElementList > c_result;
-  obj0 = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(memorypos));
-  obj1 = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(bufferpos));
-  obj2 = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(count));
+  obj0 = SWIG_From_unsigned_SS_long_SS_long(static_cast< unsigned long long >(memorypos));
+  obj1 = SWIG_From_unsigned_SS_long_SS_long(static_cast< unsigned long long >(bufferpos));
+  obj2 = SWIG_From_unsigned_SS_long_SS_long(static_cast< unsigned long long >(count));
   swig_bargs.recv = swig_get_self();
   swig_bargs.id = rb_intern("Read");
   swig_bargs.argc = 3;
@@ -19976,7 +19979,7 @@ void SwigDirector_WrappedPodArrayMemoryDirector::Write(uint64_t memorypos,boost:
   Swig::body_args swig_bargs ;
   int status ;
   
-  obj0 = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(memorypos));
+  obj0 = SWIG_From_unsigned_SS_long_SS_long(static_cast< unsigned long long >(memorypos));
   
   
   if(*(&buffer)) {
@@ -19985,8 +19988,8 @@ void SwigDirector_WrappedPodArrayMemoryDirector::Write(uint64_t memorypos,boost:
   }
   obj1 = SWIG_NewPointerObj(SWIG_as_voidptr(smartarg2), SWIGTYPE_p_boost__shared_ptrT_RobotRaconteur__MessageElementNestedElementList_t, SWIG_POINTER_OWN);
   
-  obj2 = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(bufferpos));
-  obj3 = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(count));
+  obj2 = SWIG_From_unsigned_SS_long_SS_long(static_cast< unsigned long long >(bufferpos));
+  obj3 = SWIG_From_unsigned_SS_long_SS_long(static_cast< unsigned long long >(count));
   swig_bargs.recv = swig_get_self();
   swig_bargs.id = rb_intern("Write");
   swig_bargs.argc = 4;
@@ -20030,7 +20033,7 @@ std::vector< uint64_t,std::allocator< uint64_t > > SwigDirector_WrappedPodMultiD
     VALUE lastErr = rb_gv_get("$!");
     WrappedPodMultiDimArrayMemoryDirector_Dimensions_rescue(reinterpret_cast<VALUE>(&swig_bargs), lastErr);
   }
-  std::vector< unsigned long,std::allocator< unsigned long > > *swig_optr = 0;
+  std::vector< unsigned long long,std::allocator< unsigned long long > > *swig_optr = 0;
   int swig_ores = swig::asptr(result, &swig_optr);
   if (!SWIG_IsOK(swig_ores) || !swig_optr) {
     Swig::DirectorTypeMismatchException::raise(SWIG_ErrorType(SWIG_ArgError((swig_optr ? swig_ores : SWIG_TypeError))), "in output value of type '""std::vector< uint64_t,std::allocator< uint64_t > >""'");
@@ -20058,8 +20061,8 @@ uint64_t SwigDirector_WrappedPodMultiDimArrayMemoryDirector::DimCount() {
     VALUE lastErr = rb_gv_get("$!");
     WrappedPodMultiDimArrayMemoryDirector_DimCount_rescue(reinterpret_cast<VALUE>(&swig_bargs), lastErr);
   }
-  unsigned long swig_val;
-  int swig_res = SWIG_AsVal_unsigned_SS_long(result, &swig_val);
+  unsigned long long swig_val;
+  int swig_res = SWIG_AsVal_unsigned_SS_long_SS_long(result, &swig_val);
   if (!SWIG_IsOK(swig_res)) {
     Swig::DirectorTypeMismatchException::raise(SWIG_ErrorType(SWIG_ArgError(swig_res)), "in output value of type '""uint64_t""'");
   }
@@ -20082,9 +20085,9 @@ boost::intrusive_ptr< RobotRaconteur::MessageElementNestedElementList > SwigDire
   swig_ruby_owntype newmem ;
   
   boost::intrusive_ptr< RobotRaconteur::MessageElementNestedElementList > c_result;
-  obj0 = swig::from(static_cast< std::vector< unsigned long,std::allocator< unsigned long > > >(memorypos));
-  obj1 = swig::from(static_cast< std::vector< unsigned long,std::allocator< unsigned long > > >(bufferpos));
-  obj2 = swig::from(static_cast< std::vector< unsigned long,std::allocator< unsigned long > > >(count));
+  obj0 = swig::from(static_cast< std::vector< unsigned long long,std::allocator< unsigned long long > > >(memorypos));
+  obj1 = swig::from(static_cast< std::vector< unsigned long long,std::allocator< unsigned long long > > >(bufferpos));
+  obj2 = swig::from(static_cast< std::vector< unsigned long long,std::allocator< unsigned long long > > >(count));
   swig_bargs.recv = swig_get_self();
   swig_bargs.id = rb_intern("Read");
   swig_bargs.argc = 3;
@@ -20124,7 +20127,7 @@ void SwigDirector_WrappedPodMultiDimArrayMemoryDirector::Write(std::vector< uint
   Swig::body_args swig_bargs ;
   int status ;
   
-  obj0 = swig::from(static_cast< std::vector< unsigned long,std::allocator< unsigned long > > >(memorypos));
+  obj0 = swig::from(static_cast< std::vector< unsigned long long,std::allocator< unsigned long long > > >(memorypos));
   
   
   if(*(&buffer)) {
@@ -20133,8 +20136,8 @@ void SwigDirector_WrappedPodMultiDimArrayMemoryDirector::Write(std::vector< uint
   }
   obj1 = SWIG_NewPointerObj(SWIG_as_voidptr(smartarg2), SWIGTYPE_p_boost__shared_ptrT_RobotRaconteur__MessageElementNestedElementList_t, SWIG_POINTER_OWN);
   
-  obj2 = swig::from(static_cast< std::vector< unsigned long,std::allocator< unsigned long > > >(bufferpos));
-  obj3 = swig::from(static_cast< std::vector< unsigned long,std::allocator< unsigned long > > >(count));
+  obj2 = swig::from(static_cast< std::vector< unsigned long long,std::allocator< unsigned long long > > >(bufferpos));
+  obj3 = swig::from(static_cast< std::vector< unsigned long long,std::allocator< unsigned long long > > >(count));
   swig_bargs.recv = swig_get_self();
   swig_bargs.id = rb_intern("Write");
   swig_bargs.argc = 4;
@@ -20177,8 +20180,8 @@ void SwigDirector_WrappedNamedArrayMemoryClientBuffer::UnpackReadResult(boost::i
   }
   obj0 = SWIG_NewPointerObj(SWIG_as_voidptr(smartarg1), SWIGTYPE_p_boost__shared_ptrT_RobotRaconteur__MessageElementNestedElementList_t, SWIG_POINTER_OWN);
   
-  obj1 = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(bufferpos));
-  obj2 = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(count));
+  obj1 = SWIG_From_unsigned_SS_long_SS_long(static_cast< unsigned long long >(bufferpos));
+  obj2 = SWIG_From_unsigned_SS_long_SS_long(static_cast< unsigned long long >(count));
   swig_bargs.recv = swig_get_self();
   swig_bargs.id = rb_intern("UnpackReadResult");
   swig_bargs.argc = 3;
@@ -20208,8 +20211,8 @@ boost::intrusive_ptr< RobotRaconteur::MessageElementNestedElementList > SwigDire
   swig_ruby_owntype newmem ;
   
   boost::intrusive_ptr< RobotRaconteur::MessageElementNestedElementList > c_result;
-  obj0 = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(bufferpos));
-  obj1 = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(count));
+  obj0 = SWIG_From_unsigned_SS_long_SS_long(static_cast< unsigned long long >(bufferpos));
+  obj1 = SWIG_From_unsigned_SS_long_SS_long(static_cast< unsigned long long >(count));
   swig_bargs.recv = swig_get_self();
   swig_bargs.id = rb_intern("PackWriteRequest");
   swig_bargs.argc = 2;
@@ -20253,8 +20256,8 @@ uint64_t SwigDirector_WrappedNamedArrayMemoryClientBuffer::GetBufferLength() {
     VALUE lastErr = rb_gv_get("$!");
     WrappedNamedArrayMemoryClientBuffer_GetBufferLength_rescue(reinterpret_cast<VALUE>(&swig_bargs), lastErr);
   }
-  unsigned long swig_val;
-  int swig_res = SWIG_AsVal_unsigned_SS_long(result, &swig_val);
+  unsigned long long swig_val;
+  int swig_res = SWIG_AsVal_unsigned_SS_long_SS_long(result, &swig_val);
   if (!SWIG_IsOK(swig_res)) {
     Swig::DirectorTypeMismatchException::raise(SWIG_ErrorType(SWIG_ArgError(swig_res)), "in output value of type '""uint64_t""'");
   }
@@ -20291,8 +20294,8 @@ void SwigDirector_WrappedNamedMultiDimArrayMemoryClientBuffer::UnpackReadResult(
   }
   obj0 = SWIG_NewPointerObj(SWIG_as_voidptr(smartarg1), SWIGTYPE_p_boost__shared_ptrT_RobotRaconteur__MessageElementNestedElementList_t, SWIG_POINTER_OWN);
   
-  obj1 = swig::from(static_cast< std::vector< unsigned long,std::allocator< unsigned long > > >(bufferpos));
-  obj2 = swig::from(static_cast< std::vector< unsigned long,std::allocator< unsigned long > > >(count));
+  obj1 = swig::from(static_cast< std::vector< unsigned long long,std::allocator< unsigned long long > > >(bufferpos));
+  obj2 = swig::from(static_cast< std::vector< unsigned long long,std::allocator< unsigned long long > > >(count));
   swig_bargs.recv = swig_get_self();
   swig_bargs.id = rb_intern("UnpackReadResult");
   swig_bargs.argc = 3;
@@ -20322,8 +20325,8 @@ boost::intrusive_ptr< RobotRaconteur::MessageElementNestedElementList > SwigDire
   swig_ruby_owntype newmem ;
   
   boost::intrusive_ptr< RobotRaconteur::MessageElementNestedElementList > c_result;
-  obj0 = swig::from(static_cast< std::vector< unsigned long,std::allocator< unsigned long > > >(bufferpos));
-  obj1 = swig::from(static_cast< std::vector< unsigned long,std::allocator< unsigned long > > >(count));
+  obj0 = swig::from(static_cast< std::vector< unsigned long long,std::allocator< unsigned long long > > >(bufferpos));
+  obj1 = swig::from(static_cast< std::vector< unsigned long long,std::allocator< unsigned long long > > >(count));
   swig_bargs.recv = swig_get_self();
   swig_bargs.id = rb_intern("PackWriteRequest");
   swig_bargs.argc = 2;
@@ -20379,8 +20382,8 @@ uint64_t SwigDirector_WrappedNamedArrayMemoryDirector::Length() {
     VALUE lastErr = rb_gv_get("$!");
     WrappedNamedArrayMemoryDirector_Length_rescue(reinterpret_cast<VALUE>(&swig_bargs), lastErr);
   }
-  unsigned long swig_val;
-  int swig_res = SWIG_AsVal_unsigned_SS_long(result, &swig_val);
+  unsigned long long swig_val;
+  int swig_res = SWIG_AsVal_unsigned_SS_long_SS_long(result, &swig_val);
   if (!SWIG_IsOK(swig_res)) {
     Swig::DirectorTypeMismatchException::raise(SWIG_ErrorType(SWIG_ArgError(swig_res)), "in output value of type '""uint64_t""'");
   }
@@ -20403,9 +20406,9 @@ boost::intrusive_ptr< RobotRaconteur::MessageElementNestedElementList > SwigDire
   swig_ruby_owntype newmem ;
   
   boost::intrusive_ptr< RobotRaconteur::MessageElementNestedElementList > c_result;
-  obj0 = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(memorypos));
-  obj1 = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(bufferpos));
-  obj2 = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(count));
+  obj0 = SWIG_From_unsigned_SS_long_SS_long(static_cast< unsigned long long >(memorypos));
+  obj1 = SWIG_From_unsigned_SS_long_SS_long(static_cast< unsigned long long >(bufferpos));
+  obj2 = SWIG_From_unsigned_SS_long_SS_long(static_cast< unsigned long long >(count));
   swig_bargs.recv = swig_get_self();
   swig_bargs.id = rb_intern("Read");
   swig_bargs.argc = 3;
@@ -20445,7 +20448,7 @@ void SwigDirector_WrappedNamedArrayMemoryDirector::Write(uint64_t memorypos,boos
   Swig::body_args swig_bargs ;
   int status ;
   
-  obj0 = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(memorypos));
+  obj0 = SWIG_From_unsigned_SS_long_SS_long(static_cast< unsigned long long >(memorypos));
   
   
   if(*(&buffer)) {
@@ -20454,8 +20457,8 @@ void SwigDirector_WrappedNamedArrayMemoryDirector::Write(uint64_t memorypos,boos
   }
   obj1 = SWIG_NewPointerObj(SWIG_as_voidptr(smartarg2), SWIGTYPE_p_boost__shared_ptrT_RobotRaconteur__MessageElementNestedElementList_t, SWIG_POINTER_OWN);
   
-  obj2 = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(bufferpos));
-  obj3 = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(count));
+  obj2 = SWIG_From_unsigned_SS_long_SS_long(static_cast< unsigned long long >(bufferpos));
+  obj3 = SWIG_From_unsigned_SS_long_SS_long(static_cast< unsigned long long >(count));
   swig_bargs.recv = swig_get_self();
   swig_bargs.id = rb_intern("Write");
   swig_bargs.argc = 4;
@@ -20499,7 +20502,7 @@ std::vector< uint64_t,std::allocator< uint64_t > > SwigDirector_WrappedNamedMult
     VALUE lastErr = rb_gv_get("$!");
     WrappedNamedMultiDimArrayMemoryDirector_Dimensions_rescue(reinterpret_cast<VALUE>(&swig_bargs), lastErr);
   }
-  std::vector< unsigned long,std::allocator< unsigned long > > *swig_optr = 0;
+  std::vector< unsigned long long,std::allocator< unsigned long long > > *swig_optr = 0;
   int swig_ores = swig::asptr(result, &swig_optr);
   if (!SWIG_IsOK(swig_ores) || !swig_optr) {
     Swig::DirectorTypeMismatchException::raise(SWIG_ErrorType(SWIG_ArgError((swig_optr ? swig_ores : SWIG_TypeError))), "in output value of type '""std::vector< uint64_t,std::allocator< uint64_t > >""'");
@@ -20527,8 +20530,8 @@ uint64_t SwigDirector_WrappedNamedMultiDimArrayMemoryDirector::DimCount() {
     VALUE lastErr = rb_gv_get("$!");
     WrappedNamedMultiDimArrayMemoryDirector_DimCount_rescue(reinterpret_cast<VALUE>(&swig_bargs), lastErr);
   }
-  unsigned long swig_val;
-  int swig_res = SWIG_AsVal_unsigned_SS_long(result, &swig_val);
+  unsigned long long swig_val;
+  int swig_res = SWIG_AsVal_unsigned_SS_long_SS_long(result, &swig_val);
   if (!SWIG_IsOK(swig_res)) {
     Swig::DirectorTypeMismatchException::raise(SWIG_ErrorType(SWIG_ArgError(swig_res)), "in output value of type '""uint64_t""'");
   }
@@ -20551,9 +20554,9 @@ boost::intrusive_ptr< RobotRaconteur::MessageElementNestedElementList > SwigDire
   swig_ruby_owntype newmem ;
   
   boost::intrusive_ptr< RobotRaconteur::MessageElementNestedElementList > c_result;
-  obj0 = swig::from(static_cast< std::vector< unsigned long,std::allocator< unsigned long > > >(memorypos));
-  obj1 = swig::from(static_cast< std::vector< unsigned long,std::allocator< unsigned long > > >(bufferpos));
-  obj2 = swig::from(static_cast< std::vector< unsigned long,std::allocator< unsigned long > > >(count));
+  obj0 = swig::from(static_cast< std::vector< unsigned long long,std::allocator< unsigned long long > > >(memorypos));
+  obj1 = swig::from(static_cast< std::vector< unsigned long long,std::allocator< unsigned long long > > >(bufferpos));
+  obj2 = swig::from(static_cast< std::vector< unsigned long long,std::allocator< unsigned long long > > >(count));
   swig_bargs.recv = swig_get_self();
   swig_bargs.id = rb_intern("Read");
   swig_bargs.argc = 3;
@@ -20593,7 +20596,7 @@ void SwigDirector_WrappedNamedMultiDimArrayMemoryDirector::Write(std::vector< ui
   Swig::body_args swig_bargs ;
   int status ;
   
-  obj0 = swig::from(static_cast< std::vector< unsigned long,std::allocator< unsigned long > > >(memorypos));
+  obj0 = swig::from(static_cast< std::vector< unsigned long long,std::allocator< unsigned long long > > >(memorypos));
   
   
   if(*(&buffer)) {
@@ -20602,8 +20605,8 @@ void SwigDirector_WrappedNamedMultiDimArrayMemoryDirector::Write(std::vector< ui
   }
   obj1 = SWIG_NewPointerObj(SWIG_as_voidptr(smartarg2), SWIGTYPE_p_boost__shared_ptrT_RobotRaconteur__MessageElementNestedElementList_t, SWIG_POINTER_OWN);
   
-  obj2 = swig::from(static_cast< std::vector< unsigned long,std::allocator< unsigned long > > >(bufferpos));
-  obj3 = swig::from(static_cast< std::vector< unsigned long,std::allocator< unsigned long > > >(count));
+  obj2 = swig::from(static_cast< std::vector< unsigned long long,std::allocator< unsigned long long > > >(bufferpos));
+  obj3 = swig::from(static_cast< std::vector< unsigned long long,std::allocator< unsigned long long > > >(count));
   swig_bargs.recv = swig_get_self();
   swig_bargs.id = rb_intern("Write");
   swig_bargs.argc = 4;
@@ -36971,7 +36974,7 @@ _wrap_vector_uint64_t_dup(int argc, VALUE *argv, VALUE self) {
   std::vector< uint64_t > *arg1 = (std::vector< uint64_t > *) 0 ;
   void *argp1 = 0 ;
   int res1 = 0 ;
-  std::vector< unsigned long,std::allocator< unsigned long > > *result = 0 ;
+  std::vector< unsigned long long,std::allocator< unsigned long long > > *result = 0 ;
   VALUE vresult = Qnil;
   
   if ((argc < 0) || (argc > 0)) {
@@ -36987,7 +36990,7 @@ _wrap_vector_uint64_t_dup(int argc, VALUE *argv, VALUE self) {
     {
       rrrb::CallError rrrb_err;
       try {
-        result = (std::vector< unsigned long,std::allocator< unsigned long > > *)std_vector_Sl_uint64_t_Sg__dup(arg1);
+        result = (std::vector< unsigned long long,std::allocator< unsigned long long > > *)std_vector_Sl_uint64_t_Sg__dup(arg1);
       }
       RRRB_CATCH_INTO(rrrb_err)
       if (rrrb_err.pending) rrrb_exc = rrrb::error_info_to_ruby(rrrb_err.info);
@@ -37141,8 +37144,8 @@ Return a slice (portion of) the vector_uint64_t.
 SWIGINTERN VALUE
 _wrap_vector_uint64_t_slice(int argc, VALUE *argv, VALUE self) {
   std::vector< uint64_t > *arg1 = (std::vector< uint64_t > *) 0 ;
-  std::vector< unsigned long >::difference_type arg2 ;
-  std::vector< unsigned long >::difference_type arg3 ;
+  std::vector< unsigned long long >::difference_type arg2 ;
+  std::vector< unsigned long long >::difference_type arg3 ;
   void *argp1 = 0 ;
   int res1 = 0 ;
   ptrdiff_t val2 ;
@@ -37162,14 +37165,14 @@ _wrap_vector_uint64_t_slice(int argc, VALUE *argv, VALUE self) {
   arg1 = reinterpret_cast< std::vector< uint64_t > * >(argp1);
   ecode2 = SWIG_AsVal_ptrdiff_t(argv[0], &val2);
   if (!SWIG_IsOK(ecode2)) {
-    SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "std::vector< unsigned long >::difference_type","slice", 2, argv[0] ));
+    SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "std::vector< unsigned long long >::difference_type","slice", 2, argv[0] ));
   } 
-  arg2 = static_cast< std::vector< unsigned long >::difference_type >(val2);
+  arg2 = static_cast< std::vector< unsigned long long >::difference_type >(val2);
   ecode3 = SWIG_AsVal_ptrdiff_t(argv[1], &val3);
   if (!SWIG_IsOK(ecode3)) {
-    SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "std::vector< unsigned long >::difference_type","slice", 3, argv[1] ));
+    SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "std::vector< unsigned long long >::difference_type","slice", 3, argv[1] ));
   } 
-  arg3 = static_cast< std::vector< unsigned long >::difference_type >(val3);
+  arg3 = static_cast< std::vector< unsigned long long >::difference_type >(val3);
   {
     VALUE rrrb_exc = Qnil;
     {
@@ -37206,7 +37209,7 @@ _wrap_vector_uint64_t_each(int argc, VALUE *argv, VALUE self) {
   std::vector< uint64_t > *arg1 = (std::vector< uint64_t > *) 0 ;
   void *argp1 = 0 ;
   int res1 = 0 ;
-  std::vector< unsigned long,std::allocator< unsigned long > > *result = 0 ;
+  std::vector< unsigned long long,std::allocator< unsigned long long > > *result = 0 ;
   VALUE vresult = Qnil;
   
   if ((argc < 0) || (argc > 0)) {
@@ -37222,7 +37225,7 @@ _wrap_vector_uint64_t_each(int argc, VALUE *argv, VALUE self) {
     {
       rrrb::CallError rrrb_err;
       try {
-        result = (std::vector< unsigned long,std::allocator< unsigned long > > *)std_vector_Sl_uint64_t_Sg__each(arg1);
+        result = (std::vector< unsigned long long,std::allocator< unsigned long long > > *)std_vector_Sl_uint64_t_Sg__each(arg1);
       }
       RRRB_CATCH_INTO(rrrb_err)
       if (rrrb_err.pending) rrrb_exc = rrrb::error_info_to_ruby(rrrb_err.info);
@@ -37239,11 +37242,11 @@ fail:
 SWIGINTERN VALUE
 _wrap_vector_uint64_t___delete2__(int argc, VALUE *argv, VALUE self) {
   std::vector< uint64_t > *arg1 = (std::vector< uint64_t > *) 0 ;
-  std::vector< unsigned long >::value_type *arg2 = 0 ;
+  std::vector< unsigned long long >::value_type *arg2 = 0 ;
   void *argp1 = 0 ;
   int res1 = 0 ;
-  std::vector< unsigned long >::value_type temp2 ;
-  unsigned long val2 ;
+  std::vector< unsigned long long >::value_type temp2 ;
+  unsigned long long val2 ;
   int ecode2 = 0 ;
   VALUE result;
   VALUE vresult = Qnil;
@@ -37256,18 +37259,18 @@ _wrap_vector_uint64_t___delete2__(int argc, VALUE *argv, VALUE self) {
     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "std::vector< uint64_t > *","__delete2__", 1, self )); 
   }
   arg1 = reinterpret_cast< std::vector< uint64_t > * >(argp1);
-  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+  ecode2 = SWIG_AsVal_unsigned_SS_long_SS_long(argv[0], &val2);
   if (!SWIG_IsOK(ecode2)) {
-    SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "std::vector< unsigned long >::value_type","__delete2__", 2, argv[0] ));
+    SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "std::vector< unsigned long long >::value_type","__delete2__", 2, argv[0] ));
   } 
-  temp2 = static_cast< std::vector< unsigned long >::value_type >(val2);
+  temp2 = static_cast< std::vector< unsigned long long >::value_type >(val2);
   arg2 = &temp2;
   {
     VALUE rrrb_exc = Qnil;
     {
       rrrb::CallError rrrb_err;
       try {
-        result = (VALUE)std_vector_Sl_uint64_t_Sg____delete2__(arg1,(unsigned long const &)*arg2);
+        result = (VALUE)std_vector_Sl_uint64_t_Sg____delete2__(arg1,(unsigned long long const &)*arg2);
       }
       RRRB_CATCH_INTO(rrrb_err)
       if (rrrb_err.pending) rrrb_exc = rrrb::error_info_to_ruby(rrrb_err.info);
@@ -37294,7 +37297,7 @@ _wrap_vector_uint64_t_select(int argc, VALUE *argv, VALUE self) {
   std::vector< uint64_t > *arg1 = (std::vector< uint64_t > *) 0 ;
   void *argp1 = 0 ;
   int res1 = 0 ;
-  std::vector< unsigned long,std::allocator< unsigned long > > *result = 0 ;
+  std::vector< unsigned long long,std::allocator< unsigned long long > > *result = 0 ;
   VALUE vresult = Qnil;
   
   if ((argc < 0) || (argc > 0)) {
@@ -37310,7 +37313,7 @@ _wrap_vector_uint64_t_select(int argc, VALUE *argv, VALUE self) {
     {
       rrrb::CallError rrrb_err;
       try {
-        result = (std::vector< unsigned long,std::allocator< unsigned long > > *)std_vector_Sl_uint64_t_Sg__select(arg1);
+        result = (std::vector< unsigned long long,std::allocator< unsigned long long > > *)std_vector_Sl_uint64_t_Sg__select(arg1);
       }
       RRRB_CATCH_INTO(rrrb_err)
       if (rrrb_err.pending) rrrb_exc = rrrb::error_info_to_ruby(rrrb_err.info);
@@ -37335,7 +37338,7 @@ Delete an element at a certain index.
 SWIGINTERN VALUE
 _wrap_vector_uint64_t_delete_at(int argc, VALUE *argv, VALUE self) {
   std::vector< uint64_t > *arg1 = (std::vector< uint64_t > *) 0 ;
-  std::vector< unsigned long >::difference_type arg2 ;
+  std::vector< unsigned long long >::difference_type arg2 ;
   void *argp1 = 0 ;
   int res1 = 0 ;
   ptrdiff_t val2 ;
@@ -37353,9 +37356,9 @@ _wrap_vector_uint64_t_delete_at(int argc, VALUE *argv, VALUE self) {
   arg1 = reinterpret_cast< std::vector< uint64_t > * >(argp1);
   ecode2 = SWIG_AsVal_ptrdiff_t(argv[0], &val2);
   if (!SWIG_IsOK(ecode2)) {
-    SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "std::vector< unsigned long >::difference_type","delete_at", 2, argv[0] ));
+    SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "std::vector< unsigned long long >::difference_type","delete_at", 2, argv[0] ));
   } 
-  arg2 = static_cast< std::vector< unsigned long >::difference_type >(val2);
+  arg2 = static_cast< std::vector< unsigned long long >::difference_type >(val2);
   {
     VALUE rrrb_exc = Qnil;
     {
@@ -37386,7 +37389,7 @@ Return element at a certain index.
 SWIGINTERN VALUE
 _wrap_vector_uint64_t_at(int argc, VALUE *argv, VALUE self) {
   std::vector< uint64_t > *arg1 = (std::vector< uint64_t > *) 0 ;
-  std::vector< unsigned long >::difference_type arg2 ;
+  std::vector< unsigned long long >::difference_type arg2 ;
   void *argp1 = 0 ;
   int res1 = 0 ;
   ptrdiff_t val2 ;
@@ -37404,15 +37407,15 @@ _wrap_vector_uint64_t_at(int argc, VALUE *argv, VALUE self) {
   arg1 = reinterpret_cast< std::vector< uint64_t > * >(argp1);
   ecode2 = SWIG_AsVal_ptrdiff_t(argv[0], &val2);
   if (!SWIG_IsOK(ecode2)) {
-    SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "std::vector< unsigned long >::difference_type","at", 2, argv[0] ));
+    SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "std::vector< unsigned long long >::difference_type","at", 2, argv[0] ));
   } 
-  arg2 = static_cast< std::vector< unsigned long >::difference_type >(val2);
+  arg2 = static_cast< std::vector< unsigned long long >::difference_type >(val2);
   {
     VALUE rrrb_exc = Qnil;
     {
       rrrb::CallError rrrb_err;
       try {
-        result = (VALUE)std_vector_Sl_uint64_t_Sg__at((std::vector< unsigned long > const *)arg1,SWIG_STD_MOVE(arg2));
+        result = (VALUE)std_vector_Sl_uint64_t_Sg__at((std::vector< unsigned long long > const *)arg1,SWIG_STD_MOVE(arg2));
       }
       RRRB_CATCH_INTO(rrrb_err)
       if (rrrb_err.pending) rrrb_exc = rrrb::error_info_to_ruby(rrrb_err.info);
@@ -37439,8 +37442,8 @@ Element accessor/slicing.
 SWIGINTERN VALUE
 _wrap_vector_uint64_t___getitem____SWIG_0(int argc, VALUE *argv, VALUE self) {
   std::vector< uint64_t > *arg1 = (std::vector< uint64_t > *) 0 ;
-  std::vector< unsigned long >::difference_type arg2 ;
-  std::vector< unsigned long >::difference_type arg3 ;
+  std::vector< unsigned long long >::difference_type arg2 ;
+  std::vector< unsigned long long >::difference_type arg3 ;
   void *argp1 = 0 ;
   int res1 = 0 ;
   ptrdiff_t val2 ;
@@ -37460,21 +37463,21 @@ _wrap_vector_uint64_t___getitem____SWIG_0(int argc, VALUE *argv, VALUE self) {
   arg1 = reinterpret_cast< std::vector< uint64_t > * >(argp1);
   ecode2 = SWIG_AsVal_ptrdiff_t(argv[0], &val2);
   if (!SWIG_IsOK(ecode2)) {
-    SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "std::vector< unsigned long >::difference_type","__getitem__", 2, argv[0] ));
+    SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "std::vector< unsigned long long >::difference_type","__getitem__", 2, argv[0] ));
   } 
-  arg2 = static_cast< std::vector< unsigned long >::difference_type >(val2);
+  arg2 = static_cast< std::vector< unsigned long long >::difference_type >(val2);
   ecode3 = SWIG_AsVal_ptrdiff_t(argv[1], &val3);
   if (!SWIG_IsOK(ecode3)) {
-    SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "std::vector< unsigned long >::difference_type","__getitem__", 3, argv[1] ));
+    SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "std::vector< unsigned long long >::difference_type","__getitem__", 3, argv[1] ));
   } 
-  arg3 = static_cast< std::vector< unsigned long >::difference_type >(val3);
+  arg3 = static_cast< std::vector< unsigned long long >::difference_type >(val3);
   {
     VALUE rrrb_exc = Qnil;
     {
       rrrb::CallError rrrb_err;
       try {
         try {
-          result = (VALUE)std_vector_Sl_uint64_t_Sg____getitem____SWIG_0((std::vector< unsigned long > const *)arg1,SWIG_STD_MOVE(arg2),SWIG_STD_MOVE(arg3));
+          result = (VALUE)std_vector_Sl_uint64_t_Sg____getitem____SWIG_0((std::vector< unsigned long long > const *)arg1,SWIG_STD_MOVE(arg2),SWIG_STD_MOVE(arg3));
         } catch(std::invalid_argument &_e) {
           throw _e;
         }
@@ -37494,7 +37497,7 @@ fail:
 SWIGINTERN VALUE
 _wrap_vector_uint64_t___getitem____SWIG_1(int argc, VALUE *argv, VALUE self) {
   std::vector< uint64_t > *arg1 = (std::vector< uint64_t > *) 0 ;
-  std::vector< unsigned long >::difference_type arg2 ;
+  std::vector< unsigned long long >::difference_type arg2 ;
   void *argp1 = 0 ;
   int res1 = 0 ;
   ptrdiff_t val2 ;
@@ -37512,15 +37515,15 @@ _wrap_vector_uint64_t___getitem____SWIG_1(int argc, VALUE *argv, VALUE self) {
   arg1 = reinterpret_cast< std::vector< uint64_t > * >(argp1);
   ecode2 = SWIG_AsVal_ptrdiff_t(argv[0], &val2);
   if (!SWIG_IsOK(ecode2)) {
-    SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "std::vector< unsigned long >::difference_type","__getitem__", 2, argv[0] ));
+    SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "std::vector< unsigned long long >::difference_type","__getitem__", 2, argv[0] ));
   } 
-  arg2 = static_cast< std::vector< unsigned long >::difference_type >(val2);
+  arg2 = static_cast< std::vector< unsigned long long >::difference_type >(val2);
   {
     VALUE rrrb_exc = Qnil;
     {
       rrrb::CallError rrrb_err;
       try {
-        result = (VALUE)std_vector_Sl_uint64_t_Sg____getitem____SWIG_1((std::vector< unsigned long > const *)arg1,SWIG_STD_MOVE(arg2));
+        result = (VALUE)std_vector_Sl_uint64_t_Sg____getitem____SWIG_1((std::vector< unsigned long long > const *)arg1,SWIG_STD_MOVE(arg2));
       }
       RRRB_CATCH_INTO(rrrb_err)
       if (rrrb_err.pending) rrrb_exc = rrrb::error_info_to_ruby(rrrb_err.info);
@@ -37558,7 +37561,7 @@ _wrap_vector_uint64_t___getitem____SWIG_2(int argc, VALUE *argv, VALUE self) {
       rrrb::CallError rrrb_err;
       try {
         try {
-          result = (VALUE)std_vector_Sl_uint64_t_Sg____getitem____SWIG_2((std::vector< unsigned long > const *)arg1,arg2);
+          result = (VALUE)std_vector_Sl_uint64_t_Sg____getitem____SWIG_2((std::vector< unsigned long long > const *)arg1,arg2);
         } catch(std::invalid_argument &_e) {
           throw _e;
         }
@@ -37588,7 +37591,7 @@ SWIGINTERN VALUE _wrap_vector_uint64_t___getitem__(int nargs, VALUE *args, VALUE
   }
   if (argc == 2) {
     int _v = 0;
-    int res = swig::asptr(argv[0], (std::vector< unsigned long,std::allocator< unsigned long > >**)(0));
+    int res = swig::asptr(argv[0], (std::vector< unsigned long long,std::allocator< unsigned long long > >**)(0));
     _v = SWIG_CheckState(res);
     if (_v) {
       {
@@ -37602,7 +37605,7 @@ SWIGINTERN VALUE _wrap_vector_uint64_t___getitem__(int nargs, VALUE *args, VALUE
   }
   if (argc == 2) {
     int _v = 0;
-    int res = swig::asptr(argv[0], (std::vector< unsigned long,std::allocator< unsigned long > >**)(0));
+    int res = swig::asptr(argv[0], (std::vector< unsigned long long,std::allocator< unsigned long long > >**)(0));
     _v = SWIG_CheckState(res);
     if (_v) {
       _v = (argv[1] != 0);
@@ -37613,7 +37616,7 @@ SWIGINTERN VALUE _wrap_vector_uint64_t___getitem__(int nargs, VALUE *args, VALUE
   }
   if (argc == 3) {
     int _v = 0;
-    int res = swig::asptr(argv[0], (std::vector< unsigned long,std::allocator< unsigned long > >**)(0));
+    int res = swig::asptr(argv[0], (std::vector< unsigned long long,std::allocator< unsigned long long > >**)(0));
     _v = SWIG_CheckState(res);
     if (_v) {
       {
@@ -37634,8 +37637,8 @@ SWIGINTERN VALUE _wrap_vector_uint64_t___getitem__(int nargs, VALUE *args, VALUE
   
 fail:
   Ruby_Format_OverloadedError( argc, 4, "__getitem__", 
-    "    VALUE __getitem__(std::vector< unsigned long >::difference_type i, std::vector< unsigned long >::difference_type length)\n"
-    "    VALUE __getitem__(std::vector< unsigned long >::difference_type i)\n"
+    "    VALUE __getitem__(std::vector< unsigned long long >::difference_type i, std::vector< unsigned long long >::difference_type length)\n"
+    "    VALUE __getitem__(std::vector< unsigned long long >::difference_type i)\n"
     "    VALUE __getitem__(VALUE i)\n");
   
   return Qnil;
@@ -37654,14 +37657,14 @@ Element setter/slicing.
 SWIGINTERN VALUE
 _wrap_vector_uint64_t___setitem____SWIG_0(int argc, VALUE *argv, VALUE self) {
   std::vector< uint64_t > *arg1 = (std::vector< uint64_t > *) 0 ;
-  std::vector< unsigned long >::difference_type arg2 ;
-  std::vector< unsigned long >::value_type *arg3 = 0 ;
+  std::vector< unsigned long long >::difference_type arg2 ;
+  std::vector< unsigned long long >::value_type *arg3 = 0 ;
   void *argp1 = 0 ;
   int res1 = 0 ;
   ptrdiff_t val2 ;
   int ecode2 = 0 ;
-  std::vector< unsigned long >::value_type temp3 ;
-  unsigned long val3 ;
+  std::vector< unsigned long long >::value_type temp3 ;
+  unsigned long long val3 ;
   int ecode3 = 0 ;
   VALUE result;
   VALUE vresult = Qnil;
@@ -37676,14 +37679,14 @@ _wrap_vector_uint64_t___setitem____SWIG_0(int argc, VALUE *argv, VALUE self) {
   arg1 = reinterpret_cast< std::vector< uint64_t > * >(argp1);
   ecode2 = SWIG_AsVal_ptrdiff_t(argv[0], &val2);
   if (!SWIG_IsOK(ecode2)) {
-    SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "std::vector< unsigned long >::difference_type","__setitem__", 2, argv[0] ));
+    SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "std::vector< unsigned long long >::difference_type","__setitem__", 2, argv[0] ));
   } 
-  arg2 = static_cast< std::vector< unsigned long >::difference_type >(val2);
-  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+  arg2 = static_cast< std::vector< unsigned long long >::difference_type >(val2);
+  ecode3 = SWIG_AsVal_unsigned_SS_long_SS_long(argv[1], &val3);
   if (!SWIG_IsOK(ecode3)) {
-    SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "std::vector< unsigned long >::value_type","__setitem__", 3, argv[1] ));
+    SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "std::vector< unsigned long long >::value_type","__setitem__", 3, argv[1] ));
   } 
-  temp3 = static_cast< std::vector< unsigned long >::value_type >(val3);
+  temp3 = static_cast< std::vector< unsigned long long >::value_type >(val3);
   arg3 = &temp3;
   {
     VALUE rrrb_exc = Qnil;
@@ -37691,7 +37694,7 @@ _wrap_vector_uint64_t___setitem____SWIG_0(int argc, VALUE *argv, VALUE self) {
       rrrb::CallError rrrb_err;
       try {
         try {
-          result = (VALUE)std_vector_Sl_uint64_t_Sg____setitem____SWIG_0(arg1,SWIG_STD_MOVE(arg2),(unsigned long const &)*arg3);
+          result = (VALUE)std_vector_Sl_uint64_t_Sg____setitem____SWIG_0(arg1,SWIG_STD_MOVE(arg2),(unsigned long long const &)*arg3);
         } catch(std::invalid_argument &_e) {
           throw _e;
         } catch(std::out_of_range &_e) {
@@ -37713,9 +37716,9 @@ fail:
 SWIGINTERN VALUE
 _wrap_vector_uint64_t___setitem____SWIG_1(int argc, VALUE *argv, VALUE self) {
   std::vector< uint64_t > *arg1 = (std::vector< uint64_t > *) 0 ;
-  std::vector< unsigned long >::difference_type arg2 ;
-  std::vector< unsigned long >::difference_type arg3 ;
-  std::vector< unsigned long,std::allocator< unsigned long > > *arg4 = 0 ;
+  std::vector< unsigned long long >::difference_type arg2 ;
+  std::vector< unsigned long long >::difference_type arg3 ;
+  std::vector< unsigned long long,std::allocator< unsigned long long > > *arg4 = 0 ;
   void *argp1 = 0 ;
   int res1 = 0 ;
   ptrdiff_t val2 ;
@@ -37736,22 +37739,22 @@ _wrap_vector_uint64_t___setitem____SWIG_1(int argc, VALUE *argv, VALUE self) {
   arg1 = reinterpret_cast< std::vector< uint64_t > * >(argp1);
   ecode2 = SWIG_AsVal_ptrdiff_t(argv[0], &val2);
   if (!SWIG_IsOK(ecode2)) {
-    SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "std::vector< unsigned long >::difference_type","__setitem__", 2, argv[0] ));
+    SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "std::vector< unsigned long long >::difference_type","__setitem__", 2, argv[0] ));
   } 
-  arg2 = static_cast< std::vector< unsigned long >::difference_type >(val2);
+  arg2 = static_cast< std::vector< unsigned long long >::difference_type >(val2);
   ecode3 = SWIG_AsVal_ptrdiff_t(argv[1], &val3);
   if (!SWIG_IsOK(ecode3)) {
-    SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "std::vector< unsigned long >::difference_type","__setitem__", 3, argv[1] ));
+    SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "std::vector< unsigned long long >::difference_type","__setitem__", 3, argv[1] ));
   } 
-  arg3 = static_cast< std::vector< unsigned long >::difference_type >(val3);
+  arg3 = static_cast< std::vector< unsigned long long >::difference_type >(val3);
   {
-    std::vector< unsigned long,std::allocator< unsigned long > > *ptr = (std::vector< unsigned long,std::allocator< unsigned long > > *)0;
+    std::vector< unsigned long long,std::allocator< unsigned long long > > *ptr = (std::vector< unsigned long long,std::allocator< unsigned long long > > *)0;
     res4 = swig::asptr(argv[2], &ptr);
     if (!SWIG_IsOK(res4)) {
-      SWIG_exception_fail(SWIG_ArgError(res4), Ruby_Format_TypeError( "", "std::vector< unsigned long,std::allocator< unsigned long > > const &","__setitem__", 4, argv[2] )); 
+      SWIG_exception_fail(SWIG_ArgError(res4), Ruby_Format_TypeError( "", "std::vector< unsigned long long,std::allocator< unsigned long long > > const &","__setitem__", 4, argv[2] )); 
     }
     if (!ptr) {
-      SWIG_exception_fail(SWIG_ValueError, Ruby_Format_TypeError("invalid null reference ", "std::vector< unsigned long,std::allocator< unsigned long > > const &","__setitem__", 4, argv[2])); 
+      SWIG_exception_fail(SWIG_ValueError, Ruby_Format_TypeError("invalid null reference ", "std::vector< unsigned long long,std::allocator< unsigned long long > > const &","__setitem__", 4, argv[2])); 
     }
     arg4 = ptr;
   }
@@ -37761,7 +37764,7 @@ _wrap_vector_uint64_t___setitem____SWIG_1(int argc, VALUE *argv, VALUE self) {
       rrrb::CallError rrrb_err;
       try {
         try {
-          result = (VALUE)std_vector_Sl_uint64_t_Sg____setitem____SWIG_1(arg1,SWIG_STD_MOVE(arg2),SWIG_STD_MOVE(arg3),(std::vector< unsigned long,std::allocator< unsigned long > > const &)*arg4);
+          result = (VALUE)std_vector_Sl_uint64_t_Sg____setitem____SWIG_1(arg1,SWIG_STD_MOVE(arg2),SWIG_STD_MOVE(arg3),(std::vector< unsigned long long,std::allocator< unsigned long long > > const &)*arg4);
         } catch(std::invalid_argument &_e) {
           throw _e;
         }
@@ -37793,7 +37796,7 @@ SWIGINTERN VALUE _wrap_vector_uint64_t___setitem__(int nargs, VALUE *args, VALUE
   }
   if (argc == 3) {
     int _v = 0;
-    int res = swig::asptr(argv[0], (std::vector< unsigned long,std::allocator< unsigned long > >**)(0));
+    int res = swig::asptr(argv[0], (std::vector< unsigned long long,std::allocator< unsigned long long > >**)(0));
     _v = SWIG_CheckState(res);
     if (_v) {
       {
@@ -37802,7 +37805,7 @@ SWIGINTERN VALUE _wrap_vector_uint64_t___setitem__(int nargs, VALUE *args, VALUE
       }
       if (_v) {
         {
-          int res = SWIG_AsVal_unsigned_SS_long(argv[2], NULL);
+          int res = SWIG_AsVal_unsigned_SS_long_SS_long(argv[2], NULL);
           _v = SWIG_CheckState(res);
         }
         if (_v) {
@@ -37813,7 +37816,7 @@ SWIGINTERN VALUE _wrap_vector_uint64_t___setitem__(int nargs, VALUE *args, VALUE
   }
   if (argc == 4) {
     int _v = 0;
-    int res = swig::asptr(argv[0], (std::vector< unsigned long,std::allocator< unsigned long > >**)(0));
+    int res = swig::asptr(argv[0], (std::vector< unsigned long long,std::allocator< unsigned long long > >**)(0));
     _v = SWIG_CheckState(res);
     if (_v) {
       {
@@ -37826,7 +37829,7 @@ SWIGINTERN VALUE _wrap_vector_uint64_t___setitem__(int nargs, VALUE *args, VALUE
           _v = SWIG_CheckState(res);
         }
         if (_v) {
-          int res = swig::asptr(argv[3], (std::vector< unsigned long,std::allocator< unsigned long > >**)(0));
+          int res = swig::asptr(argv[3], (std::vector< unsigned long long,std::allocator< unsigned long long > >**)(0));
           _v = SWIG_CheckState(res);
           if (_v) {
             return _wrap_vector_uint64_t___setitem____SWIG_1(nargs, args, self);
@@ -37838,8 +37841,8 @@ SWIGINTERN VALUE _wrap_vector_uint64_t___setitem__(int nargs, VALUE *args, VALUE
   
 fail:
   Ruby_Format_OverloadedError( argc, 5, "__setitem__", 
-    "    VALUE __setitem__(std::vector< unsigned long >::difference_type i, std::vector< unsigned long >::value_type const &x)\n"
-    "    VALUE __setitem__(std::vector< unsigned long >::difference_type i, std::vector< unsigned long >::difference_type length, std::vector< unsigned long,std::allocator< unsigned long > > const &v)\n");
+    "    VALUE __setitem__(std::vector< unsigned long long >::difference_type i, std::vector< unsigned long long >::value_type const &x)\n"
+    "    VALUE __setitem__(std::vector< unsigned long long >::difference_type i, std::vector< unsigned long long >::difference_type length, std::vector< unsigned long long,std::allocator< unsigned long long > > const &v)\n");
   
   return Qnil;
 }
@@ -37858,7 +37861,7 @@ _wrap_vector_uint64_t_rejectN___(int argc, VALUE *argv, VALUE self) {
   std::vector< uint64_t > *arg1 = (std::vector< uint64_t > *) 0 ;
   void *argp1 = 0 ;
   int res1 = 0 ;
-  std::vector< unsigned long,std::allocator< unsigned long > > *result = 0 ;
+  std::vector< unsigned long long,std::allocator< unsigned long long > > *result = 0 ;
   VALUE vresult = Qnil;
   
   if ((argc < 0) || (argc > 0)) {
@@ -37874,7 +37877,7 @@ _wrap_vector_uint64_t_rejectN___(int argc, VALUE *argv, VALUE self) {
     {
       rrrb::CallError rrrb_err;
       try {
-        result = (std::vector< unsigned long,std::allocator< unsigned long > > *)std_vector_Sl_uint64_t_Sg__reject_bang(arg1);
+        result = (std::vector< unsigned long long,std::allocator< unsigned long long > > *)std_vector_Sl_uint64_t_Sg__reject_bang(arg1);
       }
       RRRB_CATCH_INTO(rrrb_err)
       if (rrrb_err.pending) rrrb_exc = rrrb::error_info_to_ruby(rrrb_err.info);
@@ -37935,20 +37938,20 @@ fail:
   Document-method: RobotRaconteur::Native::vector_uint64_t.push
 
   call-seq:
-    push(e) -> std::vector< unsigned long >::value_type const
+    push(e) -> std::vector< unsigned long long >::value_type const
 
 Add an element at the end of the vector_uint64_t.
 */
 SWIGINTERN VALUE
 _wrap_vector_uint64_t_push(int argc, VALUE *argv, VALUE self) {
   std::vector< uint64_t > *arg1 = (std::vector< uint64_t > *) 0 ;
-  std::vector< unsigned long >::value_type *arg2 = 0 ;
+  std::vector< unsigned long long >::value_type *arg2 = 0 ;
   void *argp1 = 0 ;
   int res1 = 0 ;
-  std::vector< unsigned long >::value_type temp2 ;
-  unsigned long val2 ;
+  std::vector< unsigned long long >::value_type temp2 ;
+  unsigned long long val2 ;
   int ecode2 = 0 ;
-  std::vector< unsigned long >::value_type result;
+  std::vector< unsigned long long >::value_type result;
   VALUE vresult = Qnil;
   
   if ((argc < 1) || (argc > 1)) {
@@ -37959,25 +37962,25 @@ _wrap_vector_uint64_t_push(int argc, VALUE *argv, VALUE self) {
     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "std::vector< uint64_t > *","push", 1, self )); 
   }
   arg1 = reinterpret_cast< std::vector< uint64_t > * >(argp1);
-  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+  ecode2 = SWIG_AsVal_unsigned_SS_long_SS_long(argv[0], &val2);
   if (!SWIG_IsOK(ecode2)) {
-    SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "std::vector< unsigned long >::value_type","push", 2, argv[0] ));
+    SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "std::vector< unsigned long long >::value_type","push", 2, argv[0] ));
   } 
-  temp2 = static_cast< std::vector< unsigned long >::value_type >(val2);
+  temp2 = static_cast< std::vector< unsigned long long >::value_type >(val2);
   arg2 = &temp2;
   {
     VALUE rrrb_exc = Qnil;
     {
       rrrb::CallError rrrb_err;
       try {
-        result = (std::vector< unsigned long >::value_type)std_vector_Sl_uint64_t_Sg__push(arg1,(unsigned long const &)*arg2);
+        result = (std::vector< unsigned long long >::value_type)std_vector_Sl_uint64_t_Sg__push(arg1,(unsigned long long const &)*arg2);
       }
       RRRB_CATCH_INTO(rrrb_err)
       if (rrrb_err.pending) rrrb_exc = rrrb::error_info_to_ruby(rrrb_err.info);
     }
     if (!NIL_P(rrrb_exc)) rb_exc_raise(rrrb_exc);
   }
-  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+  vresult = SWIG_From_unsigned_SS_long_SS_long(static_cast< unsigned long long >(result));
   return vresult;
 fail:
   return Qnil;
@@ -37997,7 +38000,7 @@ _wrap_vector_uint64_t_reject(int argc, VALUE *argv, VALUE self) {
   std::vector< uint64_t > *arg1 = (std::vector< uint64_t > *) 0 ;
   void *argp1 = 0 ;
   int res1 = 0 ;
-  std::vector< unsigned long,std::allocator< unsigned long > > *result = 0 ;
+  std::vector< unsigned long long,std::allocator< unsigned long long > > *result = 0 ;
   VALUE vresult = Qnil;
   
   if ((argc < 0) || (argc > 0)) {
@@ -38013,7 +38016,7 @@ _wrap_vector_uint64_t_reject(int argc, VALUE *argv, VALUE self) {
     {
       rrrb::CallError rrrb_err;
       try {
-        result = (std::vector< unsigned long,std::allocator< unsigned long > > *)std_vector_Sl_uint64_t_Sg__reject(arg1);
+        result = (std::vector< unsigned long long,std::allocator< unsigned long long > > *)std_vector_Sl_uint64_t_Sg__reject(arg1);
       }
       RRRB_CATCH_INTO(rrrb_err)
       if (rrrb_err.pending) rrrb_exc = rrrb::error_info_to_ruby(rrrb_err.info);
@@ -38075,7 +38078,7 @@ fail:
 
   call-seq:
     insert(pos, argc) -> vector_uint64_t
-    insert(pos, x) -> std::vector< unsigned long >::iterator
+    insert(pos, x) -> std::vector< unsigned long long >::iterator
     insert(pos, n, x)
 
 Insert one or more new elements in the vector_uint64_t.
@@ -38083,7 +38086,7 @@ Insert one or more new elements in the vector_uint64_t.
 SWIGINTERN VALUE
 _wrap_vector_uint64_t_insert__SWIG_0(int argc, VALUE *argv, VALUE self) {
   std::vector< uint64_t > *arg1 = (std::vector< uint64_t > *) 0 ;
-  std::vector< unsigned long >::difference_type arg2 ;
+  std::vector< unsigned long long >::difference_type arg2 ;
   int arg3 ;
   VALUE *arg4 = (VALUE *) 0 ;
   void *arg5 = 0 ;
@@ -38091,7 +38094,7 @@ _wrap_vector_uint64_t_insert__SWIG_0(int argc, VALUE *argv, VALUE self) {
   int res1 = 0 ;
   ptrdiff_t val2 ;
   int ecode2 = 0 ;
-  std::vector< unsigned long,std::allocator< unsigned long > > *result = 0 ;
+  std::vector< unsigned long long,std::allocator< unsigned long long > > *result = 0 ;
   VALUE vresult = Qnil;
   
   if (argc < 2) {
@@ -38104,9 +38107,9 @@ _wrap_vector_uint64_t_insert__SWIG_0(int argc, VALUE *argv, VALUE self) {
   arg1 = reinterpret_cast< std::vector< uint64_t > * >(argp1);
   ecode2 = SWIG_AsVal_ptrdiff_t(argv[0], &val2);
   if (!SWIG_IsOK(ecode2)) {
-    SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "std::vector< unsigned long >::difference_type","insert", 2, argv[0] ));
+    SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "std::vector< unsigned long long >::difference_type","insert", 2, argv[0] ));
   } 
-  arg2 = static_cast< std::vector< unsigned long >::difference_type >(val2);
+  arg2 = static_cast< std::vector< unsigned long long >::difference_type >(val2);
   {
     arg3 = argc - 1;
     arg4 = argv + 1;
@@ -38116,7 +38119,7 @@ _wrap_vector_uint64_t_insert__SWIG_0(int argc, VALUE *argv, VALUE self) {
     {
       rrrb::CallError rrrb_err;
       try {
-        result = (std::vector< unsigned long,std::allocator< unsigned long > > *)std_vector_Sl_uint64_t_Sg__insert__SWIG_0(arg1,SWIG_STD_MOVE(arg2),arg3,arg4,arg5);
+        result = (std::vector< unsigned long long,std::allocator< unsigned long long > > *)std_vector_Sl_uint64_t_Sg__insert__SWIG_0(arg1,SWIG_STD_MOVE(arg2),arg3,arg4,arg5);
       }
       RRRB_CATCH_INTO(rrrb_err)
       if (rrrb_err.pending) rrrb_exc = rrrb::error_info_to_ruby(rrrb_err.info);
@@ -38146,7 +38149,7 @@ _wrap_vector_uint64_t_unshift(int argc, VALUE *argv, VALUE self) {
   void *arg4 = 0 ;
   void *argp1 = 0 ;
   int res1 = 0 ;
-  std::vector< unsigned long,std::allocator< unsigned long > > *result = 0 ;
+  std::vector< unsigned long long,std::allocator< unsigned long long > > *result = 0 ;
   VALUE vresult = Qnil;
   
   if (argc < 1) {
@@ -38166,7 +38169,7 @@ _wrap_vector_uint64_t_unshift(int argc, VALUE *argv, VALUE self) {
     {
       rrrb::CallError rrrb_err;
       try {
-        result = (std::vector< unsigned long,std::allocator< unsigned long > > *)std_vector_Sl_uint64_t_Sg__unshift(arg1,arg2,arg3,arg4);
+        result = (std::vector< unsigned long long,std::allocator< unsigned long long > > *)std_vector_Sl_uint64_t_Sg__unshift(arg1,arg2,arg3,arg4);
       }
       RRRB_CATCH_INTO(rrrb_err)
       if (rrrb_err.pending) rrrb_exc = rrrb::error_info_to_ruby(rrrb_err.info);
@@ -38218,7 +38221,7 @@ _wrap_new_vector_uint64_t__SWIG_1(int argc, VALUE *argv, VALUE self) {
     rb_raise(rb_eArgError, "wrong # of arguments(%d for 1)",argc); SWIG_fail;
   }
   {
-    std::vector< unsigned long,std::allocator< unsigned long > > *ptr = (std::vector< unsigned long,std::allocator< unsigned long > > *)0;
+    std::vector< unsigned long long,std::allocator< unsigned long long > > *ptr = (std::vector< unsigned long long,std::allocator< unsigned long long > > *)0;
     res1 = swig::asptr(argv[0], &ptr);
     if (!SWIG_IsOK(res1)) {
       SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "std::vector< uint64_t > const &","vector", 1, argv[0] )); 
@@ -38296,7 +38299,7 @@ fail:
   Document-method: RobotRaconteur::Native::vector_uint64_t.size
 
   call-seq:
-    size -> std::vector< unsigned long >::size_type
+    size -> std::vector< unsigned long long >::size_type
 
 Size or Length of the vector_uint64_t.
 */
@@ -38305,7 +38308,7 @@ _wrap_vector_uint64_t_size(int argc, VALUE *argv, VALUE self) {
   std::vector< uint64_t > *arg1 = (std::vector< uint64_t > *) 0 ;
   void *argp1 = 0 ;
   int res1 = 0 ;
-  std::vector< unsigned long >::size_type result;
+  std::vector< unsigned long long >::size_type result;
   VALUE vresult = Qnil;
   
   if ((argc < 0) || (argc > 0)) {
@@ -38382,7 +38385,7 @@ fail:
   Document-method: RobotRaconteur::Native::vector_uint64_t.begin
 
   call-seq:
-    begin -> std::vector< unsigned long >::iterator
+    begin -> std::vector< unsigned long long >::iterator
 
 Return an iterator to the beginning of the vector_uint64_t.
 */
@@ -38391,7 +38394,7 @@ _wrap_vector_uint64_t_begin(int argc, VALUE *argv, VALUE self) {
   std::vector< uint64_t > *arg1 = (std::vector< uint64_t > *) 0 ;
   void *argp1 = 0 ;
   int res1 = 0 ;
-  SwigValueWrapper< std::vector< unsigned long >::iterator > result;
+  SwigValueWrapper< std::vector< unsigned long long >::iterator > result;
   VALUE vresult = Qnil;
   
   if ((argc < 0) || (argc > 0)) {
@@ -38414,7 +38417,7 @@ _wrap_vector_uint64_t_begin(int argc, VALUE *argv, VALUE self) {
     }
     if (!NIL_P(rrrb_exc)) rb_exc_raise(rrrb_exc);
   }
-  vresult = SWIG_NewPointerObj(swig::make_nonconst_iterator(static_cast< const std::vector< unsigned long >::iterator & >(result),
+  vresult = SWIG_NewPointerObj(swig::make_nonconst_iterator(static_cast< const std::vector< unsigned long long >::iterator & >(result),
       self),
     swig::Iterator::descriptor(),SWIG_POINTER_OWN);
   return vresult;
@@ -38427,7 +38430,7 @@ fail:
   Document-method: RobotRaconteur::Native::vector_uint64_t.end
 
   call-seq:
-    end -> std::vector< unsigned long >::iterator
+    end -> std::vector< unsigned long long >::iterator
 
 Return an iterator to past the end of the vector_uint64_t.
 */
@@ -38436,7 +38439,7 @@ _wrap_vector_uint64_t_end(int argc, VALUE *argv, VALUE self) {
   std::vector< uint64_t > *arg1 = (std::vector< uint64_t > *) 0 ;
   void *argp1 = 0 ;
   int res1 = 0 ;
-  SwigValueWrapper< std::vector< unsigned long >::iterator > result;
+  SwigValueWrapper< std::vector< unsigned long long >::iterator > result;
   VALUE vresult = Qnil;
   
   if ((argc < 0) || (argc > 0)) {
@@ -38459,7 +38462,7 @@ _wrap_vector_uint64_t_end(int argc, VALUE *argv, VALUE self) {
     }
     if (!NIL_P(rrrb_exc)) rb_exc_raise(rrrb_exc);
   }
-  vresult = SWIG_NewPointerObj(swig::make_nonconst_iterator(static_cast< const std::vector< unsigned long >::iterator & >(result),
+  vresult = SWIG_NewPointerObj(swig::make_nonconst_iterator(static_cast< const std::vector< unsigned long long >::iterator & >(result),
       self),
     swig::Iterator::descriptor(),SWIG_POINTER_OWN);
   return vresult;
@@ -38472,7 +38475,7 @@ fail:
   Document-method: RobotRaconteur::Native::vector_uint64_t.rbegin
 
   call-seq:
-    rbegin -> std::vector< unsigned long >::reverse_iterator
+    rbegin -> std::vector< unsigned long long >::reverse_iterator
 
 Return a reverse iterator to the beginning (the end) of the vector_uint64_t.
 */
@@ -38481,7 +38484,7 @@ _wrap_vector_uint64_t_rbegin(int argc, VALUE *argv, VALUE self) {
   std::vector< uint64_t > *arg1 = (std::vector< uint64_t > *) 0 ;
   void *argp1 = 0 ;
   int res1 = 0 ;
-  SwigValueWrapper< std::vector< unsigned long >::reverse_iterator > result;
+  SwigValueWrapper< std::vector< unsigned long long >::reverse_iterator > result;
   VALUE vresult = Qnil;
   
   if ((argc < 0) || (argc > 0)) {
@@ -38504,7 +38507,7 @@ _wrap_vector_uint64_t_rbegin(int argc, VALUE *argv, VALUE self) {
     }
     if (!NIL_P(rrrb_exc)) rb_exc_raise(rrrb_exc);
   }
-  vresult = SWIG_NewPointerObj(swig::make_nonconst_iterator(static_cast< const std::vector< unsigned long >::reverse_iterator & >(result),
+  vresult = SWIG_NewPointerObj(swig::make_nonconst_iterator(static_cast< const std::vector< unsigned long long >::reverse_iterator & >(result),
       self),
     swig::Iterator::descriptor(),SWIG_POINTER_OWN);
   return vresult;
@@ -38517,7 +38520,7 @@ fail:
   Document-method: RobotRaconteur::Native::vector_uint64_t.rend
 
   call-seq:
-    rend -> std::vector< unsigned long >::reverse_iterator
+    rend -> std::vector< unsigned long long >::reverse_iterator
 
 Return a reverse iterator to past the end (past the beginning) of the vector_uint64_t.
 */
@@ -38526,7 +38529,7 @@ _wrap_vector_uint64_t_rend(int argc, VALUE *argv, VALUE self) {
   std::vector< uint64_t > *arg1 = (std::vector< uint64_t > *) 0 ;
   void *argp1 = 0 ;
   int res1 = 0 ;
-  SwigValueWrapper< std::vector< unsigned long >::reverse_iterator > result;
+  SwigValueWrapper< std::vector< unsigned long long >::reverse_iterator > result;
   VALUE vresult = Qnil;
   
   if ((argc < 0) || (argc > 0)) {
@@ -38549,7 +38552,7 @@ _wrap_vector_uint64_t_rend(int argc, VALUE *argv, VALUE self) {
     }
     if (!NIL_P(rrrb_exc)) rb_exc_raise(rrrb_exc);
   }
-  vresult = SWIG_NewPointerObj(swig::make_nonconst_iterator(static_cast< const std::vector< unsigned long >::reverse_iterator & >(result),
+  vresult = SWIG_NewPointerObj(swig::make_nonconst_iterator(static_cast< const std::vector< unsigned long long >::reverse_iterator & >(result),
       self),
     swig::Iterator::descriptor(),SWIG_POINTER_OWN);
   return vresult;
@@ -38603,7 +38606,7 @@ _wrap_vector_uint64_t_get_allocator(int argc, VALUE *argv, VALUE self) {
   std::vector< uint64_t > *arg1 = (std::vector< uint64_t > *) 0 ;
   void *argp1 = 0 ;
   int res1 = 0 ;
-  SwigValueWrapper< std::allocator< unsigned long > > result;
+  SwigValueWrapper< std::allocator< unsigned long long > > result;
   VALUE vresult = Qnil;
   
   if ((argc < 0) || (argc > 0)) {
@@ -38626,7 +38629,7 @@ _wrap_vector_uint64_t_get_allocator(int argc, VALUE *argv, VALUE self) {
     }
     if (!NIL_P(rrrb_exc)) rb_exc_raise(rrrb_exc);
   }
-  vresult = SWIG_NewPointerObj((new std::vector< unsigned long >::allocator_type(result)), SWIGTYPE_p_std__allocatorT_unsigned_long_t, SWIG_POINTER_OWN |  0 );
+  vresult = SWIG_NewPointerObj((new std::vector< unsigned long long >::allocator_type(result)), SWIGTYPE_p_std__allocatorT_unsigned_long_long_t, SWIG_POINTER_OWN |  0 );
   return vresult;
 fail:
   return Qnil;
@@ -38635,7 +38638,7 @@ fail:
 
 SWIGINTERN VALUE
 _wrap_new_vector_uint64_t__SWIG_2(int argc, VALUE *argv, VALUE self) {
-  std::vector< unsigned long >::size_type arg1 ;
+  std::vector< unsigned long long >::size_type arg1 ;
   size_t val1 ;
   int ecode1 = 0 ;
   const char *classname SWIGUNUSED = "RobotRaconteur::Native::vector_uint64_t";
@@ -38646,9 +38649,9 @@ _wrap_new_vector_uint64_t__SWIG_2(int argc, VALUE *argv, VALUE self) {
   }
   ecode1 = SWIG_AsVal_size_t(argv[0], &val1);
   if (!SWIG_IsOK(ecode1)) {
-    SWIG_exception_fail(SWIG_ArgError(ecode1), Ruby_Format_TypeError( "", "std::vector< unsigned long >::size_type","vector", 1, argv[0] ));
+    SWIG_exception_fail(SWIG_ArgError(ecode1), Ruby_Format_TypeError( "", "std::vector< unsigned long long >::size_type","vector", 1, argv[0] ));
   } 
-  arg1 = static_cast< std::vector< unsigned long >::size_type >(val1);
+  arg1 = static_cast< std::vector< unsigned long long >::size_type >(val1);
   {
     VALUE rrrb_exc = Qnil;
     {
@@ -38680,7 +38683,7 @@ Resize the size of the vector_uint64_t.
 SWIGINTERN VALUE
 _wrap_vector_uint64_t_resize__SWIG_0(int argc, VALUE *argv, VALUE self) {
   std::vector< uint64_t > *arg1 = (std::vector< uint64_t > *) 0 ;
-  std::vector< unsigned long >::size_type arg2 ;
+  std::vector< unsigned long long >::size_type arg2 ;
   void *argp1 = 0 ;
   int res1 = 0 ;
   size_t val2 ;
@@ -38696,9 +38699,9 @@ _wrap_vector_uint64_t_resize__SWIG_0(int argc, VALUE *argv, VALUE self) {
   arg1 = reinterpret_cast< std::vector< uint64_t > * >(argp1);
   ecode2 = SWIG_AsVal_size_t(argv[0], &val2);
   if (!SWIG_IsOK(ecode2)) {
-    SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "std::vector< unsigned long >::size_type","resize", 2, argv[0] ));
+    SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "std::vector< unsigned long long >::size_type","resize", 2, argv[0] ));
   } 
-  arg2 = static_cast< std::vector< unsigned long >::size_type >(val2);
+  arg2 = static_cast< std::vector< unsigned long long >::size_type >(val2);
   {
     VALUE rrrb_exc = Qnil;
     {
@@ -38721,20 +38724,20 @@ fail:
   Document-method: RobotRaconteur::Native::vector_uint64_t.erase
 
   call-seq:
-    erase(pos) -> std::vector< unsigned long >::iterator
-    erase(first, last) -> std::vector< unsigned long >::iterator
+    erase(pos) -> std::vector< unsigned long long >::iterator
+    erase(first, last) -> std::vector< unsigned long long >::iterator
 
 Delete a portion of the vector_uint64_t.
 */
 SWIGINTERN VALUE
 _wrap_vector_uint64_t_erase__SWIG_0(int argc, VALUE *argv, VALUE self) {
   std::vector< uint64_t > *arg1 = (std::vector< uint64_t > *) 0 ;
-  SwigValueWrapper< std::vector< unsigned long >::iterator > arg2 ;
+  SwigValueWrapper< std::vector< unsigned long long >::iterator > arg2 ;
   void *argp1 = 0 ;
   int res1 = 0 ;
   swig::Iterator *iter2 = 0 ;
   int res2 ;
-  SwigValueWrapper< std::vector< unsigned long >::iterator > result;
+  SwigValueWrapper< std::vector< unsigned long long >::iterator > result;
   VALUE vresult = Qnil;
   
   if ((argc < 1) || (argc > 1)) {
@@ -38747,13 +38750,13 @@ _wrap_vector_uint64_t_erase__SWIG_0(int argc, VALUE *argv, VALUE self) {
   arg1 = reinterpret_cast< std::vector< uint64_t > * >(argp1);
   res2 = SWIG_ConvertPtr(argv[0], SWIG_as_voidptrptr(&iter2), swig::Iterator::descriptor(), 0);
   if (!SWIG_IsOK(res2) || !iter2) {
-    SWIG_exception_fail(SWIG_ArgError(SWIG_TypeError), Ruby_Format_TypeError( "", "std::vector< unsigned long >::iterator","erase", 2, argv[0] ));
+    SWIG_exception_fail(SWIG_ArgError(SWIG_TypeError), Ruby_Format_TypeError( "", "std::vector< unsigned long long >::iterator","erase", 2, argv[0] ));
   } else {
-    swig::Iterator_T<std::vector< unsigned long >::iterator > *iter_t = dynamic_cast<swig::Iterator_T<std::vector< unsigned long >::iterator > *>(iter2);
+    swig::Iterator_T<std::vector< unsigned long long >::iterator > *iter_t = dynamic_cast<swig::Iterator_T<std::vector< unsigned long long >::iterator > *>(iter2);
     if (iter_t) {
       arg2 = iter_t->get_current();
     } else {
-      SWIG_exception_fail(SWIG_ArgError(SWIG_TypeError), Ruby_Format_TypeError( "", "std::vector< unsigned long >::iterator","erase", 2, argv[0] ));
+      SWIG_exception_fail(SWIG_ArgError(SWIG_TypeError), Ruby_Format_TypeError( "", "std::vector< unsigned long long >::iterator","erase", 2, argv[0] ));
     }
   }
   {
@@ -38768,7 +38771,7 @@ _wrap_vector_uint64_t_erase__SWIG_0(int argc, VALUE *argv, VALUE self) {
     }
     if (!NIL_P(rrrb_exc)) rb_exc_raise(rrrb_exc);
   }
-  vresult = SWIG_NewPointerObj(swig::make_nonconst_iterator(static_cast< const std::vector< unsigned long >::iterator & >(result),
+  vresult = SWIG_NewPointerObj(swig::make_nonconst_iterator(static_cast< const std::vector< unsigned long long >::iterator & >(result),
       self),
     swig::Iterator::descriptor(),SWIG_POINTER_OWN);
   return vresult;
@@ -38780,15 +38783,15 @@ fail:
 SWIGINTERN VALUE
 _wrap_vector_uint64_t_erase__SWIG_1(int argc, VALUE *argv, VALUE self) {
   std::vector< uint64_t > *arg1 = (std::vector< uint64_t > *) 0 ;
-  SwigValueWrapper< std::vector< unsigned long >::iterator > arg2 ;
-  SwigValueWrapper< std::vector< unsigned long >::iterator > arg3 ;
+  SwigValueWrapper< std::vector< unsigned long long >::iterator > arg2 ;
+  SwigValueWrapper< std::vector< unsigned long long >::iterator > arg3 ;
   void *argp1 = 0 ;
   int res1 = 0 ;
   swig::Iterator *iter2 = 0 ;
   int res2 ;
   swig::Iterator *iter3 = 0 ;
   int res3 ;
-  SwigValueWrapper< std::vector< unsigned long >::iterator > result;
+  SwigValueWrapper< std::vector< unsigned long long >::iterator > result;
   VALUE vresult = Qnil;
   
   if ((argc < 2) || (argc > 2)) {
@@ -38801,24 +38804,24 @@ _wrap_vector_uint64_t_erase__SWIG_1(int argc, VALUE *argv, VALUE self) {
   arg1 = reinterpret_cast< std::vector< uint64_t > * >(argp1);
   res2 = SWIG_ConvertPtr(argv[0], SWIG_as_voidptrptr(&iter2), swig::Iterator::descriptor(), 0);
   if (!SWIG_IsOK(res2) || !iter2) {
-    SWIG_exception_fail(SWIG_ArgError(SWIG_TypeError), Ruby_Format_TypeError( "", "std::vector< unsigned long >::iterator","erase", 2, argv[0] ));
+    SWIG_exception_fail(SWIG_ArgError(SWIG_TypeError), Ruby_Format_TypeError( "", "std::vector< unsigned long long >::iterator","erase", 2, argv[0] ));
   } else {
-    swig::Iterator_T<std::vector< unsigned long >::iterator > *iter_t = dynamic_cast<swig::Iterator_T<std::vector< unsigned long >::iterator > *>(iter2);
+    swig::Iterator_T<std::vector< unsigned long long >::iterator > *iter_t = dynamic_cast<swig::Iterator_T<std::vector< unsigned long long >::iterator > *>(iter2);
     if (iter_t) {
       arg2 = iter_t->get_current();
     } else {
-      SWIG_exception_fail(SWIG_ArgError(SWIG_TypeError), Ruby_Format_TypeError( "", "std::vector< unsigned long >::iterator","erase", 2, argv[0] ));
+      SWIG_exception_fail(SWIG_ArgError(SWIG_TypeError), Ruby_Format_TypeError( "", "std::vector< unsigned long long >::iterator","erase", 2, argv[0] ));
     }
   }
   res3 = SWIG_ConvertPtr(argv[1], SWIG_as_voidptrptr(&iter3), swig::Iterator::descriptor(), 0);
   if (!SWIG_IsOK(res3) || !iter3) {
-    SWIG_exception_fail(SWIG_ArgError(SWIG_TypeError), Ruby_Format_TypeError( "", "std::vector< unsigned long >::iterator","erase", 3, argv[1] ));
+    SWIG_exception_fail(SWIG_ArgError(SWIG_TypeError), Ruby_Format_TypeError( "", "std::vector< unsigned long long >::iterator","erase", 3, argv[1] ));
   } else {
-    swig::Iterator_T<std::vector< unsigned long >::iterator > *iter_t = dynamic_cast<swig::Iterator_T<std::vector< unsigned long >::iterator > *>(iter3);
+    swig::Iterator_T<std::vector< unsigned long long >::iterator > *iter_t = dynamic_cast<swig::Iterator_T<std::vector< unsigned long long >::iterator > *>(iter3);
     if (iter_t) {
       arg3 = iter_t->get_current();
     } else {
-      SWIG_exception_fail(SWIG_ArgError(SWIG_TypeError), Ruby_Format_TypeError( "", "std::vector< unsigned long >::iterator","erase", 3, argv[1] ));
+      SWIG_exception_fail(SWIG_ArgError(SWIG_TypeError), Ruby_Format_TypeError( "", "std::vector< unsigned long long >::iterator","erase", 3, argv[1] ));
     }
   }
   {
@@ -38833,7 +38836,7 @@ _wrap_vector_uint64_t_erase__SWIG_1(int argc, VALUE *argv, VALUE self) {
     }
     if (!NIL_P(rrrb_exc)) rb_exc_raise(rrrb_exc);
   }
-  vresult = SWIG_NewPointerObj(swig::make_nonconst_iterator(static_cast< const std::vector< unsigned long >::iterator & >(result),
+  vresult = SWIG_NewPointerObj(swig::make_nonconst_iterator(static_cast< const std::vector< unsigned long long >::iterator & >(result),
       self),
     swig::Iterator::descriptor(),SWIG_POINTER_OWN);
   return vresult;
@@ -38855,12 +38858,12 @@ SWIGINTERN VALUE _wrap_vector_uint64_t_erase(int nargs, VALUE *args, VALUE self)
   }
   if (argc == 2) {
     int _v = 0;
-    int res = swig::asptr(argv[0], (std::vector< unsigned long,std::allocator< unsigned long > >**)(0));
+    int res = swig::asptr(argv[0], (std::vector< unsigned long long,std::allocator< unsigned long long > >**)(0));
     _v = SWIG_CheckState(res);
     if (_v) {
       swig::ConstIterator *iter = 0;
       int res = SWIG_ConvertPtr(argv[1], SWIG_as_voidptrptr(&iter), swig::Iterator::descriptor(), 0);
-      _v = (SWIG_IsOK(res) && iter && (dynamic_cast<swig::Iterator_T<std::vector< unsigned long >::iterator > *>(iter) != 0));
+      _v = (SWIG_IsOK(res) && iter && (dynamic_cast<swig::Iterator_T<std::vector< unsigned long long >::iterator > *>(iter) != 0));
       if (_v) {
         return _wrap_vector_uint64_t_erase__SWIG_0(nargs, args, self);
       }
@@ -38868,16 +38871,16 @@ SWIGINTERN VALUE _wrap_vector_uint64_t_erase(int nargs, VALUE *args, VALUE self)
   }
   if (argc == 3) {
     int _v = 0;
-    int res = swig::asptr(argv[0], (std::vector< unsigned long,std::allocator< unsigned long > >**)(0));
+    int res = swig::asptr(argv[0], (std::vector< unsigned long long,std::allocator< unsigned long long > >**)(0));
     _v = SWIG_CheckState(res);
     if (_v) {
       swig::ConstIterator *iter = 0;
       int res = SWIG_ConvertPtr(argv[1], SWIG_as_voidptrptr(&iter), swig::Iterator::descriptor(), 0);
-      _v = (SWIG_IsOK(res) && iter && (dynamic_cast<swig::Iterator_T<std::vector< unsigned long >::iterator > *>(iter) != 0));
+      _v = (SWIG_IsOK(res) && iter && (dynamic_cast<swig::Iterator_T<std::vector< unsigned long long >::iterator > *>(iter) != 0));
       if (_v) {
         swig::ConstIterator *iter = 0;
         int res = SWIG_ConvertPtr(argv[2], SWIG_as_voidptrptr(&iter), swig::Iterator::descriptor(), 0);
-        _v = (SWIG_IsOK(res) && iter && (dynamic_cast<swig::Iterator_T<std::vector< unsigned long >::iterator > *>(iter) != 0));
+        _v = (SWIG_IsOK(res) && iter && (dynamic_cast<swig::Iterator_T<std::vector< unsigned long long >::iterator > *>(iter) != 0));
         if (_v) {
           return _wrap_vector_uint64_t_erase__SWIG_1(nargs, args, self);
         }
@@ -38887,8 +38890,8 @@ SWIGINTERN VALUE _wrap_vector_uint64_t_erase(int nargs, VALUE *args, VALUE self)
   
 fail:
   Ruby_Format_OverloadedError( argc, 4, "erase", 
-    "    std::vector< unsigned long >::iterator erase(std::vector< unsigned long >::iterator pos)\n"
-    "    std::vector< unsigned long >::iterator erase(std::vector< unsigned long >::iterator first, std::vector< unsigned long >::iterator last)\n");
+    "    std::vector< unsigned long long >::iterator erase(std::vector< unsigned long long >::iterator pos)\n"
+    "    std::vector< unsigned long long >::iterator erase(std::vector< unsigned long long >::iterator first, std::vector< unsigned long long >::iterator last)\n");
   
   return Qnil;
 }
@@ -38911,12 +38914,12 @@ _wrap_vector_uint64_t_allocate(int argc, VALUE *argv, VALUE self)
 
 SWIGINTERN VALUE
 _wrap_new_vector_uint64_t__SWIG_3(int argc, VALUE *argv, VALUE self) {
-  std::vector< unsigned long >::size_type arg1 ;
-  std::vector< unsigned long >::value_type *arg2 = 0 ;
+  std::vector< unsigned long long >::size_type arg1 ;
+  std::vector< unsigned long long >::value_type *arg2 = 0 ;
   size_t val1 ;
   int ecode1 = 0 ;
-  std::vector< unsigned long >::value_type temp2 ;
-  unsigned long val2 ;
+  std::vector< unsigned long long >::value_type temp2 ;
+  unsigned long long val2 ;
   int ecode2 = 0 ;
   const char *classname SWIGUNUSED = "RobotRaconteur::Native::vector_uint64_t";
   std::vector< uint64_t > *result = 0 ;
@@ -38926,21 +38929,21 @@ _wrap_new_vector_uint64_t__SWIG_3(int argc, VALUE *argv, VALUE self) {
   }
   ecode1 = SWIG_AsVal_size_t(argv[0], &val1);
   if (!SWIG_IsOK(ecode1)) {
-    SWIG_exception_fail(SWIG_ArgError(ecode1), Ruby_Format_TypeError( "", "std::vector< unsigned long >::size_type","vector", 1, argv[0] ));
+    SWIG_exception_fail(SWIG_ArgError(ecode1), Ruby_Format_TypeError( "", "std::vector< unsigned long long >::size_type","vector", 1, argv[0] ));
   } 
-  arg1 = static_cast< std::vector< unsigned long >::size_type >(val1);
-  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[1], &val2);
+  arg1 = static_cast< std::vector< unsigned long long >::size_type >(val1);
+  ecode2 = SWIG_AsVal_unsigned_SS_long_SS_long(argv[1], &val2);
   if (!SWIG_IsOK(ecode2)) {
-    SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "std::vector< unsigned long >::value_type","vector", 2, argv[1] ));
+    SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "std::vector< unsigned long long >::value_type","vector", 2, argv[1] ));
   } 
-  temp2 = static_cast< std::vector< unsigned long >::value_type >(val2);
+  temp2 = static_cast< std::vector< unsigned long long >::value_type >(val2);
   arg2 = &temp2;
   {
     VALUE rrrb_exc = Qnil;
     {
       rrrb::CallError rrrb_err;
       try {
-        result = (std::vector< uint64_t > *)new std::vector< uint64_t >(arg1,(std::vector< unsigned long >::value_type const &)*arg2);
+        result = (std::vector< uint64_t > *)new std::vector< uint64_t >(arg1,(std::vector< unsigned long long >::value_type const &)*arg2);
         DATA_PTR(self) = result;
       }
       RRRB_CATCH_INTO(rrrb_err)
@@ -38979,7 +38982,7 @@ SWIGINTERN VALUE _wrap_new_vector_uint64_t(int nargs, VALUE *args, VALUE self) {
   }
   if (argc == 1) {
     int _v = 0;
-    int res = swig::asptr(argv[0], (std::vector< unsigned long,std::allocator< unsigned long > >**)(0));
+    int res = swig::asptr(argv[0], (std::vector< unsigned long long,std::allocator< unsigned long long > >**)(0));
     _v = SWIG_CheckState(res);
     if (_v) {
       return _wrap_new_vector_uint64_t__SWIG_1(nargs, args, self);
@@ -38993,7 +38996,7 @@ SWIGINTERN VALUE _wrap_new_vector_uint64_t(int nargs, VALUE *args, VALUE self) {
     }
     if (_v) {
       {
-        int res = SWIG_AsVal_unsigned_SS_long(argv[1], NULL);
+        int res = SWIG_AsVal_unsigned_SS_long_SS_long(argv[1], NULL);
         _v = SWIG_CheckState(res);
       }
       if (_v) {
@@ -39006,8 +39009,8 @@ fail:
   Ruby_Format_OverloadedError( argc, 2, "vector_uint64_t.new", 
     "    vector_uint64_t.new()\n"
     "    vector_uint64_t.new(std::vector< uint64_t > const &other)\n"
-    "    vector_uint64_t.new(std::vector< unsigned long >::size_type size)\n"
-    "    vector_uint64_t.new(std::vector< unsigned long >::size_type size, std::vector< unsigned long >::value_type const &value)\n");
+    "    vector_uint64_t.new(std::vector< unsigned long long >::size_type size)\n"
+    "    vector_uint64_t.new(std::vector< unsigned long long >::size_type size, std::vector< unsigned long long >::value_type const &value)\n");
   
   return Qnil;
 }
@@ -39017,7 +39020,7 @@ fail:
   Document-method: RobotRaconteur::Native::vector_uint64_t.front
 
   call-seq:
-    front -> std::vector< unsigned long >::value_type const &
+    front -> std::vector< unsigned long long >::value_type const &
 
 Return the first element in vector_uint64_t.
 */
@@ -39026,7 +39029,7 @@ _wrap_vector_uint64_t_front(int argc, VALUE *argv, VALUE self) {
   std::vector< uint64_t > *arg1 = (std::vector< uint64_t > *) 0 ;
   void *argp1 = 0 ;
   int res1 = 0 ;
-  std::vector< unsigned long >::value_type *result = 0 ;
+  std::vector< unsigned long long >::value_type *result = 0 ;
   VALUE vresult = Qnil;
   
   if ((argc < 0) || (argc > 0)) {
@@ -39042,14 +39045,14 @@ _wrap_vector_uint64_t_front(int argc, VALUE *argv, VALUE self) {
     {
       rrrb::CallError rrrb_err;
       try {
-        result = (std::vector< unsigned long >::value_type *) &((std::vector< uint64_t > const *)arg1)->front();
+        result = (std::vector< unsigned long long >::value_type *) &((std::vector< uint64_t > const *)arg1)->front();
       }
       RRRB_CATCH_INTO(rrrb_err)
       if (rrrb_err.pending) rrrb_exc = rrrb::error_info_to_ruby(rrrb_err.info);
     }
     if (!NIL_P(rrrb_exc)) rb_exc_raise(rrrb_exc);
   }
-  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(*result));
+  vresult = SWIG_From_unsigned_SS_long_SS_long(static_cast< unsigned long long >(*result));
   return vresult;
 fail:
   return Qnil;
@@ -39060,7 +39063,7 @@ fail:
   Document-method: RobotRaconteur::Native::vector_uint64_t.back
 
   call-seq:
-    back -> std::vector< unsigned long >::value_type const &
+    back -> std::vector< unsigned long long >::value_type const &
 
 Return the last element in vector_uint64_t.
 */
@@ -39069,7 +39072,7 @@ _wrap_vector_uint64_t_back(int argc, VALUE *argv, VALUE self) {
   std::vector< uint64_t > *arg1 = (std::vector< uint64_t > *) 0 ;
   void *argp1 = 0 ;
   int res1 = 0 ;
-  std::vector< unsigned long >::value_type *result = 0 ;
+  std::vector< unsigned long long >::value_type *result = 0 ;
   VALUE vresult = Qnil;
   
   if ((argc < 0) || (argc > 0)) {
@@ -39085,14 +39088,14 @@ _wrap_vector_uint64_t_back(int argc, VALUE *argv, VALUE self) {
     {
       rrrb::CallError rrrb_err;
       try {
-        result = (std::vector< unsigned long >::value_type *) &((std::vector< uint64_t > const *)arg1)->back();
+        result = (std::vector< unsigned long long >::value_type *) &((std::vector< uint64_t > const *)arg1)->back();
       }
       RRRB_CATCH_INTO(rrrb_err)
       if (rrrb_err.pending) rrrb_exc = rrrb::error_info_to_ruby(rrrb_err.info);
     }
     if (!NIL_P(rrrb_exc)) rb_exc_raise(rrrb_exc);
   }
-  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(*result));
+  vresult = SWIG_From_unsigned_SS_long_SS_long(static_cast< unsigned long long >(*result));
   return vresult;
 fail:
   return Qnil;
@@ -39110,14 +39113,14 @@ Assign a new vector_uint64_t or portion of it.
 SWIGINTERN VALUE
 _wrap_vector_uint64_t_assign(int argc, VALUE *argv, VALUE self) {
   std::vector< uint64_t > *arg1 = (std::vector< uint64_t > *) 0 ;
-  std::vector< unsigned long >::size_type arg2 ;
-  std::vector< unsigned long >::value_type *arg3 = 0 ;
+  std::vector< unsigned long long >::size_type arg2 ;
+  std::vector< unsigned long long >::value_type *arg3 = 0 ;
   void *argp1 = 0 ;
   int res1 = 0 ;
   size_t val2 ;
   int ecode2 = 0 ;
-  std::vector< unsigned long >::value_type temp3 ;
-  unsigned long val3 ;
+  std::vector< unsigned long long >::value_type temp3 ;
+  unsigned long long val3 ;
   int ecode3 = 0 ;
   
   if ((argc < 2) || (argc > 2)) {
@@ -39130,21 +39133,21 @@ _wrap_vector_uint64_t_assign(int argc, VALUE *argv, VALUE self) {
   arg1 = reinterpret_cast< std::vector< uint64_t > * >(argp1);
   ecode2 = SWIG_AsVal_size_t(argv[0], &val2);
   if (!SWIG_IsOK(ecode2)) {
-    SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "std::vector< unsigned long >::size_type","assign", 2, argv[0] ));
+    SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "std::vector< unsigned long long >::size_type","assign", 2, argv[0] ));
   } 
-  arg2 = static_cast< std::vector< unsigned long >::size_type >(val2);
-  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+  arg2 = static_cast< std::vector< unsigned long long >::size_type >(val2);
+  ecode3 = SWIG_AsVal_unsigned_SS_long_SS_long(argv[1], &val3);
   if (!SWIG_IsOK(ecode3)) {
-    SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "std::vector< unsigned long >::value_type","assign", 3, argv[1] ));
+    SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "std::vector< unsigned long long >::value_type","assign", 3, argv[1] ));
   } 
-  temp3 = static_cast< std::vector< unsigned long >::value_type >(val3);
+  temp3 = static_cast< std::vector< unsigned long long >::value_type >(val3);
   arg3 = &temp3;
   {
     VALUE rrrb_exc = Qnil;
     {
       rrrb::CallError rrrb_err;
       try {
-        (arg1)->assign(arg2,(std::vector< unsigned long >::value_type const &)*arg3);
+        (arg1)->assign(arg2,(std::vector< unsigned long long >::value_type const &)*arg3);
       }
       RRRB_CATCH_INTO(rrrb_err)
       if (rrrb_err.pending) rrrb_exc = rrrb::error_info_to_ruby(rrrb_err.info);
@@ -39169,14 +39172,14 @@ Resize the size of the vector_uint64_t.
 SWIGINTERN VALUE
 _wrap_vector_uint64_t_resize__SWIG_1(int argc, VALUE *argv, VALUE self) {
   std::vector< uint64_t > *arg1 = (std::vector< uint64_t > *) 0 ;
-  std::vector< unsigned long >::size_type arg2 ;
-  std::vector< unsigned long >::value_type *arg3 = 0 ;
+  std::vector< unsigned long long >::size_type arg2 ;
+  std::vector< unsigned long long >::value_type *arg3 = 0 ;
   void *argp1 = 0 ;
   int res1 = 0 ;
   size_t val2 ;
   int ecode2 = 0 ;
-  std::vector< unsigned long >::value_type temp3 ;
-  unsigned long val3 ;
+  std::vector< unsigned long long >::value_type temp3 ;
+  unsigned long long val3 ;
   int ecode3 = 0 ;
   
   if ((argc < 2) || (argc > 2)) {
@@ -39189,21 +39192,21 @@ _wrap_vector_uint64_t_resize__SWIG_1(int argc, VALUE *argv, VALUE self) {
   arg1 = reinterpret_cast< std::vector< uint64_t > * >(argp1);
   ecode2 = SWIG_AsVal_size_t(argv[0], &val2);
   if (!SWIG_IsOK(ecode2)) {
-    SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "std::vector< unsigned long >::size_type","resize", 2, argv[0] ));
+    SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "std::vector< unsigned long long >::size_type","resize", 2, argv[0] ));
   } 
-  arg2 = static_cast< std::vector< unsigned long >::size_type >(val2);
-  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+  arg2 = static_cast< std::vector< unsigned long long >::size_type >(val2);
+  ecode3 = SWIG_AsVal_unsigned_SS_long_SS_long(argv[1], &val3);
   if (!SWIG_IsOK(ecode3)) {
-    SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "std::vector< unsigned long >::value_type","resize", 3, argv[1] ));
+    SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "std::vector< unsigned long long >::value_type","resize", 3, argv[1] ));
   } 
-  temp3 = static_cast< std::vector< unsigned long >::value_type >(val3);
+  temp3 = static_cast< std::vector< unsigned long long >::value_type >(val3);
   arg3 = &temp3;
   {
     VALUE rrrb_exc = Qnil;
     {
       rrrb::CallError rrrb_err;
       try {
-        (arg1)->resize(arg2,(std::vector< unsigned long >::value_type const &)*arg3);
+        (arg1)->resize(arg2,(std::vector< unsigned long long >::value_type const &)*arg3);
       }
       RRRB_CATCH_INTO(rrrb_err)
       if (rrrb_err.pending) rrrb_exc = rrrb::error_info_to_ruby(rrrb_err.info);
@@ -39229,7 +39232,7 @@ SWIGINTERN VALUE _wrap_vector_uint64_t_resize(int nargs, VALUE *args, VALUE self
   }
   if (argc == 2) {
     int _v = 0;
-    int res = swig::asptr(argv[0], (std::vector< unsigned long,std::allocator< unsigned long > >**)(0));
+    int res = swig::asptr(argv[0], (std::vector< unsigned long long,std::allocator< unsigned long long > >**)(0));
     _v = SWIG_CheckState(res);
     if (_v) {
       {
@@ -39243,7 +39246,7 @@ SWIGINTERN VALUE _wrap_vector_uint64_t_resize(int nargs, VALUE *args, VALUE self
   }
   if (argc == 3) {
     int _v = 0;
-    int res = swig::asptr(argv[0], (std::vector< unsigned long,std::allocator< unsigned long > >**)(0));
+    int res = swig::asptr(argv[0], (std::vector< unsigned long long,std::allocator< unsigned long long > >**)(0));
     _v = SWIG_CheckState(res);
     if (_v) {
       {
@@ -39252,7 +39255,7 @@ SWIGINTERN VALUE _wrap_vector_uint64_t_resize(int nargs, VALUE *args, VALUE self
       }
       if (_v) {
         {
-          int res = SWIG_AsVal_unsigned_SS_long(argv[2], NULL);
+          int res = SWIG_AsVal_unsigned_SS_long_SS_long(argv[2], NULL);
           _v = SWIG_CheckState(res);
         }
         if (_v) {
@@ -39264,8 +39267,8 @@ SWIGINTERN VALUE _wrap_vector_uint64_t_resize(int nargs, VALUE *args, VALUE self
   
 fail:
   Ruby_Format_OverloadedError( argc, 4, "vector_uint64_t.resize", 
-    "    void vector_uint64_t.resize(std::vector< unsigned long >::size_type new_size)\n"
-    "    void vector_uint64_t.resize(std::vector< unsigned long >::size_type new_size, std::vector< unsigned long >::value_type const &x)\n");
+    "    void vector_uint64_t.resize(std::vector< unsigned long long >::size_type new_size)\n"
+    "    void vector_uint64_t.resize(std::vector< unsigned long long >::size_type new_size, std::vector< unsigned long long >::value_type const &x)\n");
   
   return Qnil;
 }
@@ -39276,7 +39279,7 @@ fail:
 
   call-seq:
     insert(pos, argc) -> vector_uint64_t
-    insert(pos, x) -> std::vector< unsigned long >::iterator
+    insert(pos, x) -> std::vector< unsigned long long >::iterator
     insert(pos, n, x)
 
 Insert one or more new elements in the vector_uint64_t.
@@ -39284,16 +39287,16 @@ Insert one or more new elements in the vector_uint64_t.
 SWIGINTERN VALUE
 _wrap_vector_uint64_t_insert__SWIG_1(int argc, VALUE *argv, VALUE self) {
   std::vector< uint64_t > *arg1 = (std::vector< uint64_t > *) 0 ;
-  SwigValueWrapper< std::vector< unsigned long >::iterator > arg2 ;
-  std::vector< unsigned long >::value_type *arg3 = 0 ;
+  SwigValueWrapper< std::vector< unsigned long long >::iterator > arg2 ;
+  std::vector< unsigned long long >::value_type *arg3 = 0 ;
   void *argp1 = 0 ;
   int res1 = 0 ;
   swig::Iterator *iter2 = 0 ;
   int res2 ;
-  std::vector< unsigned long >::value_type temp3 ;
-  unsigned long val3 ;
+  std::vector< unsigned long long >::value_type temp3 ;
+  unsigned long long val3 ;
   int ecode3 = 0 ;
-  SwigValueWrapper< std::vector< unsigned long >::iterator > result;
+  SwigValueWrapper< std::vector< unsigned long long >::iterator > result;
   VALUE vresult = Qnil;
   
   if ((argc < 2) || (argc > 2)) {
@@ -39306,34 +39309,34 @@ _wrap_vector_uint64_t_insert__SWIG_1(int argc, VALUE *argv, VALUE self) {
   arg1 = reinterpret_cast< std::vector< uint64_t > * >(argp1);
   res2 = SWIG_ConvertPtr(argv[0], SWIG_as_voidptrptr(&iter2), swig::Iterator::descriptor(), 0);
   if (!SWIG_IsOK(res2) || !iter2) {
-    SWIG_exception_fail(SWIG_ArgError(SWIG_TypeError), Ruby_Format_TypeError( "", "std::vector< unsigned long >::iterator","insert", 2, argv[0] ));
+    SWIG_exception_fail(SWIG_ArgError(SWIG_TypeError), Ruby_Format_TypeError( "", "std::vector< unsigned long long >::iterator","insert", 2, argv[0] ));
   } else {
-    swig::Iterator_T<std::vector< unsigned long >::iterator > *iter_t = dynamic_cast<swig::Iterator_T<std::vector< unsigned long >::iterator > *>(iter2);
+    swig::Iterator_T<std::vector< unsigned long long >::iterator > *iter_t = dynamic_cast<swig::Iterator_T<std::vector< unsigned long long >::iterator > *>(iter2);
     if (iter_t) {
       arg2 = iter_t->get_current();
     } else {
-      SWIG_exception_fail(SWIG_ArgError(SWIG_TypeError), Ruby_Format_TypeError( "", "std::vector< unsigned long >::iterator","insert", 2, argv[0] ));
+      SWIG_exception_fail(SWIG_ArgError(SWIG_TypeError), Ruby_Format_TypeError( "", "std::vector< unsigned long long >::iterator","insert", 2, argv[0] ));
     }
   }
-  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+  ecode3 = SWIG_AsVal_unsigned_SS_long_SS_long(argv[1], &val3);
   if (!SWIG_IsOK(ecode3)) {
-    SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "std::vector< unsigned long >::value_type","insert", 3, argv[1] ));
+    SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "std::vector< unsigned long long >::value_type","insert", 3, argv[1] ));
   } 
-  temp3 = static_cast< std::vector< unsigned long >::value_type >(val3);
+  temp3 = static_cast< std::vector< unsigned long long >::value_type >(val3);
   arg3 = &temp3;
   {
     VALUE rrrb_exc = Qnil;
     {
       rrrb::CallError rrrb_err;
       try {
-        result = std_vector_Sl_uint64_t_Sg__insert__SWIG_1(arg1,SWIG_STD_MOVE(arg2),(unsigned long const &)*arg3);
+        result = std_vector_Sl_uint64_t_Sg__insert__SWIG_1(arg1,SWIG_STD_MOVE(arg2),(unsigned long long const &)*arg3);
       }
       RRRB_CATCH_INTO(rrrb_err)
       if (rrrb_err.pending) rrrb_exc = rrrb::error_info_to_ruby(rrrb_err.info);
     }
     if (!NIL_P(rrrb_exc)) rb_exc_raise(rrrb_exc);
   }
-  vresult = SWIG_NewPointerObj(swig::make_nonconst_iterator(static_cast< const std::vector< unsigned long >::iterator & >(result),
+  vresult = SWIG_NewPointerObj(swig::make_nonconst_iterator(static_cast< const std::vector< unsigned long long >::iterator & >(result),
       self),
     swig::Iterator::descriptor(),SWIG_POINTER_OWN);
   return vresult;
@@ -39345,17 +39348,17 @@ fail:
 SWIGINTERN VALUE
 _wrap_vector_uint64_t_insert__SWIG_2(int argc, VALUE *argv, VALUE self) {
   std::vector< uint64_t > *arg1 = (std::vector< uint64_t > *) 0 ;
-  SwigValueWrapper< std::vector< unsigned long >::iterator > arg2 ;
-  std::vector< unsigned long >::size_type arg3 ;
-  std::vector< unsigned long >::value_type *arg4 = 0 ;
+  SwigValueWrapper< std::vector< unsigned long long >::iterator > arg2 ;
+  std::vector< unsigned long long >::size_type arg3 ;
+  std::vector< unsigned long long >::value_type *arg4 = 0 ;
   void *argp1 = 0 ;
   int res1 = 0 ;
   swig::Iterator *iter2 = 0 ;
   int res2 ;
   size_t val3 ;
   int ecode3 = 0 ;
-  std::vector< unsigned long >::value_type temp4 ;
-  unsigned long val4 ;
+  std::vector< unsigned long long >::value_type temp4 ;
+  unsigned long long val4 ;
   int ecode4 = 0 ;
   
   if ((argc < 3) || (argc > 3)) {
@@ -39368,32 +39371,32 @@ _wrap_vector_uint64_t_insert__SWIG_2(int argc, VALUE *argv, VALUE self) {
   arg1 = reinterpret_cast< std::vector< uint64_t > * >(argp1);
   res2 = SWIG_ConvertPtr(argv[0], SWIG_as_voidptrptr(&iter2), swig::Iterator::descriptor(), 0);
   if (!SWIG_IsOK(res2) || !iter2) {
-    SWIG_exception_fail(SWIG_ArgError(SWIG_TypeError), Ruby_Format_TypeError( "", "std::vector< unsigned long >::iterator","insert", 2, argv[0] ));
+    SWIG_exception_fail(SWIG_ArgError(SWIG_TypeError), Ruby_Format_TypeError( "", "std::vector< unsigned long long >::iterator","insert", 2, argv[0] ));
   } else {
-    swig::Iterator_T<std::vector< unsigned long >::iterator > *iter_t = dynamic_cast<swig::Iterator_T<std::vector< unsigned long >::iterator > *>(iter2);
+    swig::Iterator_T<std::vector< unsigned long long >::iterator > *iter_t = dynamic_cast<swig::Iterator_T<std::vector< unsigned long long >::iterator > *>(iter2);
     if (iter_t) {
       arg2 = iter_t->get_current();
     } else {
-      SWIG_exception_fail(SWIG_ArgError(SWIG_TypeError), Ruby_Format_TypeError( "", "std::vector< unsigned long >::iterator","insert", 2, argv[0] ));
+      SWIG_exception_fail(SWIG_ArgError(SWIG_TypeError), Ruby_Format_TypeError( "", "std::vector< unsigned long long >::iterator","insert", 2, argv[0] ));
     }
   }
   ecode3 = SWIG_AsVal_size_t(argv[1], &val3);
   if (!SWIG_IsOK(ecode3)) {
-    SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "std::vector< unsigned long >::size_type","insert", 3, argv[1] ));
+    SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "std::vector< unsigned long long >::size_type","insert", 3, argv[1] ));
   } 
-  arg3 = static_cast< std::vector< unsigned long >::size_type >(val3);
-  ecode4 = SWIG_AsVal_unsigned_SS_long(argv[2], &val4);
+  arg3 = static_cast< std::vector< unsigned long long >::size_type >(val3);
+  ecode4 = SWIG_AsVal_unsigned_SS_long_SS_long(argv[2], &val4);
   if (!SWIG_IsOK(ecode4)) {
-    SWIG_exception_fail(SWIG_ArgError(ecode4), Ruby_Format_TypeError( "", "std::vector< unsigned long >::value_type","insert", 4, argv[2] ));
+    SWIG_exception_fail(SWIG_ArgError(ecode4), Ruby_Format_TypeError( "", "std::vector< unsigned long long >::value_type","insert", 4, argv[2] ));
   } 
-  temp4 = static_cast< std::vector< unsigned long >::value_type >(val4);
+  temp4 = static_cast< std::vector< unsigned long long >::value_type >(val4);
   arg4 = &temp4;
   {
     VALUE rrrb_exc = Qnil;
     {
       rrrb::CallError rrrb_err;
       try {
-        std_vector_Sl_uint64_t_Sg__insert__SWIG_2(arg1,SWIG_STD_MOVE(arg2),SWIG_STD_MOVE(arg3),(unsigned long const &)*arg4);
+        std_vector_Sl_uint64_t_Sg__insert__SWIG_2(arg1,SWIG_STD_MOVE(arg2),SWIG_STD_MOVE(arg3),(unsigned long long const &)*arg4);
       }
       RRRB_CATCH_INTO(rrrb_err)
       if (rrrb_err.pending) rrrb_exc = rrrb::error_info_to_ruby(rrrb_err.info);
@@ -39419,15 +39422,15 @@ SWIGINTERN VALUE _wrap_vector_uint64_t_insert(int nargs, VALUE *args, VALUE self
   }
   if (argc == 3) {
     int _v = 0;
-    int res = swig::asptr(argv[0], (std::vector< unsigned long,std::allocator< unsigned long > >**)(0));
+    int res = swig::asptr(argv[0], (std::vector< unsigned long long,std::allocator< unsigned long long > >**)(0));
     _v = SWIG_CheckState(res);
     if (_v) {
       swig::ConstIterator *iter = 0;
       int res = SWIG_ConvertPtr(argv[1], SWIG_as_voidptrptr(&iter), swig::Iterator::descriptor(), 0);
-      _v = (SWIG_IsOK(res) && iter && (dynamic_cast<swig::Iterator_T<std::vector< unsigned long >::iterator > *>(iter) != 0));
+      _v = (SWIG_IsOK(res) && iter && (dynamic_cast<swig::Iterator_T<std::vector< unsigned long long >::iterator > *>(iter) != 0));
       if (_v) {
         {
-          int res = SWIG_AsVal_unsigned_SS_long(argv[2], NULL);
+          int res = SWIG_AsVal_unsigned_SS_long_SS_long(argv[2], NULL);
           _v = SWIG_CheckState(res);
         }
         if (_v) {
@@ -39438,7 +39441,7 @@ SWIGINTERN VALUE _wrap_vector_uint64_t_insert(int nargs, VALUE *args, VALUE self
   }
   if (argc == 3) {
     int _v = 0;
-    int res = swig::asptr(argv[0], (std::vector< unsigned long,std::allocator< unsigned long > >**)(0));
+    int res = swig::asptr(argv[0], (std::vector< unsigned long long,std::allocator< unsigned long long > >**)(0));
     _v = SWIG_CheckState(res);
     if (_v) {
       {
@@ -39461,12 +39464,12 @@ SWIGINTERN VALUE _wrap_vector_uint64_t_insert(int nargs, VALUE *args, VALUE self
   }
   if (argc == 4) {
     int _v = 0;
-    int res = swig::asptr(argv[0], (std::vector< unsigned long,std::allocator< unsigned long > >**)(0));
+    int res = swig::asptr(argv[0], (std::vector< unsigned long long,std::allocator< unsigned long long > >**)(0));
     _v = SWIG_CheckState(res);
     if (_v) {
       swig::ConstIterator *iter = 0;
       int res = SWIG_ConvertPtr(argv[1], SWIG_as_voidptrptr(&iter), swig::Iterator::descriptor(), 0);
-      _v = (SWIG_IsOK(res) && iter && (dynamic_cast<swig::Iterator_T<std::vector< unsigned long >::iterator > *>(iter) != 0));
+      _v = (SWIG_IsOK(res) && iter && (dynamic_cast<swig::Iterator_T<std::vector< unsigned long long >::iterator > *>(iter) != 0));
       if (_v) {
         {
           int res = SWIG_AsVal_size_t(argv[2], NULL);
@@ -39474,7 +39477,7 @@ SWIGINTERN VALUE _wrap_vector_uint64_t_insert(int nargs, VALUE *args, VALUE self
         }
         if (_v) {
           {
-            int res = SWIG_AsVal_unsigned_SS_long(argv[3], NULL);
+            int res = SWIG_AsVal_unsigned_SS_long_SS_long(argv[3], NULL);
             _v = SWIG_CheckState(res);
           }
           if (_v) {
@@ -39487,9 +39490,9 @@ SWIGINTERN VALUE _wrap_vector_uint64_t_insert(int nargs, VALUE *args, VALUE self
   
 fail:
   Ruby_Format_OverloadedError( argc, 5, "insert", 
-    "    std::vector< unsigned long,std::allocator< unsigned long > > insert(std::vector< unsigned long >::difference_type pos, int argc, VALUE *argv, ...)\n"
-    "    std::vector< unsigned long >::iterator insert(std::vector< unsigned long >::iterator pos, std::vector< unsigned long >::value_type const &x)\n"
-    "    void insert(std::vector< unsigned long >::iterator pos, std::vector< unsigned long >::size_type n, std::vector< unsigned long >::value_type const &x)\n");
+    "    std::vector< unsigned long long,std::allocator< unsigned long long > > insert(std::vector< unsigned long long >::difference_type pos, int argc, VALUE *argv, ...)\n"
+    "    std::vector< unsigned long long >::iterator insert(std::vector< unsigned long long >::iterator pos, std::vector< unsigned long long >::value_type const &x)\n"
+    "    void insert(std::vector< unsigned long long >::iterator pos, std::vector< unsigned long long >::size_type n, std::vector< unsigned long long >::value_type const &x)\n");
   
   return Qnil;
 }
@@ -39506,7 +39509,7 @@ Reserve memory in the vector_uint64_t for a number of elements.
 SWIGINTERN VALUE
 _wrap_vector_uint64_t_reserve(int argc, VALUE *argv, VALUE self) {
   std::vector< uint64_t > *arg1 = (std::vector< uint64_t > *) 0 ;
-  std::vector< unsigned long >::size_type arg2 ;
+  std::vector< unsigned long long >::size_type arg2 ;
   void *argp1 = 0 ;
   int res1 = 0 ;
   size_t val2 ;
@@ -39522,9 +39525,9 @@ _wrap_vector_uint64_t_reserve(int argc, VALUE *argv, VALUE self) {
   arg1 = reinterpret_cast< std::vector< uint64_t > * >(argp1);
   ecode2 = SWIG_AsVal_size_t(argv[0], &val2);
   if (!SWIG_IsOK(ecode2)) {
-    SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "std::vector< unsigned long >::size_type","reserve", 2, argv[0] ));
+    SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "std::vector< unsigned long long >::size_type","reserve", 2, argv[0] ));
   } 
-  arg2 = static_cast< std::vector< unsigned long >::size_type >(val2);
+  arg2 = static_cast< std::vector< unsigned long long >::size_type >(val2);
   {
     VALUE rrrb_exc = Qnil;
     {
@@ -39547,7 +39550,7 @@ fail:
   Document-method: RobotRaconteur::Native::vector_uint64_t.capacity
 
   call-seq:
-    capacity -> std::vector< unsigned long >::size_type
+    capacity -> std::vector< unsigned long long >::size_type
 
 Reserved capacity of the vector_uint64_t.
 */
@@ -39556,7 +39559,7 @@ _wrap_vector_uint64_t_capacity(int argc, VALUE *argv, VALUE self) {
   std::vector< uint64_t > *arg1 = (std::vector< uint64_t > *) 0 ;
   void *argp1 = 0 ;
   int res1 = 0 ;
-  std::vector< unsigned long >::size_type result;
+  std::vector< unsigned long long >::size_type result;
   VALUE vresult = Qnil;
   
   if ((argc < 0) || (argc > 0)) {
@@ -107222,7 +107225,7 @@ _wrap_TimeSpec_seconds_set(int argc, VALUE *argv, VALUE self) {
   int64_t arg2 ;
   void *argp1 = 0 ;
   int res1 = 0 ;
-  long val2 ;
+  long long val2 ;
   int ecode2 = 0 ;
   
   if ((argc < 1) || (argc > 1)) {
@@ -107233,7 +107236,7 @@ _wrap_TimeSpec_seconds_set(int argc, VALUE *argv, VALUE self) {
     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "RobotRaconteur::TimeSpec *","seconds", 1, self )); 
   }
   arg1 = reinterpret_cast< RobotRaconteur::TimeSpec * >(argp1);
-  ecode2 = SWIG_AsVal_long(argv[0], &val2);
+  ecode2 = SWIG_AsVal_long_SS_long(argv[0], &val2);
   if (!SWIG_IsOK(ecode2)) {
     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "int64_t","seconds", 2, argv[0] ));
   } 
@@ -107262,7 +107265,7 @@ _wrap_TimeSpec_seconds_get(int argc, VALUE *argv, VALUE self) {
   }
   arg1 = reinterpret_cast< RobotRaconteur::TimeSpec * >(argp1);
   result = (int64_t) ((arg1)->seconds);
-  vresult = SWIG_From_long(static_cast< long >(result));
+  vresult = SWIG_From_long_SS_long(static_cast< long long >(result));
   return vresult;
 fail:
   return Qnil;
@@ -107368,7 +107371,7 @@ SWIGINTERN VALUE
 _wrap_new_TimeSpec__SWIG_1(int argc, VALUE *argv, VALUE self) {
   int64_t arg1 ;
   int32_t arg2 ;
-  long val1 ;
+  long long val1 ;
   int ecode1 = 0 ;
   int val2 ;
   int ecode2 = 0 ;
@@ -107378,7 +107381,7 @@ _wrap_new_TimeSpec__SWIG_1(int argc, VALUE *argv, VALUE self) {
   if ((argc < 2) || (argc > 2)) {
     rb_raise(rb_eArgError, "wrong # of arguments(%d for 2)",argc); SWIG_fail;
   }
-  ecode1 = SWIG_AsVal_long(argv[0], &val1);
+  ecode1 = SWIG_AsVal_long_SS_long(argv[0], &val1);
   if (!SWIG_IsOK(ecode1)) {
     SWIG_exception_fail(SWIG_ArgError(ecode1), Ruby_Format_TypeError( "", "int64_t","TimeSpec", 1, argv[0] ));
   } 
@@ -107423,7 +107426,7 @@ SWIGINTERN VALUE _wrap_new_TimeSpec(int nargs, VALUE *args, VALUE self) {
   if (argc == 2) {
     int _v = 0;
     {
-      int res = SWIG_AsVal_long(argv[0], NULL);
+      int res = SWIG_AsVal_long_SS_long(argv[0], NULL);
       _v = SWIG_CheckState(res);
     }
     if (_v) {
@@ -117198,7 +117201,7 @@ _wrap_ArrayMemoryBase_Length(int argc, VALUE *argv, VALUE self) {
     }
     if (!NIL_P(rrrb_exc)) rb_exc_raise(rrrb_exc);
   }
-  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+  vresult = SWIG_From_unsigned_SS_long_SS_long(static_cast< unsigned long long >(result));
   return vresult;
 fail:
   return Qnil;
@@ -117311,7 +117314,7 @@ _wrap_MultiDimArrayMemoryBase_Dimensions(int argc, VALUE *argv, VALUE self) {
     }
     if (!NIL_P(rrrb_exc)) rb_exc_raise(rrrb_exc);
   }
-  vresult = swig::from(static_cast< std::vector< unsigned long,std::allocator< unsigned long > > >(result));
+  vresult = swig::from(static_cast< std::vector< unsigned long long,std::allocator< unsigned long long > > >(result));
   return vresult;
 fail:
   return Qnil;
@@ -117363,7 +117366,7 @@ _wrap_MultiDimArrayMemoryBase_DimCount(int argc, VALUE *argv, VALUE self) {
     }
     if (!NIL_P(rrrb_exc)) rb_exc_raise(rrrb_exc);
   }
-  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+  vresult = SWIG_From_unsigned_SS_long_SS_long(static_cast< unsigned long long >(result));
   return vresult;
 fail:
   return Qnil;
@@ -117439,9 +117442,9 @@ _wrap_WrappedArrayMemoryClientUtil_Read(int argc, VALUE *argv, VALUE self) {
   void *argp1 ;
   int res1 = 0 ;
   boost::shared_ptr< RobotRaconteur::ArrayMemoryBase > tempshared1 ;
-  unsigned long val2 ;
+  unsigned long long val2 ;
   int ecode2 = 0 ;
-  unsigned long val3 ;
+  unsigned long long val3 ;
   int ecode3 = 0 ;
   boost::shared_ptr< RobotRaconteur::RRBaseArray > *smartresult = 0 ;
   boost::intrusive_ptr< RobotRaconteur::RRBaseArray > result;
@@ -117466,12 +117469,12 @@ _wrap_WrappedArrayMemoryClientUtil_Read(int argc, VALUE *argv, VALUE self) {
       arg1 = (argp1) ? reinterpret_cast< boost::shared_ptr< RobotRaconteur::ArrayMemoryBase > * >(argp1) : &tempshared1;
     }
   }
-  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[1], &val2);
+  ecode2 = SWIG_AsVal_unsigned_SS_long_SS_long(argv[1], &val2);
   if (!SWIG_IsOK(ecode2)) {
     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "uint64_t","RobotRaconteur::WrappedArrayMemoryClientUtil::Read", 2, argv[1] ));
   } 
   arg2 = static_cast< uint64_t >(val2);
-  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[2], &val3);
+  ecode3 = SWIG_AsVal_unsigned_SS_long_SS_long(argv[2], &val3);
   if (!SWIG_IsOK(ecode3)) {
     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "uint64_t","RobotRaconteur::WrappedArrayMemoryClientUtil::Read", 3, argv[2] ));
   } 
@@ -117516,16 +117519,16 @@ _wrap_WrappedArrayMemoryClientUtil_Write(int argc, VALUE *argv, VALUE self) {
   void *argp1 ;
   int res1 = 0 ;
   boost::shared_ptr< RobotRaconteur::ArrayMemoryBase > tempshared1 ;
-  unsigned long val2 ;
+  unsigned long long val2 ;
   int ecode2 = 0 ;
   void *argp3 ;
   int res3 = 0 ;
   boost::intrusive_ptr< RobotRaconteur::RRBaseArray > tempnull3 ;
   boost::intrusive_ptr< RobotRaconteur::RRBaseArray > temp3 ;
   swig_ruby_owntype newmem3 ;
-  unsigned long val4 ;
+  unsigned long long val4 ;
   int ecode4 = 0 ;
-  unsigned long val5 ;
+  unsigned long long val5 ;
   int ecode5 = 0 ;
   
   if ((argc < 5) || (argc > 5)) {
@@ -117547,7 +117550,7 @@ _wrap_WrappedArrayMemoryClientUtil_Write(int argc, VALUE *argv, VALUE self) {
       arg1 = (argp1) ? reinterpret_cast< boost::shared_ptr< RobotRaconteur::ArrayMemoryBase > * >(argp1) : &tempshared1;
     }
   }
-  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[1], &val2);
+  ecode2 = SWIG_AsVal_unsigned_SS_long_SS_long(argv[1], &val2);
   if (!SWIG_IsOK(ecode2)) {
     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "uint64_t","RobotRaconteur::WrappedArrayMemoryClientUtil::Write", 2, argv[1] ));
   } 
@@ -117568,12 +117571,12 @@ _wrap_WrappedArrayMemoryClientUtil_Write(int argc, VALUE *argv, VALUE self) {
     arg3 = &tempnull3;
   }
   
-  ecode4 = SWIG_AsVal_unsigned_SS_long(argv[3], &val4);
+  ecode4 = SWIG_AsVal_unsigned_SS_long_SS_long(argv[3], &val4);
   if (!SWIG_IsOK(ecode4)) {
     SWIG_exception_fail(SWIG_ArgError(ecode4), Ruby_Format_TypeError( "", "uint64_t","RobotRaconteur::WrappedArrayMemoryClientUtil::Write", 4, argv[3] ));
   } 
   arg4 = static_cast< uint64_t >(val4);
-  ecode5 = SWIG_AsVal_unsigned_SS_long(argv[4], &val5);
+  ecode5 = SWIG_AsVal_unsigned_SS_long_SS_long(argv[4], &val5);
   if (!SWIG_IsOK(ecode5)) {
     SWIG_exception_fail(SWIG_ArgError(ecode5), Ruby_Format_TypeError( "", "uint64_t","RobotRaconteur::WrappedArrayMemoryClientUtil::Write", 5, argv[4] ));
   } 
@@ -117730,7 +117733,7 @@ _wrap_WrappedMultiDimArrayMemoryClientUtil_Read(int argc, VALUE *argv, VALUE sel
     }
   }
   {
-    std::vector< unsigned long,std::allocator< unsigned long > > *ptr = (std::vector< unsigned long,std::allocator< unsigned long > > *)0;
+    std::vector< unsigned long long,std::allocator< unsigned long long > > *ptr = (std::vector< unsigned long long,std::allocator< unsigned long long > > *)0;
     int res = swig::asptr(argv[1], &ptr);
     if (!SWIG_IsOK(res) || !ptr) {
       SWIG_exception_fail(SWIG_ArgError((ptr ? res : SWIG_TypeError)), Ruby_Format_TypeError( "", "std::vector< uint64_t,std::allocator< uint64_t > >","RobotRaconteur::WrappedMultiDimArrayMemoryClientUtil::Read", 2, argv[1] )); 
@@ -117739,7 +117742,7 @@ _wrap_WrappedMultiDimArrayMemoryClientUtil_Read(int argc, VALUE *argv, VALUE sel
     if (SWIG_IsNewObj(res)) delete ptr;
   }
   {
-    std::vector< unsigned long,std::allocator< unsigned long > > *ptr = (std::vector< unsigned long,std::allocator< unsigned long > > *)0;
+    std::vector< unsigned long long,std::allocator< unsigned long long > > *ptr = (std::vector< unsigned long long,std::allocator< unsigned long long > > *)0;
     int res = swig::asptr(argv[2], &ptr);
     if (!SWIG_IsOK(res) || !ptr) {
       SWIG_exception_fail(SWIG_ArgError((ptr ? res : SWIG_TypeError)), Ruby_Format_TypeError( "", "std::vector< uint64_t,std::allocator< uint64_t > >","RobotRaconteur::WrappedMultiDimArrayMemoryClientUtil::Read", 3, argv[2] )); 
@@ -117806,7 +117809,7 @@ _wrap_WrappedMultiDimArrayMemoryClientUtil_Write(int argc, VALUE *argv, VALUE se
     }
   }
   {
-    std::vector< unsigned long,std::allocator< unsigned long > > *ptr = (std::vector< unsigned long,std::allocator< unsigned long > > *)0;
+    std::vector< unsigned long long,std::allocator< unsigned long long > > *ptr = (std::vector< unsigned long long,std::allocator< unsigned long long > > *)0;
     int res = swig::asptr(argv[1], &ptr);
     if (!SWIG_IsOK(res) || !ptr) {
       SWIG_exception_fail(SWIG_ArgError((ptr ? res : SWIG_TypeError)), Ruby_Format_TypeError( "", "std::vector< uint64_t,std::allocator< uint64_t > >","RobotRaconteur::WrappedMultiDimArrayMemoryClientUtil::Write", 2, argv[1] )); 
@@ -117831,7 +117834,7 @@ _wrap_WrappedMultiDimArrayMemoryClientUtil_Write(int argc, VALUE *argv, VALUE se
     }
   }
   {
-    std::vector< unsigned long,std::allocator< unsigned long > > *ptr = (std::vector< unsigned long,std::allocator< unsigned long > > *)0;
+    std::vector< unsigned long long,std::allocator< unsigned long long > > *ptr = (std::vector< unsigned long long,std::allocator< unsigned long long > > *)0;
     int res = swig::asptr(argv[3], &ptr);
     if (!SWIG_IsOK(res) || !ptr) {
       SWIG_exception_fail(SWIG_ArgError((ptr ? res : SWIG_TypeError)), Ruby_Format_TypeError( "", "std::vector< uint64_t,std::allocator< uint64_t > >","RobotRaconteur::WrappedMultiDimArrayMemoryClientUtil::Write", 4, argv[3] )); 
@@ -117840,7 +117843,7 @@ _wrap_WrappedMultiDimArrayMemoryClientUtil_Write(int argc, VALUE *argv, VALUE se
     if (SWIG_IsNewObj(res)) delete ptr;
   }
   {
-    std::vector< unsigned long,std::allocator< unsigned long > > *ptr = (std::vector< unsigned long,std::allocator< unsigned long > > *)0;
+    std::vector< unsigned long long,std::allocator< unsigned long long > > *ptr = (std::vector< unsigned long long,std::allocator< unsigned long long > > *)0;
     int res = swig::asptr(argv[4], &ptr);
     if (!SWIG_IsOK(res) || !ptr) {
       SWIG_exception_fail(SWIG_ArgError((ptr ? res : SWIG_TypeError)), Ruby_Format_TypeError( "", "std::vector< uint64_t,std::allocator< uint64_t > >","RobotRaconteur::WrappedMultiDimArrayMemoryClientUtil::Write", 5, argv[4] )); 
@@ -117980,9 +117983,9 @@ _wrap_WrappedPodArrayMemoryClientBuffer_UnpackReadResult(int argc, VALUE *argv, 
   void *argp2 ;
   int res2 = 0 ;
   swig_ruby_owntype newmem2 ;
-  unsigned long val3 ;
+  unsigned long long val3 ;
   int ecode3 = 0 ;
-  unsigned long val4 ;
+  unsigned long long val4 ;
   int ecode4 = 0 ;
   Swig::Director *director = 0;
   bool upcall = false;
@@ -118005,12 +118008,12 @@ _wrap_WrappedPodArrayMemoryClientBuffer_UnpackReadResult(int argc, VALUE *argv, 
   if (argp2) arg2 = boost::intrusive_ptr<  RobotRaconteur::MessageElementNestedElementList >(reinterpret_cast< boost::shared_ptr< RobotRaconteur::MessageElementNestedElementList >* >(argp2)->get(),true);
   if (newmem2.own & SWIG_CAST_NEW_MEMORY) delete reinterpret_cast< boost::shared_ptr< RobotRaconteur::MessageElementNestedElementList >* >(argp2);
   
-  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+  ecode3 = SWIG_AsVal_unsigned_SS_long_SS_long(argv[1], &val3);
   if (!SWIG_IsOK(ecode3)) {
     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "uint64_t","UnpackReadResult", 3, argv[1] ));
   } 
   arg3 = static_cast< uint64_t >(val3);
-  ecode4 = SWIG_AsVal_unsigned_SS_long(argv[2], &val4);
+  ecode4 = SWIG_AsVal_unsigned_SS_long_SS_long(argv[2], &val4);
   if (!SWIG_IsOK(ecode4)) {
     SWIG_exception_fail(SWIG_ArgError(ecode4), Ruby_Format_TypeError( "", "uint64_t","UnpackReadResult", 4, argv[2] ));
   } 
@@ -118051,9 +118054,9 @@ _wrap_WrappedPodArrayMemoryClientBuffer_PackWriteRequest(int argc, VALUE *argv, 
   uint64_t arg3 ;
   void *argp1 = 0 ;
   int res1 = 0 ;
-  unsigned long val2 ;
+  unsigned long long val2 ;
   int ecode2 = 0 ;
-  unsigned long val3 ;
+  unsigned long long val3 ;
   int ecode3 = 0 ;
   Swig::Director *director = 0;
   bool upcall = false;
@@ -118069,12 +118072,12 @@ _wrap_WrappedPodArrayMemoryClientBuffer_PackWriteRequest(int argc, VALUE *argv, 
     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "RobotRaconteur::WrappedPodArrayMemoryClientBuffer *","PackWriteRequest", 1, self )); 
   }
   arg1 = reinterpret_cast< RobotRaconteur::WrappedPodArrayMemoryClientBuffer * >(argp1);
-  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+  ecode2 = SWIG_AsVal_unsigned_SS_long_SS_long(argv[0], &val2);
   if (!SWIG_IsOK(ecode2)) {
     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "uint64_t","PackWriteRequest", 2, argv[0] ));
   } 
   arg2 = static_cast< uint64_t >(val2);
-  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+  ecode3 = SWIG_AsVal_unsigned_SS_long_SS_long(argv[1], &val3);
   if (!SWIG_IsOK(ecode3)) {
     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "uint64_t","PackWriteRequest", 3, argv[1] ));
   } 
@@ -118158,7 +118161,7 @@ _wrap_WrappedPodArrayMemoryClientBuffer_GetBufferLength(int argc, VALUE *argv, V
     rb_exc_raise(e.getError());
     SWIG_fail;
   }
-  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+  vresult = SWIG_From_unsigned_SS_long_SS_long(static_cast< unsigned long long >(result));
   return vresult;
 fail:
   return Qnil;
@@ -118294,7 +118297,7 @@ _wrap_WrappedPodArrayMemoryClient_Length(int argc, VALUE *argv, VALUE self) {
     }
     if (!NIL_P(rrrb_exc)) rb_exc_raise(rrrb_exc);
   }
-  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+  vresult = SWIG_From_unsigned_SS_long_SS_long(static_cast< unsigned long long >(result));
   return vresult;
 fail:
   return Qnil;
@@ -118364,13 +118367,13 @@ _wrap_WrappedPodArrayMemoryClient_Read(int argc, VALUE *argv, VALUE self) {
   int res1 = 0 ;
   boost::shared_ptr< RobotRaconteur::WrappedPodArrayMemoryClient > tempshared1 ;
   boost::shared_ptr< RobotRaconteur::WrappedPodArrayMemoryClient > *smartarg1 = 0 ;
-  unsigned long val2 ;
+  unsigned long long val2 ;
   int ecode2 = 0 ;
   void *argp3 = 0 ;
   int res3 = 0 ;
-  unsigned long val4 ;
+  unsigned long long val4 ;
   int ecode4 = 0 ;
-  unsigned long val5 ;
+  unsigned long long val5 ;
   int ecode5 = 0 ;
   
   if ((argc < 4) || (argc > 4)) {
@@ -118393,7 +118396,7 @@ _wrap_WrappedPodArrayMemoryClient_Read(int argc, VALUE *argv, VALUE self) {
       arg1 = const_cast< RobotRaconteur::WrappedPodArrayMemoryClient * >((smartarg1 ? smartarg1->get() : 0));
     }
   }
-  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+  ecode2 = SWIG_AsVal_unsigned_SS_long_SS_long(argv[0], &val2);
   if (!SWIG_IsOK(ecode2)) {
     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "uint64_t","Read", 2, argv[0] ));
   } 
@@ -118403,12 +118406,12 @@ _wrap_WrappedPodArrayMemoryClient_Read(int argc, VALUE *argv, VALUE self) {
     SWIG_exception_fail(SWIG_ArgError(res3), Ruby_Format_TypeError( "", "RobotRaconteur::WrappedPodArrayMemoryClientBuffer *","Read", 3, argv[1] )); 
   }
   arg3 = reinterpret_cast< RobotRaconteur::WrappedPodArrayMemoryClientBuffer * >(argp3);
-  ecode4 = SWIG_AsVal_unsigned_SS_long(argv[2], &val4);
+  ecode4 = SWIG_AsVal_unsigned_SS_long_SS_long(argv[2], &val4);
   if (!SWIG_IsOK(ecode4)) {
     SWIG_exception_fail(SWIG_ArgError(ecode4), Ruby_Format_TypeError( "", "uint64_t","Read", 4, argv[2] ));
   } 
   arg4 = static_cast< uint64_t >(val4);
-  ecode5 = SWIG_AsVal_unsigned_SS_long(argv[3], &val5);
+  ecode5 = SWIG_AsVal_unsigned_SS_long_SS_long(argv[3], &val5);
   if (!SWIG_IsOK(ecode5)) {
     SWIG_exception_fail(SWIG_ArgError(ecode5), Ruby_Format_TypeError( "", "uint64_t","Read", 5, argv[3] ));
   } 
@@ -118445,13 +118448,13 @@ _wrap_WrappedPodArrayMemoryClient_Write(int argc, VALUE *argv, VALUE self) {
   int res1 = 0 ;
   boost::shared_ptr< RobotRaconteur::WrappedPodArrayMemoryClient > tempshared1 ;
   boost::shared_ptr< RobotRaconteur::WrappedPodArrayMemoryClient > *smartarg1 = 0 ;
-  unsigned long val2 ;
+  unsigned long long val2 ;
   int ecode2 = 0 ;
   void *argp3 = 0 ;
   int res3 = 0 ;
-  unsigned long val4 ;
+  unsigned long long val4 ;
   int ecode4 = 0 ;
-  unsigned long val5 ;
+  unsigned long long val5 ;
   int ecode5 = 0 ;
   
   if ((argc < 4) || (argc > 4)) {
@@ -118474,7 +118477,7 @@ _wrap_WrappedPodArrayMemoryClient_Write(int argc, VALUE *argv, VALUE self) {
       arg1 = const_cast< RobotRaconteur::WrappedPodArrayMemoryClient * >((smartarg1 ? smartarg1->get() : 0));
     }
   }
-  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+  ecode2 = SWIG_AsVal_unsigned_SS_long_SS_long(argv[0], &val2);
   if (!SWIG_IsOK(ecode2)) {
     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "uint64_t","Write", 2, argv[0] ));
   } 
@@ -118484,12 +118487,12 @@ _wrap_WrappedPodArrayMemoryClient_Write(int argc, VALUE *argv, VALUE self) {
     SWIG_exception_fail(SWIG_ArgError(res3), Ruby_Format_TypeError( "", "RobotRaconteur::WrappedPodArrayMemoryClientBuffer *","Write", 3, argv[1] )); 
   }
   arg3 = reinterpret_cast< RobotRaconteur::WrappedPodArrayMemoryClientBuffer * >(argp3);
-  ecode4 = SWIG_AsVal_unsigned_SS_long(argv[2], &val4);
+  ecode4 = SWIG_AsVal_unsigned_SS_long_SS_long(argv[2], &val4);
   if (!SWIG_IsOK(ecode4)) {
     SWIG_exception_fail(SWIG_ArgError(ecode4), Ruby_Format_TypeError( "", "uint64_t","Write", 4, argv[2] ));
   } 
   arg4 = static_cast< uint64_t >(val4);
-  ecode5 = SWIG_AsVal_unsigned_SS_long(argv[3], &val5);
+  ecode5 = SWIG_AsVal_unsigned_SS_long_SS_long(argv[3], &val5);
   if (!SWIG_IsOK(ecode5)) {
     SWIG_exception_fail(SWIG_ArgError(ecode5), Ruby_Format_TypeError( "", "uint64_t","Write", 5, argv[3] ));
   } 
@@ -118559,7 +118562,7 @@ _wrap_WrappedPodMultiDimArrayMemoryClientBuffer_UnpackReadResult(int argc, VALUE
   if (newmem2.own & SWIG_CAST_NEW_MEMORY) delete reinterpret_cast< boost::shared_ptr< RobotRaconteur::MessageElementNestedElementList >* >(argp2);
   
   {
-    std::vector< unsigned long,std::allocator< unsigned long > > *ptr = (std::vector< unsigned long,std::allocator< unsigned long > > *)0;
+    std::vector< unsigned long long,std::allocator< unsigned long long > > *ptr = (std::vector< unsigned long long,std::allocator< unsigned long long > > *)0;
     res3 = swig::asptr(argv[1], &ptr);
     if (!SWIG_IsOK(res3)) {
       SWIG_exception_fail(SWIG_ArgError(res3), Ruby_Format_TypeError( "", "std::vector< uint64_t,std::allocator< uint64_t > > const &","UnpackReadResult", 3, argv[1] )); 
@@ -118570,7 +118573,7 @@ _wrap_WrappedPodMultiDimArrayMemoryClientBuffer_UnpackReadResult(int argc, VALUE
     arg3 = ptr;
   }
   {
-    std::vector< unsigned long,std::allocator< unsigned long > > *ptr = (std::vector< unsigned long,std::allocator< unsigned long > > *)0;
+    std::vector< unsigned long long,std::allocator< unsigned long long > > *ptr = (std::vector< unsigned long long,std::allocator< unsigned long long > > *)0;
     res4 = swig::asptr(argv[2], &ptr);
     if (!SWIG_IsOK(res4)) {
       SWIG_exception_fail(SWIG_ArgError(res4), Ruby_Format_TypeError( "", "std::vector< uint64_t,std::allocator< uint64_t > > const &","UnpackReadResult", 4, argv[2] )); 
@@ -118637,7 +118640,7 @@ _wrap_WrappedPodMultiDimArrayMemoryClientBuffer_PackWriteRequest(int argc, VALUE
   }
   arg1 = reinterpret_cast< RobotRaconteur::WrappedPodMultiDimArrayMemoryClientBuffer * >(argp1);
   {
-    std::vector< unsigned long,std::allocator< unsigned long > > *ptr = (std::vector< unsigned long,std::allocator< unsigned long > > *)0;
+    std::vector< unsigned long long,std::allocator< unsigned long long > > *ptr = (std::vector< unsigned long long,std::allocator< unsigned long long > > *)0;
     res2 = swig::asptr(argv[0], &ptr);
     if (!SWIG_IsOK(res2)) {
       SWIG_exception_fail(SWIG_ArgError(res2), Ruby_Format_TypeError( "", "std::vector< uint64_t,std::allocator< uint64_t > > const &","PackWriteRequest", 2, argv[0] )); 
@@ -118648,7 +118651,7 @@ _wrap_WrappedPodMultiDimArrayMemoryClientBuffer_PackWriteRequest(int argc, VALUE
     arg2 = ptr;
   }
   {
-    std::vector< unsigned long,std::allocator< unsigned long > > *ptr = (std::vector< unsigned long,std::allocator< unsigned long > > *)0;
+    std::vector< unsigned long long,std::allocator< unsigned long long > > *ptr = (std::vector< unsigned long long,std::allocator< unsigned long long > > *)0;
     res3 = swig::asptr(argv[1], &ptr);
     if (!SWIG_IsOK(res3)) {
       SWIG_exception_fail(SWIG_ArgError(res3), Ruby_Format_TypeError( "", "std::vector< uint64_t,std::allocator< uint64_t > > const &","PackWriteRequest", 3, argv[1] )); 
@@ -118829,7 +118832,7 @@ _wrap_WrappedPodMultiDimArrayMemoryClient_Dimensions(int argc, VALUE *argv, VALU
     }
     if (!NIL_P(rrrb_exc)) rb_exc_raise(rrrb_exc);
   }
-  vresult = swig::from(static_cast< std::vector< unsigned long,std::allocator< unsigned long > > >(result));
+  vresult = swig::from(static_cast< std::vector< unsigned long long,std::allocator< unsigned long long > > >(result));
   return vresult;
 fail:
   return Qnil;
@@ -118881,7 +118884,7 @@ _wrap_WrappedPodMultiDimArrayMemoryClient_DimCount(int argc, VALUE *argv, VALUE 
     }
     if (!NIL_P(rrrb_exc)) rb_exc_raise(rrrb_exc);
   }
-  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+  vresult = SWIG_From_unsigned_SS_long_SS_long(static_cast< unsigned long long >(result));
   return vresult;
 fail:
   return Qnil;
@@ -118978,7 +118981,7 @@ _wrap_WrappedPodMultiDimArrayMemoryClient_Read(int argc, VALUE *argv, VALUE self
     }
   }
   {
-    std::vector< unsigned long,std::allocator< unsigned long > > *ptr = (std::vector< unsigned long,std::allocator< unsigned long > > *)0;
+    std::vector< unsigned long long,std::allocator< unsigned long long > > *ptr = (std::vector< unsigned long long,std::allocator< unsigned long long > > *)0;
     res2 = swig::asptr(argv[0], &ptr);
     if (!SWIG_IsOK(res2)) {
       SWIG_exception_fail(SWIG_ArgError(res2), Ruby_Format_TypeError( "", "std::vector< uint64_t,std::allocator< uint64_t > > const &","Read", 2, argv[0] )); 
@@ -118994,7 +118997,7 @@ _wrap_WrappedPodMultiDimArrayMemoryClient_Read(int argc, VALUE *argv, VALUE self
   }
   arg3 = reinterpret_cast< RobotRaconteur::WrappedPodMultiDimArrayMemoryClientBuffer * >(argp3);
   {
-    std::vector< unsigned long,std::allocator< unsigned long > > *ptr = (std::vector< unsigned long,std::allocator< unsigned long > > *)0;
+    std::vector< unsigned long long,std::allocator< unsigned long long > > *ptr = (std::vector< unsigned long long,std::allocator< unsigned long long > > *)0;
     res4 = swig::asptr(argv[2], &ptr);
     if (!SWIG_IsOK(res4)) {
       SWIG_exception_fail(SWIG_ArgError(res4), Ruby_Format_TypeError( "", "std::vector< uint64_t,std::allocator< uint64_t > > const &","Read", 4, argv[2] )); 
@@ -119005,7 +119008,7 @@ _wrap_WrappedPodMultiDimArrayMemoryClient_Read(int argc, VALUE *argv, VALUE self
     arg4 = ptr;
   }
   {
-    std::vector< unsigned long,std::allocator< unsigned long > > *ptr = (std::vector< unsigned long,std::allocator< unsigned long > > *)0;
+    std::vector< unsigned long long,std::allocator< unsigned long long > > *ptr = (std::vector< unsigned long long,std::allocator< unsigned long long > > *)0;
     res5 = swig::asptr(argv[3], &ptr);
     if (!SWIG_IsOK(res5)) {
       SWIG_exception_fail(SWIG_ArgError(res5), Ruby_Format_TypeError( "", "std::vector< uint64_t,std::allocator< uint64_t > > const &","Read", 5, argv[3] )); 
@@ -119080,7 +119083,7 @@ _wrap_WrappedPodMultiDimArrayMemoryClient_Write(int argc, VALUE *argv, VALUE sel
     }
   }
   {
-    std::vector< unsigned long,std::allocator< unsigned long > > *ptr = (std::vector< unsigned long,std::allocator< unsigned long > > *)0;
+    std::vector< unsigned long long,std::allocator< unsigned long long > > *ptr = (std::vector< unsigned long long,std::allocator< unsigned long long > > *)0;
     res2 = swig::asptr(argv[0], &ptr);
     if (!SWIG_IsOK(res2)) {
       SWIG_exception_fail(SWIG_ArgError(res2), Ruby_Format_TypeError( "", "std::vector< uint64_t,std::allocator< uint64_t > > const &","Write", 2, argv[0] )); 
@@ -119096,7 +119099,7 @@ _wrap_WrappedPodMultiDimArrayMemoryClient_Write(int argc, VALUE *argv, VALUE sel
   }
   arg3 = reinterpret_cast< RobotRaconteur::WrappedPodMultiDimArrayMemoryClientBuffer * >(argp3);
   {
-    std::vector< unsigned long,std::allocator< unsigned long > > *ptr = (std::vector< unsigned long,std::allocator< unsigned long > > *)0;
+    std::vector< unsigned long long,std::allocator< unsigned long long > > *ptr = (std::vector< unsigned long long,std::allocator< unsigned long long > > *)0;
     res4 = swig::asptr(argv[2], &ptr);
     if (!SWIG_IsOK(res4)) {
       SWIG_exception_fail(SWIG_ArgError(res4), Ruby_Format_TypeError( "", "std::vector< uint64_t,std::allocator< uint64_t > > const &","Write", 4, argv[2] )); 
@@ -119107,7 +119110,7 @@ _wrap_WrappedPodMultiDimArrayMemoryClient_Write(int argc, VALUE *argv, VALUE sel
     arg4 = ptr;
   }
   {
-    std::vector< unsigned long,std::allocator< unsigned long > > *ptr = (std::vector< unsigned long,std::allocator< unsigned long > > *)0;
+    std::vector< unsigned long long,std::allocator< unsigned long long > > *ptr = (std::vector< unsigned long long,std::allocator< unsigned long long > > *)0;
     res5 = swig::asptr(argv[3], &ptr);
     if (!SWIG_IsOK(res5)) {
       SWIG_exception_fail(SWIG_ArgError(res5), Ruby_Format_TypeError( "", "std::vector< uint64_t,std::allocator< uint64_t > > const &","Write", 5, argv[3] )); 
@@ -119200,7 +119203,7 @@ _wrap_WrappedArrayMemoryDirector_Length(int argc, VALUE *argv, VALUE self) {
     rb_exc_raise(e.getError());
     SWIG_fail;
   }
-  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+  vresult = SWIG_From_unsigned_SS_long_SS_long(static_cast< unsigned long long >(result));
   return vresult;
 fail:
   return Qnil;
@@ -119216,14 +119219,14 @@ _wrap_WrappedArrayMemoryDirector_Read(int argc, VALUE *argv, VALUE self) {
   uint64_t arg5 ;
   void *argp1 = 0 ;
   int res1 = 0 ;
-  unsigned long val2 ;
+  unsigned long long val2 ;
   int ecode2 = 0 ;
   void *argp3 ;
   int res3 = 0 ;
   swig_ruby_owntype newmem3 ;
-  unsigned long val4 ;
+  unsigned long long val4 ;
   int ecode4 = 0 ;
-  unsigned long val5 ;
+  unsigned long long val5 ;
   int ecode5 = 0 ;
   Swig::Director *director = 0;
   bool upcall = false;
@@ -119236,7 +119239,7 @@ _wrap_WrappedArrayMemoryDirector_Read(int argc, VALUE *argv, VALUE self) {
     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "RobotRaconteur::WrappedArrayMemoryDirector *","Read", 1, self )); 
   }
   arg1 = reinterpret_cast< RobotRaconteur::WrappedArrayMemoryDirector * >(argp1);
-  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+  ecode2 = SWIG_AsVal_unsigned_SS_long_SS_long(argv[0], &val2);
   if (!SWIG_IsOK(ecode2)) {
     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "uint64_t","Read", 2, argv[0] ));
   } 
@@ -119251,12 +119254,12 @@ _wrap_WrappedArrayMemoryDirector_Read(int argc, VALUE *argv, VALUE self) {
   if (argp3) arg3 = boost::intrusive_ptr<  RobotRaconteur::RRBaseArray >(reinterpret_cast< boost::shared_ptr< RobotRaconteur::RRBaseArray >* >(argp3)->get(),true);
   if (newmem3.own & SWIG_CAST_NEW_MEMORY) delete reinterpret_cast< boost::shared_ptr< RobotRaconteur::RRBaseArray >* >(argp3);
   
-  ecode4 = SWIG_AsVal_unsigned_SS_long(argv[2], &val4);
+  ecode4 = SWIG_AsVal_unsigned_SS_long_SS_long(argv[2], &val4);
   if (!SWIG_IsOK(ecode4)) {
     SWIG_exception_fail(SWIG_ArgError(ecode4), Ruby_Format_TypeError( "", "uint64_t","Read", 4, argv[2] ));
   } 
   arg4 = static_cast< uint64_t >(val4);
-  ecode5 = SWIG_AsVal_unsigned_SS_long(argv[3], &val5);
+  ecode5 = SWIG_AsVal_unsigned_SS_long_SS_long(argv[3], &val5);
   if (!SWIG_IsOK(ecode5)) {
     SWIG_exception_fail(SWIG_ArgError(ecode5), Ruby_Format_TypeError( "", "uint64_t","Read", 5, argv[3] ));
   } 
@@ -119299,14 +119302,14 @@ _wrap_WrappedArrayMemoryDirector_Write(int argc, VALUE *argv, VALUE self) {
   uint64_t arg5 ;
   void *argp1 = 0 ;
   int res1 = 0 ;
-  unsigned long val2 ;
+  unsigned long long val2 ;
   int ecode2 = 0 ;
   void *argp3 ;
   int res3 = 0 ;
   swig_ruby_owntype newmem3 ;
-  unsigned long val4 ;
+  unsigned long long val4 ;
   int ecode4 = 0 ;
-  unsigned long val5 ;
+  unsigned long long val5 ;
   int ecode5 = 0 ;
   Swig::Director *director = 0;
   bool upcall = false;
@@ -119319,7 +119322,7 @@ _wrap_WrappedArrayMemoryDirector_Write(int argc, VALUE *argv, VALUE self) {
     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "RobotRaconteur::WrappedArrayMemoryDirector *","Write", 1, self )); 
   }
   arg1 = reinterpret_cast< RobotRaconteur::WrappedArrayMemoryDirector * >(argp1);
-  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+  ecode2 = SWIG_AsVal_unsigned_SS_long_SS_long(argv[0], &val2);
   if (!SWIG_IsOK(ecode2)) {
     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "uint64_t","Write", 2, argv[0] ));
   } 
@@ -119334,12 +119337,12 @@ _wrap_WrappedArrayMemoryDirector_Write(int argc, VALUE *argv, VALUE self) {
   if (argp3) arg3 = boost::intrusive_ptr<  RobotRaconteur::RRBaseArray >(reinterpret_cast< boost::shared_ptr< RobotRaconteur::RRBaseArray >* >(argp3)->get(),true);
   if (newmem3.own & SWIG_CAST_NEW_MEMORY) delete reinterpret_cast< boost::shared_ptr< RobotRaconteur::RRBaseArray >* >(argp3);
   
-  ecode4 = SWIG_AsVal_unsigned_SS_long(argv[2], &val4);
+  ecode4 = SWIG_AsVal_unsigned_SS_long_SS_long(argv[2], &val4);
   if (!SWIG_IsOK(ecode4)) {
     SWIG_exception_fail(SWIG_ArgError(ecode4), Ruby_Format_TypeError( "", "uint64_t","Write", 4, argv[2] ));
   } 
   arg4 = static_cast< uint64_t >(val4);
-  ecode5 = SWIG_AsVal_unsigned_SS_long(argv[3], &val5);
+  ecode5 = SWIG_AsVal_unsigned_SS_long_SS_long(argv[3], &val5);
   if (!SWIG_IsOK(ecode5)) {
     SWIG_exception_fail(SWIG_ArgError(ecode5), Ruby_Format_TypeError( "", "uint64_t","Write", 5, argv[3] ));
   } 
@@ -119828,7 +119831,7 @@ _wrap_WrappedMultiDimArrayMemoryDirector_Dimensions(int argc, VALUE *argv, VALUE
     rb_exc_raise(e.getError());
     SWIG_fail;
   }
-  vresult = swig::from(static_cast< std::vector< unsigned long,std::allocator< unsigned long > > >(result));
+  vresult = swig::from(static_cast< std::vector< unsigned long long,std::allocator< unsigned long long > > >(result));
   return vresult;
 fail:
   return Qnil;
@@ -119876,7 +119879,7 @@ _wrap_WrappedMultiDimArrayMemoryDirector_DimCount(int argc, VALUE *argv, VALUE s
     rb_exc_raise(e.getError());
     SWIG_fail;
   }
-  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+  vresult = SWIG_From_unsigned_SS_long_SS_long(static_cast< unsigned long long >(result));
   return vresult;
 fail:
   return Qnil;
@@ -120218,7 +120221,7 @@ _wrap_WrappedPodArrayMemoryDirector_Length(int argc, VALUE *argv, VALUE self) {
     rb_exc_raise(e.getError());
     SWIG_fail;
   }
-  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+  vresult = SWIG_From_unsigned_SS_long_SS_long(static_cast< unsigned long long >(result));
   return vresult;
 fail:
   return Qnil;
@@ -120233,11 +120236,11 @@ _wrap_WrappedPodArrayMemoryDirector_Read(int argc, VALUE *argv, VALUE self) {
   uint64_t arg4 ;
   void *argp1 = 0 ;
   int res1 = 0 ;
-  unsigned long val2 ;
+  unsigned long long val2 ;
   int ecode2 = 0 ;
-  unsigned long val3 ;
+  unsigned long long val3 ;
   int ecode3 = 0 ;
-  unsigned long val4 ;
+  unsigned long long val4 ;
   int ecode4 = 0 ;
   Swig::Director *director = 0;
   bool upcall = false;
@@ -120253,17 +120256,17 @@ _wrap_WrappedPodArrayMemoryDirector_Read(int argc, VALUE *argv, VALUE self) {
     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "RobotRaconteur::WrappedPodArrayMemoryDirector *","Read", 1, self )); 
   }
   arg1 = reinterpret_cast< RobotRaconteur::WrappedPodArrayMemoryDirector * >(argp1);
-  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+  ecode2 = SWIG_AsVal_unsigned_SS_long_SS_long(argv[0], &val2);
   if (!SWIG_IsOK(ecode2)) {
     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "uint64_t","Read", 2, argv[0] ));
   } 
   arg2 = static_cast< uint64_t >(val2);
-  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+  ecode3 = SWIG_AsVal_unsigned_SS_long_SS_long(argv[1], &val3);
   if (!SWIG_IsOK(ecode3)) {
     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "uint64_t","Read", 3, argv[1] ));
   } 
   arg3 = static_cast< uint64_t >(val3);
-  ecode4 = SWIG_AsVal_unsigned_SS_long(argv[2], &val4);
+  ecode4 = SWIG_AsVal_unsigned_SS_long_SS_long(argv[2], &val4);
   if (!SWIG_IsOK(ecode4)) {
     SWIG_exception_fail(SWIG_ArgError(ecode4), Ruby_Format_TypeError( "", "uint64_t","Read", 4, argv[2] ));
   } 
@@ -120315,14 +120318,14 @@ _wrap_WrappedPodArrayMemoryDirector_Write(int argc, VALUE *argv, VALUE self) {
   uint64_t arg5 ;
   void *argp1 = 0 ;
   int res1 = 0 ;
-  unsigned long val2 ;
+  unsigned long long val2 ;
   int ecode2 = 0 ;
   void *argp3 ;
   int res3 = 0 ;
   swig_ruby_owntype newmem3 ;
-  unsigned long val4 ;
+  unsigned long long val4 ;
   int ecode4 = 0 ;
-  unsigned long val5 ;
+  unsigned long long val5 ;
   int ecode5 = 0 ;
   Swig::Director *director = 0;
   bool upcall = false;
@@ -120335,7 +120338,7 @@ _wrap_WrappedPodArrayMemoryDirector_Write(int argc, VALUE *argv, VALUE self) {
     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "RobotRaconteur::WrappedPodArrayMemoryDirector *","Write", 1, self )); 
   }
   arg1 = reinterpret_cast< RobotRaconteur::WrappedPodArrayMemoryDirector * >(argp1);
-  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+  ecode2 = SWIG_AsVal_unsigned_SS_long_SS_long(argv[0], &val2);
   if (!SWIG_IsOK(ecode2)) {
     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "uint64_t","Write", 2, argv[0] ));
   } 
@@ -120350,12 +120353,12 @@ _wrap_WrappedPodArrayMemoryDirector_Write(int argc, VALUE *argv, VALUE self) {
   if (argp3) arg3 = boost::intrusive_ptr<  RobotRaconteur::MessageElementNestedElementList >(reinterpret_cast< boost::shared_ptr< RobotRaconteur::MessageElementNestedElementList >* >(argp3)->get(),true);
   if (newmem3.own & SWIG_CAST_NEW_MEMORY) delete reinterpret_cast< boost::shared_ptr< RobotRaconteur::MessageElementNestedElementList >* >(argp3);
   
-  ecode4 = SWIG_AsVal_unsigned_SS_long(argv[2], &val4);
+  ecode4 = SWIG_AsVal_unsigned_SS_long_SS_long(argv[2], &val4);
   if (!SWIG_IsOK(ecode4)) {
     SWIG_exception_fail(SWIG_ArgError(ecode4), Ruby_Format_TypeError( "", "uint64_t","Write", 4, argv[2] ));
   } 
   arg4 = static_cast< uint64_t >(val4);
-  ecode5 = SWIG_AsVal_unsigned_SS_long(argv[3], &val5);
+  ecode5 = SWIG_AsVal_unsigned_SS_long_SS_long(argv[3], &val5);
   if (!SWIG_IsOK(ecode5)) {
     SWIG_exception_fail(SWIG_ArgError(ecode5), Ruby_Format_TypeError( "", "uint64_t","Write", 5, argv[3] ));
   } 
@@ -120516,7 +120519,7 @@ _wrap_WrappedPodMultiDimArrayMemoryDirector_Dimensions(int argc, VALUE *argv, VA
     rb_exc_raise(e.getError());
     SWIG_fail;
   }
-  vresult = swig::from(static_cast< std::vector< unsigned long,std::allocator< unsigned long > > >(result));
+  vresult = swig::from(static_cast< std::vector< unsigned long long,std::allocator< unsigned long long > > >(result));
   return vresult;
 fail:
   return Qnil;
@@ -120564,7 +120567,7 @@ _wrap_WrappedPodMultiDimArrayMemoryDirector_DimCount(int argc, VALUE *argv, VALU
     rb_exc_raise(e.getError());
     SWIG_fail;
   }
-  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+  vresult = SWIG_From_unsigned_SS_long_SS_long(static_cast< unsigned long long >(result));
   return vresult;
 fail:
   return Qnil;
@@ -120597,7 +120600,7 @@ _wrap_WrappedPodMultiDimArrayMemoryDirector_Read(int argc, VALUE *argv, VALUE se
   }
   arg1 = reinterpret_cast< RobotRaconteur::WrappedPodMultiDimArrayMemoryDirector * >(argp1);
   {
-    std::vector< unsigned long,std::allocator< unsigned long > > *ptr = (std::vector< unsigned long,std::allocator< unsigned long > > *)0;
+    std::vector< unsigned long long,std::allocator< unsigned long long > > *ptr = (std::vector< unsigned long long,std::allocator< unsigned long long > > *)0;
     res2 = swig::asptr(argv[0], &ptr);
     if (!SWIG_IsOK(res2)) {
       SWIG_exception_fail(SWIG_ArgError(res2), Ruby_Format_TypeError( "", "std::vector< uint64_t,std::allocator< uint64_t > > const &","Read", 2, argv[0] )); 
@@ -120608,7 +120611,7 @@ _wrap_WrappedPodMultiDimArrayMemoryDirector_Read(int argc, VALUE *argv, VALUE se
     arg2 = ptr;
   }
   {
-    std::vector< unsigned long,std::allocator< unsigned long > > *ptr = (std::vector< unsigned long,std::allocator< unsigned long > > *)0;
+    std::vector< unsigned long long,std::allocator< unsigned long long > > *ptr = (std::vector< unsigned long long,std::allocator< unsigned long long > > *)0;
     res3 = swig::asptr(argv[1], &ptr);
     if (!SWIG_IsOK(res3)) {
       SWIG_exception_fail(SWIG_ArgError(res3), Ruby_Format_TypeError( "", "std::vector< uint64_t,std::allocator< uint64_t > > const &","Read", 3, argv[1] )); 
@@ -120619,7 +120622,7 @@ _wrap_WrappedPodMultiDimArrayMemoryDirector_Read(int argc, VALUE *argv, VALUE se
     arg3 = ptr;
   }
   {
-    std::vector< unsigned long,std::allocator< unsigned long > > *ptr = (std::vector< unsigned long,std::allocator< unsigned long > > *)0;
+    std::vector< unsigned long long,std::allocator< unsigned long long > > *ptr = (std::vector< unsigned long long,std::allocator< unsigned long long > > *)0;
     res4 = swig::asptr(argv[2], &ptr);
     if (!SWIG_IsOK(res4)) {
       SWIG_exception_fail(SWIG_ArgError(res4), Ruby_Format_TypeError( "", "std::vector< uint64_t,std::allocator< uint64_t > > const &","Read", 4, argv[2] )); 
@@ -120700,7 +120703,7 @@ _wrap_WrappedPodMultiDimArrayMemoryDirector_Write(int argc, VALUE *argv, VALUE s
   }
   arg1 = reinterpret_cast< RobotRaconteur::WrappedPodMultiDimArrayMemoryDirector * >(argp1);
   {
-    std::vector< unsigned long,std::allocator< unsigned long > > *ptr = (std::vector< unsigned long,std::allocator< unsigned long > > *)0;
+    std::vector< unsigned long long,std::allocator< unsigned long long > > *ptr = (std::vector< unsigned long long,std::allocator< unsigned long long > > *)0;
     res2 = swig::asptr(argv[0], &ptr);
     if (!SWIG_IsOK(res2)) {
       SWIG_exception_fail(SWIG_ArgError(res2), Ruby_Format_TypeError( "", "std::vector< uint64_t,std::allocator< uint64_t > > const &","Write", 2, argv[0] )); 
@@ -120721,7 +120724,7 @@ _wrap_WrappedPodMultiDimArrayMemoryDirector_Write(int argc, VALUE *argv, VALUE s
   if (newmem3.own & SWIG_CAST_NEW_MEMORY) delete reinterpret_cast< boost::shared_ptr< RobotRaconteur::MessageElementNestedElementList >* >(argp3);
   
   {
-    std::vector< unsigned long,std::allocator< unsigned long > > *ptr = (std::vector< unsigned long,std::allocator< unsigned long > > *)0;
+    std::vector< unsigned long long,std::allocator< unsigned long long > > *ptr = (std::vector< unsigned long long,std::allocator< unsigned long long > > *)0;
     res4 = swig::asptr(argv[2], &ptr);
     if (!SWIG_IsOK(res4)) {
       SWIG_exception_fail(SWIG_ArgError(res4), Ruby_Format_TypeError( "", "std::vector< uint64_t,std::allocator< uint64_t > > const &","Write", 4, argv[2] )); 
@@ -120732,7 +120735,7 @@ _wrap_WrappedPodMultiDimArrayMemoryDirector_Write(int argc, VALUE *argv, VALUE s
     arg4 = ptr;
   }
   {
-    std::vector< unsigned long,std::allocator< unsigned long > > *ptr = (std::vector< unsigned long,std::allocator< unsigned long > > *)0;
+    std::vector< unsigned long long,std::allocator< unsigned long long > > *ptr = (std::vector< unsigned long long,std::allocator< unsigned long long > > *)0;
     res5 = swig::asptr(argv[3], &ptr);
     if (!SWIG_IsOK(res5)) {
       SWIG_exception_fail(SWIG_ArgError(res5), Ruby_Format_TypeError( "", "std::vector< uint64_t,std::allocator< uint64_t > > const &","Write", 5, argv[3] )); 
@@ -120919,9 +120922,9 @@ _wrap_WrappedNamedArrayMemoryClientBuffer_UnpackReadResult(int argc, VALUE *argv
   void *argp2 ;
   int res2 = 0 ;
   swig_ruby_owntype newmem2 ;
-  unsigned long val3 ;
+  unsigned long long val3 ;
   int ecode3 = 0 ;
-  unsigned long val4 ;
+  unsigned long long val4 ;
   int ecode4 = 0 ;
   Swig::Director *director = 0;
   bool upcall = false;
@@ -120944,12 +120947,12 @@ _wrap_WrappedNamedArrayMemoryClientBuffer_UnpackReadResult(int argc, VALUE *argv
   if (argp2) arg2 = boost::intrusive_ptr<  RobotRaconteur::MessageElementNestedElementList >(reinterpret_cast< boost::shared_ptr< RobotRaconteur::MessageElementNestedElementList >* >(argp2)->get(),true);
   if (newmem2.own & SWIG_CAST_NEW_MEMORY) delete reinterpret_cast< boost::shared_ptr< RobotRaconteur::MessageElementNestedElementList >* >(argp2);
   
-  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+  ecode3 = SWIG_AsVal_unsigned_SS_long_SS_long(argv[1], &val3);
   if (!SWIG_IsOK(ecode3)) {
     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "uint64_t","UnpackReadResult", 3, argv[1] ));
   } 
   arg3 = static_cast< uint64_t >(val3);
-  ecode4 = SWIG_AsVal_unsigned_SS_long(argv[2], &val4);
+  ecode4 = SWIG_AsVal_unsigned_SS_long_SS_long(argv[2], &val4);
   if (!SWIG_IsOK(ecode4)) {
     SWIG_exception_fail(SWIG_ArgError(ecode4), Ruby_Format_TypeError( "", "uint64_t","UnpackReadResult", 4, argv[2] ));
   } 
@@ -120990,9 +120993,9 @@ _wrap_WrappedNamedArrayMemoryClientBuffer_PackWriteRequest(int argc, VALUE *argv
   uint64_t arg3 ;
   void *argp1 = 0 ;
   int res1 = 0 ;
-  unsigned long val2 ;
+  unsigned long long val2 ;
   int ecode2 = 0 ;
-  unsigned long val3 ;
+  unsigned long long val3 ;
   int ecode3 = 0 ;
   Swig::Director *director = 0;
   bool upcall = false;
@@ -121008,12 +121011,12 @@ _wrap_WrappedNamedArrayMemoryClientBuffer_PackWriteRequest(int argc, VALUE *argv
     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "RobotRaconteur::WrappedNamedArrayMemoryClientBuffer *","PackWriteRequest", 1, self )); 
   }
   arg1 = reinterpret_cast< RobotRaconteur::WrappedNamedArrayMemoryClientBuffer * >(argp1);
-  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+  ecode2 = SWIG_AsVal_unsigned_SS_long_SS_long(argv[0], &val2);
   if (!SWIG_IsOK(ecode2)) {
     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "uint64_t","PackWriteRequest", 2, argv[0] ));
   } 
   arg2 = static_cast< uint64_t >(val2);
-  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+  ecode3 = SWIG_AsVal_unsigned_SS_long_SS_long(argv[1], &val3);
   if (!SWIG_IsOK(ecode3)) {
     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "uint64_t","PackWriteRequest", 3, argv[1] ));
   } 
@@ -121097,7 +121100,7 @@ _wrap_WrappedNamedArrayMemoryClientBuffer_GetBufferLength(int argc, VALUE *argv,
     rb_exc_raise(e.getError());
     SWIG_fail;
   }
-  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+  vresult = SWIG_From_unsigned_SS_long_SS_long(static_cast< unsigned long long >(result));
   return vresult;
 fail:
   return Qnil;
@@ -121233,7 +121236,7 @@ _wrap_WrappedNamedArrayMemoryClient_Length(int argc, VALUE *argv, VALUE self) {
     }
     if (!NIL_P(rrrb_exc)) rb_exc_raise(rrrb_exc);
   }
-  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+  vresult = SWIG_From_unsigned_SS_long_SS_long(static_cast< unsigned long long >(result));
   return vresult;
 fail:
   return Qnil;
@@ -121303,13 +121306,13 @@ _wrap_WrappedNamedArrayMemoryClient_Read(int argc, VALUE *argv, VALUE self) {
   int res1 = 0 ;
   boost::shared_ptr< RobotRaconteur::WrappedNamedArrayMemoryClient > tempshared1 ;
   boost::shared_ptr< RobotRaconteur::WrappedNamedArrayMemoryClient > *smartarg1 = 0 ;
-  unsigned long val2 ;
+  unsigned long long val2 ;
   int ecode2 = 0 ;
   void *argp3 = 0 ;
   int res3 = 0 ;
-  unsigned long val4 ;
+  unsigned long long val4 ;
   int ecode4 = 0 ;
-  unsigned long val5 ;
+  unsigned long long val5 ;
   int ecode5 = 0 ;
   
   if ((argc < 4) || (argc > 4)) {
@@ -121332,7 +121335,7 @@ _wrap_WrappedNamedArrayMemoryClient_Read(int argc, VALUE *argv, VALUE self) {
       arg1 = const_cast< RobotRaconteur::WrappedNamedArrayMemoryClient * >((smartarg1 ? smartarg1->get() : 0));
     }
   }
-  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+  ecode2 = SWIG_AsVal_unsigned_SS_long_SS_long(argv[0], &val2);
   if (!SWIG_IsOK(ecode2)) {
     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "uint64_t","Read", 2, argv[0] ));
   } 
@@ -121342,12 +121345,12 @@ _wrap_WrappedNamedArrayMemoryClient_Read(int argc, VALUE *argv, VALUE self) {
     SWIG_exception_fail(SWIG_ArgError(res3), Ruby_Format_TypeError( "", "RobotRaconteur::WrappedNamedArrayMemoryClientBuffer *","Read", 3, argv[1] )); 
   }
   arg3 = reinterpret_cast< RobotRaconteur::WrappedNamedArrayMemoryClientBuffer * >(argp3);
-  ecode4 = SWIG_AsVal_unsigned_SS_long(argv[2], &val4);
+  ecode4 = SWIG_AsVal_unsigned_SS_long_SS_long(argv[2], &val4);
   if (!SWIG_IsOK(ecode4)) {
     SWIG_exception_fail(SWIG_ArgError(ecode4), Ruby_Format_TypeError( "", "uint64_t","Read", 4, argv[2] ));
   } 
   arg4 = static_cast< uint64_t >(val4);
-  ecode5 = SWIG_AsVal_unsigned_SS_long(argv[3], &val5);
+  ecode5 = SWIG_AsVal_unsigned_SS_long_SS_long(argv[3], &val5);
   if (!SWIG_IsOK(ecode5)) {
     SWIG_exception_fail(SWIG_ArgError(ecode5), Ruby_Format_TypeError( "", "uint64_t","Read", 5, argv[3] ));
   } 
@@ -121384,13 +121387,13 @@ _wrap_WrappedNamedArrayMemoryClient_Write(int argc, VALUE *argv, VALUE self) {
   int res1 = 0 ;
   boost::shared_ptr< RobotRaconteur::WrappedNamedArrayMemoryClient > tempshared1 ;
   boost::shared_ptr< RobotRaconteur::WrappedNamedArrayMemoryClient > *smartarg1 = 0 ;
-  unsigned long val2 ;
+  unsigned long long val2 ;
   int ecode2 = 0 ;
   void *argp3 = 0 ;
   int res3 = 0 ;
-  unsigned long val4 ;
+  unsigned long long val4 ;
   int ecode4 = 0 ;
-  unsigned long val5 ;
+  unsigned long long val5 ;
   int ecode5 = 0 ;
   
   if ((argc < 4) || (argc > 4)) {
@@ -121413,7 +121416,7 @@ _wrap_WrappedNamedArrayMemoryClient_Write(int argc, VALUE *argv, VALUE self) {
       arg1 = const_cast< RobotRaconteur::WrappedNamedArrayMemoryClient * >((smartarg1 ? smartarg1->get() : 0));
     }
   }
-  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+  ecode2 = SWIG_AsVal_unsigned_SS_long_SS_long(argv[0], &val2);
   if (!SWIG_IsOK(ecode2)) {
     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "uint64_t","Write", 2, argv[0] ));
   } 
@@ -121423,12 +121426,12 @@ _wrap_WrappedNamedArrayMemoryClient_Write(int argc, VALUE *argv, VALUE self) {
     SWIG_exception_fail(SWIG_ArgError(res3), Ruby_Format_TypeError( "", "RobotRaconteur::WrappedNamedArrayMemoryClientBuffer *","Write", 3, argv[1] )); 
   }
   arg3 = reinterpret_cast< RobotRaconteur::WrappedNamedArrayMemoryClientBuffer * >(argp3);
-  ecode4 = SWIG_AsVal_unsigned_SS_long(argv[2], &val4);
+  ecode4 = SWIG_AsVal_unsigned_SS_long_SS_long(argv[2], &val4);
   if (!SWIG_IsOK(ecode4)) {
     SWIG_exception_fail(SWIG_ArgError(ecode4), Ruby_Format_TypeError( "", "uint64_t","Write", 4, argv[2] ));
   } 
   arg4 = static_cast< uint64_t >(val4);
-  ecode5 = SWIG_AsVal_unsigned_SS_long(argv[3], &val5);
+  ecode5 = SWIG_AsVal_unsigned_SS_long_SS_long(argv[3], &val5);
   if (!SWIG_IsOK(ecode5)) {
     SWIG_exception_fail(SWIG_ArgError(ecode5), Ruby_Format_TypeError( "", "uint64_t","Write", 5, argv[3] ));
   } 
@@ -121498,7 +121501,7 @@ _wrap_WrappedNamedMultiDimArrayMemoryClientBuffer_UnpackReadResult(int argc, VAL
   if (newmem2.own & SWIG_CAST_NEW_MEMORY) delete reinterpret_cast< boost::shared_ptr< RobotRaconteur::MessageElementNestedElementList >* >(argp2);
   
   {
-    std::vector< unsigned long,std::allocator< unsigned long > > *ptr = (std::vector< unsigned long,std::allocator< unsigned long > > *)0;
+    std::vector< unsigned long long,std::allocator< unsigned long long > > *ptr = (std::vector< unsigned long long,std::allocator< unsigned long long > > *)0;
     res3 = swig::asptr(argv[1], &ptr);
     if (!SWIG_IsOK(res3)) {
       SWIG_exception_fail(SWIG_ArgError(res3), Ruby_Format_TypeError( "", "std::vector< uint64_t,std::allocator< uint64_t > > const &","UnpackReadResult", 3, argv[1] )); 
@@ -121509,7 +121512,7 @@ _wrap_WrappedNamedMultiDimArrayMemoryClientBuffer_UnpackReadResult(int argc, VAL
     arg3 = ptr;
   }
   {
-    std::vector< unsigned long,std::allocator< unsigned long > > *ptr = (std::vector< unsigned long,std::allocator< unsigned long > > *)0;
+    std::vector< unsigned long long,std::allocator< unsigned long long > > *ptr = (std::vector< unsigned long long,std::allocator< unsigned long long > > *)0;
     res4 = swig::asptr(argv[2], &ptr);
     if (!SWIG_IsOK(res4)) {
       SWIG_exception_fail(SWIG_ArgError(res4), Ruby_Format_TypeError( "", "std::vector< uint64_t,std::allocator< uint64_t > > const &","UnpackReadResult", 4, argv[2] )); 
@@ -121576,7 +121579,7 @@ _wrap_WrappedNamedMultiDimArrayMemoryClientBuffer_PackWriteRequest(int argc, VAL
   }
   arg1 = reinterpret_cast< RobotRaconteur::WrappedNamedMultiDimArrayMemoryClientBuffer * >(argp1);
   {
-    std::vector< unsigned long,std::allocator< unsigned long > > *ptr = (std::vector< unsigned long,std::allocator< unsigned long > > *)0;
+    std::vector< unsigned long long,std::allocator< unsigned long long > > *ptr = (std::vector< unsigned long long,std::allocator< unsigned long long > > *)0;
     res2 = swig::asptr(argv[0], &ptr);
     if (!SWIG_IsOK(res2)) {
       SWIG_exception_fail(SWIG_ArgError(res2), Ruby_Format_TypeError( "", "std::vector< uint64_t,std::allocator< uint64_t > > const &","PackWriteRequest", 2, argv[0] )); 
@@ -121587,7 +121590,7 @@ _wrap_WrappedNamedMultiDimArrayMemoryClientBuffer_PackWriteRequest(int argc, VAL
     arg2 = ptr;
   }
   {
-    std::vector< unsigned long,std::allocator< unsigned long > > *ptr = (std::vector< unsigned long,std::allocator< unsigned long > > *)0;
+    std::vector< unsigned long long,std::allocator< unsigned long long > > *ptr = (std::vector< unsigned long long,std::allocator< unsigned long long > > *)0;
     res3 = swig::asptr(argv[1], &ptr);
     if (!SWIG_IsOK(res3)) {
       SWIG_exception_fail(SWIG_ArgError(res3), Ruby_Format_TypeError( "", "std::vector< uint64_t,std::allocator< uint64_t > > const &","PackWriteRequest", 3, argv[1] )); 
@@ -121768,7 +121771,7 @@ _wrap_WrappedNamedMultiDimArrayMemoryClient_Dimensions(int argc, VALUE *argv, VA
     }
     if (!NIL_P(rrrb_exc)) rb_exc_raise(rrrb_exc);
   }
-  vresult = swig::from(static_cast< std::vector< unsigned long,std::allocator< unsigned long > > >(result));
+  vresult = swig::from(static_cast< std::vector< unsigned long long,std::allocator< unsigned long long > > >(result));
   return vresult;
 fail:
   return Qnil;
@@ -121820,7 +121823,7 @@ _wrap_WrappedNamedMultiDimArrayMemoryClient_DimCount(int argc, VALUE *argv, VALU
     }
     if (!NIL_P(rrrb_exc)) rb_exc_raise(rrrb_exc);
   }
-  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+  vresult = SWIG_From_unsigned_SS_long_SS_long(static_cast< unsigned long long >(result));
   return vresult;
 fail:
   return Qnil;
@@ -121917,7 +121920,7 @@ _wrap_WrappedNamedMultiDimArrayMemoryClient_Read(int argc, VALUE *argv, VALUE se
     }
   }
   {
-    std::vector< unsigned long,std::allocator< unsigned long > > *ptr = (std::vector< unsigned long,std::allocator< unsigned long > > *)0;
+    std::vector< unsigned long long,std::allocator< unsigned long long > > *ptr = (std::vector< unsigned long long,std::allocator< unsigned long long > > *)0;
     res2 = swig::asptr(argv[0], &ptr);
     if (!SWIG_IsOK(res2)) {
       SWIG_exception_fail(SWIG_ArgError(res2), Ruby_Format_TypeError( "", "std::vector< uint64_t,std::allocator< uint64_t > > const &","Read", 2, argv[0] )); 
@@ -121933,7 +121936,7 @@ _wrap_WrappedNamedMultiDimArrayMemoryClient_Read(int argc, VALUE *argv, VALUE se
   }
   arg3 = reinterpret_cast< RobotRaconteur::WrappedNamedMultiDimArrayMemoryClientBuffer * >(argp3);
   {
-    std::vector< unsigned long,std::allocator< unsigned long > > *ptr = (std::vector< unsigned long,std::allocator< unsigned long > > *)0;
+    std::vector< unsigned long long,std::allocator< unsigned long long > > *ptr = (std::vector< unsigned long long,std::allocator< unsigned long long > > *)0;
     res4 = swig::asptr(argv[2], &ptr);
     if (!SWIG_IsOK(res4)) {
       SWIG_exception_fail(SWIG_ArgError(res4), Ruby_Format_TypeError( "", "std::vector< uint64_t,std::allocator< uint64_t > > const &","Read", 4, argv[2] )); 
@@ -121944,7 +121947,7 @@ _wrap_WrappedNamedMultiDimArrayMemoryClient_Read(int argc, VALUE *argv, VALUE se
     arg4 = ptr;
   }
   {
-    std::vector< unsigned long,std::allocator< unsigned long > > *ptr = (std::vector< unsigned long,std::allocator< unsigned long > > *)0;
+    std::vector< unsigned long long,std::allocator< unsigned long long > > *ptr = (std::vector< unsigned long long,std::allocator< unsigned long long > > *)0;
     res5 = swig::asptr(argv[3], &ptr);
     if (!SWIG_IsOK(res5)) {
       SWIG_exception_fail(SWIG_ArgError(res5), Ruby_Format_TypeError( "", "std::vector< uint64_t,std::allocator< uint64_t > > const &","Read", 5, argv[3] )); 
@@ -122019,7 +122022,7 @@ _wrap_WrappedNamedMultiDimArrayMemoryClient_Write(int argc, VALUE *argv, VALUE s
     }
   }
   {
-    std::vector< unsigned long,std::allocator< unsigned long > > *ptr = (std::vector< unsigned long,std::allocator< unsigned long > > *)0;
+    std::vector< unsigned long long,std::allocator< unsigned long long > > *ptr = (std::vector< unsigned long long,std::allocator< unsigned long long > > *)0;
     res2 = swig::asptr(argv[0], &ptr);
     if (!SWIG_IsOK(res2)) {
       SWIG_exception_fail(SWIG_ArgError(res2), Ruby_Format_TypeError( "", "std::vector< uint64_t,std::allocator< uint64_t > > const &","Write", 2, argv[0] )); 
@@ -122035,7 +122038,7 @@ _wrap_WrappedNamedMultiDimArrayMemoryClient_Write(int argc, VALUE *argv, VALUE s
   }
   arg3 = reinterpret_cast< RobotRaconteur::WrappedNamedMultiDimArrayMemoryClientBuffer * >(argp3);
   {
-    std::vector< unsigned long,std::allocator< unsigned long > > *ptr = (std::vector< unsigned long,std::allocator< unsigned long > > *)0;
+    std::vector< unsigned long long,std::allocator< unsigned long long > > *ptr = (std::vector< unsigned long long,std::allocator< unsigned long long > > *)0;
     res4 = swig::asptr(argv[2], &ptr);
     if (!SWIG_IsOK(res4)) {
       SWIG_exception_fail(SWIG_ArgError(res4), Ruby_Format_TypeError( "", "std::vector< uint64_t,std::allocator< uint64_t > > const &","Write", 4, argv[2] )); 
@@ -122046,7 +122049,7 @@ _wrap_WrappedNamedMultiDimArrayMemoryClient_Write(int argc, VALUE *argv, VALUE s
     arg4 = ptr;
   }
   {
-    std::vector< unsigned long,std::allocator< unsigned long > > *ptr = (std::vector< unsigned long,std::allocator< unsigned long > > *)0;
+    std::vector< unsigned long long,std::allocator< unsigned long long > > *ptr = (std::vector< unsigned long long,std::allocator< unsigned long long > > *)0;
     res5 = swig::asptr(argv[3], &ptr);
     if (!SWIG_IsOK(res5)) {
       SWIG_exception_fail(SWIG_ArgError(res5), Ruby_Format_TypeError( "", "std::vector< uint64_t,std::allocator< uint64_t > > const &","Write", 5, argv[3] )); 
@@ -122190,7 +122193,7 @@ _wrap_WrappedNamedArrayMemoryDirector_Length(int argc, VALUE *argv, VALUE self) 
     rb_exc_raise(e.getError());
     SWIG_fail;
   }
-  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+  vresult = SWIG_From_unsigned_SS_long_SS_long(static_cast< unsigned long long >(result));
   return vresult;
 fail:
   return Qnil;
@@ -122205,11 +122208,11 @@ _wrap_WrappedNamedArrayMemoryDirector_Read(int argc, VALUE *argv, VALUE self) {
   uint64_t arg4 ;
   void *argp1 = 0 ;
   int res1 = 0 ;
-  unsigned long val2 ;
+  unsigned long long val2 ;
   int ecode2 = 0 ;
-  unsigned long val3 ;
+  unsigned long long val3 ;
   int ecode3 = 0 ;
-  unsigned long val4 ;
+  unsigned long long val4 ;
   int ecode4 = 0 ;
   Swig::Director *director = 0;
   bool upcall = false;
@@ -122225,17 +122228,17 @@ _wrap_WrappedNamedArrayMemoryDirector_Read(int argc, VALUE *argv, VALUE self) {
     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "RobotRaconteur::WrappedNamedArrayMemoryDirector *","Read", 1, self )); 
   }
   arg1 = reinterpret_cast< RobotRaconteur::WrappedNamedArrayMemoryDirector * >(argp1);
-  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+  ecode2 = SWIG_AsVal_unsigned_SS_long_SS_long(argv[0], &val2);
   if (!SWIG_IsOK(ecode2)) {
     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "uint64_t","Read", 2, argv[0] ));
   } 
   arg2 = static_cast< uint64_t >(val2);
-  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+  ecode3 = SWIG_AsVal_unsigned_SS_long_SS_long(argv[1], &val3);
   if (!SWIG_IsOK(ecode3)) {
     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "uint64_t","Read", 3, argv[1] ));
   } 
   arg3 = static_cast< uint64_t >(val3);
-  ecode4 = SWIG_AsVal_unsigned_SS_long(argv[2], &val4);
+  ecode4 = SWIG_AsVal_unsigned_SS_long_SS_long(argv[2], &val4);
   if (!SWIG_IsOK(ecode4)) {
     SWIG_exception_fail(SWIG_ArgError(ecode4), Ruby_Format_TypeError( "", "uint64_t","Read", 4, argv[2] ));
   } 
@@ -122287,14 +122290,14 @@ _wrap_WrappedNamedArrayMemoryDirector_Write(int argc, VALUE *argv, VALUE self) {
   uint64_t arg5 ;
   void *argp1 = 0 ;
   int res1 = 0 ;
-  unsigned long val2 ;
+  unsigned long long val2 ;
   int ecode2 = 0 ;
   void *argp3 ;
   int res3 = 0 ;
   swig_ruby_owntype newmem3 ;
-  unsigned long val4 ;
+  unsigned long long val4 ;
   int ecode4 = 0 ;
-  unsigned long val5 ;
+  unsigned long long val5 ;
   int ecode5 = 0 ;
   Swig::Director *director = 0;
   bool upcall = false;
@@ -122307,7 +122310,7 @@ _wrap_WrappedNamedArrayMemoryDirector_Write(int argc, VALUE *argv, VALUE self) {
     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "RobotRaconteur::WrappedNamedArrayMemoryDirector *","Write", 1, self )); 
   }
   arg1 = reinterpret_cast< RobotRaconteur::WrappedNamedArrayMemoryDirector * >(argp1);
-  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+  ecode2 = SWIG_AsVal_unsigned_SS_long_SS_long(argv[0], &val2);
   if (!SWIG_IsOK(ecode2)) {
     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "uint64_t","Write", 2, argv[0] ));
   } 
@@ -122322,12 +122325,12 @@ _wrap_WrappedNamedArrayMemoryDirector_Write(int argc, VALUE *argv, VALUE self) {
   if (argp3) arg3 = boost::intrusive_ptr<  RobotRaconteur::MessageElementNestedElementList >(reinterpret_cast< boost::shared_ptr< RobotRaconteur::MessageElementNestedElementList >* >(argp3)->get(),true);
   if (newmem3.own & SWIG_CAST_NEW_MEMORY) delete reinterpret_cast< boost::shared_ptr< RobotRaconteur::MessageElementNestedElementList >* >(argp3);
   
-  ecode4 = SWIG_AsVal_unsigned_SS_long(argv[2], &val4);
+  ecode4 = SWIG_AsVal_unsigned_SS_long_SS_long(argv[2], &val4);
   if (!SWIG_IsOK(ecode4)) {
     SWIG_exception_fail(SWIG_ArgError(ecode4), Ruby_Format_TypeError( "", "uint64_t","Write", 4, argv[2] ));
   } 
   arg4 = static_cast< uint64_t >(val4);
-  ecode5 = SWIG_AsVal_unsigned_SS_long(argv[3], &val5);
+  ecode5 = SWIG_AsVal_unsigned_SS_long_SS_long(argv[3], &val5);
   if (!SWIG_IsOK(ecode5)) {
     SWIG_exception_fail(SWIG_ArgError(ecode5), Ruby_Format_TypeError( "", "uint64_t","Write", 5, argv[3] ));
   } 
@@ -122488,7 +122491,7 @@ _wrap_WrappedNamedMultiDimArrayMemoryDirector_Dimensions(int argc, VALUE *argv, 
     rb_exc_raise(e.getError());
     SWIG_fail;
   }
-  vresult = swig::from(static_cast< std::vector< unsigned long,std::allocator< unsigned long > > >(result));
+  vresult = swig::from(static_cast< std::vector< unsigned long long,std::allocator< unsigned long long > > >(result));
   return vresult;
 fail:
   return Qnil;
@@ -122536,7 +122539,7 @@ _wrap_WrappedNamedMultiDimArrayMemoryDirector_DimCount(int argc, VALUE *argv, VA
     rb_exc_raise(e.getError());
     SWIG_fail;
   }
-  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+  vresult = SWIG_From_unsigned_SS_long_SS_long(static_cast< unsigned long long >(result));
   return vresult;
 fail:
   return Qnil;
@@ -122569,7 +122572,7 @@ _wrap_WrappedNamedMultiDimArrayMemoryDirector_Read(int argc, VALUE *argv, VALUE 
   }
   arg1 = reinterpret_cast< RobotRaconteur::WrappedNamedMultiDimArrayMemoryDirector * >(argp1);
   {
-    std::vector< unsigned long,std::allocator< unsigned long > > *ptr = (std::vector< unsigned long,std::allocator< unsigned long > > *)0;
+    std::vector< unsigned long long,std::allocator< unsigned long long > > *ptr = (std::vector< unsigned long long,std::allocator< unsigned long long > > *)0;
     res2 = swig::asptr(argv[0], &ptr);
     if (!SWIG_IsOK(res2)) {
       SWIG_exception_fail(SWIG_ArgError(res2), Ruby_Format_TypeError( "", "std::vector< uint64_t,std::allocator< uint64_t > > const &","Read", 2, argv[0] )); 
@@ -122580,7 +122583,7 @@ _wrap_WrappedNamedMultiDimArrayMemoryDirector_Read(int argc, VALUE *argv, VALUE 
     arg2 = ptr;
   }
   {
-    std::vector< unsigned long,std::allocator< unsigned long > > *ptr = (std::vector< unsigned long,std::allocator< unsigned long > > *)0;
+    std::vector< unsigned long long,std::allocator< unsigned long long > > *ptr = (std::vector< unsigned long long,std::allocator< unsigned long long > > *)0;
     res3 = swig::asptr(argv[1], &ptr);
     if (!SWIG_IsOK(res3)) {
       SWIG_exception_fail(SWIG_ArgError(res3), Ruby_Format_TypeError( "", "std::vector< uint64_t,std::allocator< uint64_t > > const &","Read", 3, argv[1] )); 
@@ -122591,7 +122594,7 @@ _wrap_WrappedNamedMultiDimArrayMemoryDirector_Read(int argc, VALUE *argv, VALUE 
     arg3 = ptr;
   }
   {
-    std::vector< unsigned long,std::allocator< unsigned long > > *ptr = (std::vector< unsigned long,std::allocator< unsigned long > > *)0;
+    std::vector< unsigned long long,std::allocator< unsigned long long > > *ptr = (std::vector< unsigned long long,std::allocator< unsigned long long > > *)0;
     res4 = swig::asptr(argv[2], &ptr);
     if (!SWIG_IsOK(res4)) {
       SWIG_exception_fail(SWIG_ArgError(res4), Ruby_Format_TypeError( "", "std::vector< uint64_t,std::allocator< uint64_t > > const &","Read", 4, argv[2] )); 
@@ -122672,7 +122675,7 @@ _wrap_WrappedNamedMultiDimArrayMemoryDirector_Write(int argc, VALUE *argv, VALUE
   }
   arg1 = reinterpret_cast< RobotRaconteur::WrappedNamedMultiDimArrayMemoryDirector * >(argp1);
   {
-    std::vector< unsigned long,std::allocator< unsigned long > > *ptr = (std::vector< unsigned long,std::allocator< unsigned long > > *)0;
+    std::vector< unsigned long long,std::allocator< unsigned long long > > *ptr = (std::vector< unsigned long long,std::allocator< unsigned long long > > *)0;
     res2 = swig::asptr(argv[0], &ptr);
     if (!SWIG_IsOK(res2)) {
       SWIG_exception_fail(SWIG_ArgError(res2), Ruby_Format_TypeError( "", "std::vector< uint64_t,std::allocator< uint64_t > > const &","Write", 2, argv[0] )); 
@@ -122693,7 +122696,7 @@ _wrap_WrappedNamedMultiDimArrayMemoryDirector_Write(int argc, VALUE *argv, VALUE
   if (newmem3.own & SWIG_CAST_NEW_MEMORY) delete reinterpret_cast< boost::shared_ptr< RobotRaconteur::MessageElementNestedElementList >* >(argp3);
   
   {
-    std::vector< unsigned long,std::allocator< unsigned long > > *ptr = (std::vector< unsigned long,std::allocator< unsigned long > > *)0;
+    std::vector< unsigned long long,std::allocator< unsigned long long > > *ptr = (std::vector< unsigned long long,std::allocator< unsigned long long > > *)0;
     res4 = swig::asptr(argv[2], &ptr);
     if (!SWIG_IsOK(res4)) {
       SWIG_exception_fail(SWIG_ArgError(res4), Ruby_Format_TypeError( "", "std::vector< uint64_t,std::allocator< uint64_t > > const &","Write", 4, argv[2] )); 
@@ -122704,7 +122707,7 @@ _wrap_WrappedNamedMultiDimArrayMemoryDirector_Write(int argc, VALUE *argv, VALUE
     arg4 = ptr;
   }
   {
-    std::vector< unsigned long,std::allocator< unsigned long > > *ptr = (std::vector< unsigned long,std::allocator< unsigned long > > *)0;
+    std::vector< unsigned long long,std::allocator< unsigned long long > > *ptr = (std::vector< unsigned long long,std::allocator< unsigned long long > > *)0;
     res5 = swig::asptr(argv[3], &ptr);
     if (!SWIG_IsOK(res5)) {
       SWIG_exception_fail(SWIG_ArgError(res5), Ruby_Format_TypeError( "", "std::vector< uint64_t,std::allocator< uint64_t > > const &","Write", 5, argv[3] )); 
@@ -171825,7 +171828,7 @@ _wrap_RRLogRecord_Endpoint_set(int argc, VALUE *argv, VALUE self) {
   int64_t arg2 ;
   void *argp1 = 0 ;
   int res1 = 0 ;
-  long val2 ;
+  long long val2 ;
   int ecode2 = 0 ;
   
   if ((argc < 1) || (argc > 1)) {
@@ -171836,7 +171839,7 @@ _wrap_RRLogRecord_Endpoint_set(int argc, VALUE *argv, VALUE self) {
     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "RobotRaconteur::RRLogRecord *","Endpoint", 1, self )); 
   }
   arg1 = reinterpret_cast< RobotRaconteur::RRLogRecord * >(argp1);
-  ecode2 = SWIG_AsVal_long(argv[0], &val2);
+  ecode2 = SWIG_AsVal_long_SS_long(argv[0], &val2);
   if (!SWIG_IsOK(ecode2)) {
     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "int64_t","Endpoint", 2, argv[0] ));
   } 
@@ -171865,7 +171868,7 @@ _wrap_RRLogRecord_Endpoint_get(int argc, VALUE *argv, VALUE self) {
   }
   arg1 = reinterpret_cast< RobotRaconteur::RRLogRecord * >(argp1);
   result = (int64_t) ((arg1)->Endpoint);
-  vresult = SWIG_From_long(static_cast< long >(result));
+  vresult = SWIG_From_long_SS_long(static_cast< long long >(result));
   return vresult;
 fail:
   return Qnil;
@@ -173294,7 +173297,7 @@ _wrap_RRRBQueuedLogRecordHandler_GetDroppedCount(int argc, VALUE *argv, VALUE se
     }
     if (!NIL_P(rrrb_exc)) rb_exc_raise(rrrb_exc);
   }
-  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+  vresult = SWIG_From_unsigned_SS_long_SS_long(static_cast< unsigned long long >(result));
   return vresult;
 fail:
   return Qnil;
@@ -184162,7 +184165,7 @@ _wrap_rrrb_stub_address(int argc, VALUE *argv, VALUE self) {
     }
     if (!NIL_P(rrrb_exc)) rb_exc_raise(rrrb_exc);
   }
-  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+  vresult = SWIG_From_unsigned_SS_long_SS_long(static_cast< unsigned long long >(result));
   return vresult;
 fail:
   return Qnil;
@@ -185604,9 +185607,9 @@ static swig_type_info _swigt__p_boost__shared_ptrT_RobotRaconteur__WrappedWireUn
 static swig_type_info _swigt__p_boost__shared_ptrT_RobotRaconteur__detail__MultiDimArray_CalculateCopyIndicesIter_t = {"_p_boost__shared_ptrT_RobotRaconteur__detail__MultiDimArray_CalculateCopyIndicesIter_t", "boost::shared_ptr< RobotRaconteur::detail::MultiDimArray_CalculateCopyIndicesIter > *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_char = {"_p_char", "char *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_difference_type = {"_p_difference_type", "difference_type *", 0, 0, (void*)0, 0};
-static swig_type_info _swigt__p_int = {"_p_int", "int32_t *|int_least32_t *|int *", 0, 0, (void*)0, 0};
+static swig_type_info _swigt__p_int = {"_p_int", "int32_t *|int_fast16_t *|int_fast32_t *|int_least32_t *|intptr_t *|int *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_key_type = {"_p_key_type", "key_type *", 0, 0, (void*)0, 0};
-static swig_type_info _swigt__p_long = {"_p_long", "int64_t *|int_fast16_t *|int_fast32_t *|int_fast64_t *|int_least64_t *|intmax_t *|intptr_t *|long *", 0, 0, (void*)0, 0};
+static swig_type_info _swigt__p_long_long = {"_p_long_long", "int64_t *|int_fast64_t *|int_least64_t *|intmax_t *|long long *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_mapped_type = {"_p_mapped_type", "mapped_type *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_p_void = {"_p_p_void", "VALUE *|void **", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_short = {"_p_short", "int16_t *|int_least16_t *|short *", 0, 0, (void*)0, 0};
@@ -185641,7 +185644,7 @@ static swig_type_info _swigt__p_std__allocatorT_std__pairT_std__string_const_std
 static swig_type_info _swigt__p_std__allocatorT_std__string_t = {"_p_std__allocatorT_std__string_t", "std::vector< std::string >::allocator_type *|std::allocator< std::string > *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_std__allocatorT_unsigned_char_t = {"_p_std__allocatorT_unsigned_char_t", "std::vector< unsigned char >::allocator_type *|std::allocator< unsigned char > *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_std__allocatorT_unsigned_int_t = {"_p_std__allocatorT_unsigned_int_t", "std::vector< unsigned int >::allocator_type *|std::allocator< unsigned int > *", 0, 0, (void*)0, 0};
-static swig_type_info _swigt__p_std__allocatorT_unsigned_long_t = {"_p_std__allocatorT_unsigned_long_t", "std::vector< unsigned long >::allocator_type *|std::allocator< unsigned long > *", 0, 0, (void*)0, 0};
+static swig_type_info _swigt__p_std__allocatorT_unsigned_long_long_t = {"_p_std__allocatorT_unsigned_long_long_t", "std::vector< unsigned long long >::allocator_type *|std::allocator< unsigned long long > *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_std__lessT_RobotRaconteur__ServiceSubscriptionClientID_t = {"_p_std__lessT_RobotRaconteur__ServiceSubscriptionClientID_t", "std::less< RobotRaconteur::ServiceSubscriptionClientID > *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_std__lessT_std__string_t = {"_p_std__lessT_std__string_t", "std::less< std::string > *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_std__mapT_RobotRaconteur__ServiceSubscriptionClientID_RobotRaconteur__ServiceInfo2Wrapped_t = {"_p_std__mapT_RobotRaconteur__ServiceSubscriptionClientID_RobotRaconteur__ServiceInfo2Wrapped_t", "std::map< RobotRaconteur::ServiceSubscriptionClientID,RobotRaconteur::ServiceInfo2Wrapped,std::less< RobotRaconteur::ServiceSubscriptionClientID >,std::allocator< std::pair< RobotRaconteur::ServiceSubscriptionClientID const,RobotRaconteur::ServiceInfo2Wrapped > > > *|std::map< RobotRaconteur::ServiceSubscriptionClientID,RobotRaconteur::ServiceInfo2Wrapped > *", 0, 0, (void*)0, 0};
@@ -185684,14 +185687,14 @@ static swig_type_info _swigt__p_std__vectorT_int32_t_t = {"_p_std__vectorT_int32
 static swig_type_info _swigt__p_std__vectorT_int8_t_t = {"_p_std__vectorT_int8_t_t", "std::vector< int8_t > *|std::vector< signed char,std::allocator< signed char > > *|std::vector< signed char > *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_std__vectorT_std__string_t = {"_p_std__vectorT_std__string_t", "std::vector< std::string,std::allocator< std::string > > *|std::vector< std::string > *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_std__vectorT_uint32_t_t = {"_p_std__vectorT_uint32_t_t", "std::vector< uint32_t > *|std::vector< unsigned int,std::allocator< unsigned int > > *|std::vector< unsigned int > *", 0, 0, (void*)0, 0};
-static swig_type_info _swigt__p_std__vectorT_uint64_t_t = {"_p_std__vectorT_uint64_t_t", "std::vector< uint64_t > *|std::vector< uint64_t,std::allocator< uint64_t > > *|std::vector< unsigned long,std::allocator< unsigned long > > *|std::vector< unsigned long > *", 0, 0, (void*)0, 0};
+static swig_type_info _swigt__p_std__vectorT_uint64_t_t = {"_p_std__vectorT_uint64_t_t", "std::vector< uint64_t > *|std::vector< uint64_t,std::allocator< uint64_t > > *|std::vector< unsigned long long,std::allocator< unsigned long long > > *|std::vector< unsigned long long > *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_std__vectorT_uint8_t_t = {"_p_std__vectorT_uint8_t_t", "std::vector< uint8_t > *|std::vector< uint8_t,std::allocator< uint8_t > > *|std::vector< unsigned char,std::allocator< unsigned char > > *|std::vector< unsigned char > *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_swig__ConstIterator = {"_p_swig__ConstIterator", "swig::ConstIterator *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_swig__GC_VALUE = {"_p_swig__GC_VALUE", "swig::GC_VALUE *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_swig__Iterator = {"_p_swig__Iterator", "swig::Iterator *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_unsigned_char = {"_p_unsigned_char", "uint8_t *|uint_fast8_t *|uint_least8_t *|unsigned char *", 0, 0, (void*)0, 0};
-static swig_type_info _swigt__p_unsigned_int = {"_p_unsigned_int", "uint32_t *|uint_least32_t *|unsigned int *", 0, 0, (void*)0, 0};
-static swig_type_info _swigt__p_unsigned_long = {"_p_unsigned_long", "uint64_t *|uint_fast16_t *|uint_fast32_t *|uint_fast64_t *|uint_least64_t *|uintmax_t *|uintptr_t *|unsigned long *", 0, 0, (void*)0, 0};
+static swig_type_info _swigt__p_unsigned_int = {"_p_unsigned_int", "uint32_t *|uint_fast16_t *|uint_fast32_t *|uint_least32_t *|uintptr_t *|unsigned int *", 0, 0, (void*)0, 0};
+static swig_type_info _swigt__p_unsigned_long_long = {"_p_unsigned_long_long", "uint64_t *|uint_fast64_t *|uint_least64_t *|uintmax_t *|unsigned long long *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_unsigned_short = {"_p_unsigned_short", "uint16_t *|uint_least16_t *|unsigned short *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_value_type = {"_p_value_type", "value_type *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_void = {"_p_void", "VALUE|void *", 0, 0, (void*)0, 0};
@@ -185947,7 +185950,7 @@ static swig_type_info *swig_type_initial[] = {
   &_swigt__p_difference_type,
   &_swigt__p_int,
   &_swigt__p_key_type,
-  &_swigt__p_long,
+  &_swigt__p_long_long,
   &_swigt__p_mapped_type,
   &_swigt__p_p_void,
   &_swigt__p_short,
@@ -185982,7 +185985,7 @@ static swig_type_info *swig_type_initial[] = {
   &_swigt__p_std__allocatorT_std__string_t,
   &_swigt__p_std__allocatorT_unsigned_char_t,
   &_swigt__p_std__allocatorT_unsigned_int_t,
-  &_swigt__p_std__allocatorT_unsigned_long_t,
+  &_swigt__p_std__allocatorT_unsigned_long_long_t,
   &_swigt__p_std__lessT_RobotRaconteur__ServiceSubscriptionClientID_t,
   &_swigt__p_std__lessT_std__string_t,
   &_swigt__p_std__mapT_RobotRaconteur__ServiceSubscriptionClientID_RobotRaconteur__ServiceInfo2Wrapped_t,
@@ -186032,7 +186035,7 @@ static swig_type_info *swig_type_initial[] = {
   &_swigt__p_swig__Iterator,
   &_swigt__p_unsigned_char,
   &_swigt__p_unsigned_int,
-  &_swigt__p_unsigned_long,
+  &_swigt__p_unsigned_long_long,
   &_swigt__p_unsigned_short,
   &_swigt__p_value_type,
   &_swigt__p_void,
@@ -186288,7 +186291,7 @@ static swig_cast_info _swigc__p_char[] = {  {&_swigt__p_char, 0, 0, 0},{0, 0, 0,
 static swig_cast_info _swigc__p_difference_type[] = {  {&_swigt__p_difference_type, 0, 0, 0},{0, 0, 0, 0}};
 static swig_cast_info _swigc__p_int[] = {  {&_swigt__p_int, 0, 0, 0},{0, 0, 0, 0}};
 static swig_cast_info _swigc__p_key_type[] = {  {&_swigt__p_key_type, 0, 0, 0},{0, 0, 0, 0}};
-static swig_cast_info _swigc__p_long[] = {  {&_swigt__p_long, 0, 0, 0},{0, 0, 0, 0}};
+static swig_cast_info _swigc__p_long_long[] = {  {&_swigt__p_long_long, 0, 0, 0},{0, 0, 0, 0}};
 static swig_cast_info _swigc__p_mapped_type[] = {  {&_swigt__p_mapped_type, 0, 0, 0},{0, 0, 0, 0}};
 static swig_cast_info _swigc__p_p_void[] = {  {&_swigt__p_p_void, 0, 0, 0},{0, 0, 0, 0}};
 static swig_cast_info _swigc__p_short[] = {  {&_swigt__p_short, 0, 0, 0},{0, 0, 0, 0}};
@@ -186323,7 +186326,7 @@ static swig_cast_info _swigc__p_std__allocatorT_std__pairT_std__string_const_std
 static swig_cast_info _swigc__p_std__allocatorT_std__string_t[] = {  {&_swigt__p_std__allocatorT_std__string_t, 0, 0, 0},{0, 0, 0, 0}};
 static swig_cast_info _swigc__p_std__allocatorT_unsigned_char_t[] = {  {&_swigt__p_std__allocatorT_unsigned_char_t, 0, 0, 0},{0, 0, 0, 0}};
 static swig_cast_info _swigc__p_std__allocatorT_unsigned_int_t[] = {  {&_swigt__p_std__allocatorT_unsigned_int_t, 0, 0, 0},{0, 0, 0, 0}};
-static swig_cast_info _swigc__p_std__allocatorT_unsigned_long_t[] = {  {&_swigt__p_std__allocatorT_unsigned_long_t, 0, 0, 0},{0, 0, 0, 0}};
+static swig_cast_info _swigc__p_std__allocatorT_unsigned_long_long_t[] = {  {&_swigt__p_std__allocatorT_unsigned_long_long_t, 0, 0, 0},{0, 0, 0, 0}};
 static swig_cast_info _swigc__p_std__lessT_RobotRaconteur__ServiceSubscriptionClientID_t[] = {  {&_swigt__p_std__lessT_RobotRaconteur__ServiceSubscriptionClientID_t, 0, 0, 0},{0, 0, 0, 0}};
 static swig_cast_info _swigc__p_std__lessT_std__string_t[] = {  {&_swigt__p_std__lessT_std__string_t, 0, 0, 0},{0, 0, 0, 0}};
 static swig_cast_info _swigc__p_std__mapT_RobotRaconteur__ServiceSubscriptionClientID_RobotRaconteur__ServiceInfo2Wrapped_t[] = {  {&_swigt__p_std__mapT_RobotRaconteur__ServiceSubscriptionClientID_RobotRaconteur__ServiceInfo2Wrapped_t, 0, 0, 0},{0, 0, 0, 0}};
@@ -186373,7 +186376,7 @@ static swig_cast_info _swigc__p_swig__GC_VALUE[] = {  {&_swigt__p_swig__GC_VALUE
 static swig_cast_info _swigc__p_swig__Iterator[] = {  {&_swigt__p_swig__Iterator, 0, 0, 0},{0, 0, 0, 0}};
 static swig_cast_info _swigc__p_unsigned_char[] = {  {&_swigt__p_unsigned_char, 0, 0, 0},{0, 0, 0, 0}};
 static swig_cast_info _swigc__p_unsigned_int[] = {  {&_swigt__p_unsigned_int, 0, 0, 0},{0, 0, 0, 0}};
-static swig_cast_info _swigc__p_unsigned_long[] = {  {&_swigt__p_unsigned_long, 0, 0, 0},{0, 0, 0, 0}};
+static swig_cast_info _swigc__p_unsigned_long_long[] = {  {&_swigt__p_unsigned_long_long, 0, 0, 0},{0, 0, 0, 0}};
 static swig_cast_info _swigc__p_unsigned_short[] = {  {&_swigt__p_unsigned_short, 0, 0, 0},{0, 0, 0, 0}};
 static swig_cast_info _swigc__p_value_type[] = {  {&_swigt__p_value_type, 0, 0, 0},{0, 0, 0, 0}};
 static swig_cast_info _swigc__p_void[] = {  {&_swigt__p_void, 0, 0, 0},{0, 0, 0, 0}};
@@ -186629,7 +186632,7 @@ static swig_cast_info *swig_cast_initial[] = {
   _swigc__p_difference_type,
   _swigc__p_int,
   _swigc__p_key_type,
-  _swigc__p_long,
+  _swigc__p_long_long,
   _swigc__p_mapped_type,
   _swigc__p_p_void,
   _swigc__p_short,
@@ -186664,7 +186667,7 @@ static swig_cast_info *swig_cast_initial[] = {
   _swigc__p_std__allocatorT_std__string_t,
   _swigc__p_std__allocatorT_unsigned_char_t,
   _swigc__p_std__allocatorT_unsigned_int_t,
-  _swigc__p_std__allocatorT_unsigned_long_t,
+  _swigc__p_std__allocatorT_unsigned_long_long_t,
   _swigc__p_std__lessT_RobotRaconteur__ServiceSubscriptionClientID_t,
   _swigc__p_std__lessT_std__string_t,
   _swigc__p_std__mapT_RobotRaconteur__ServiceSubscriptionClientID_RobotRaconteur__ServiceInfo2Wrapped_t,
@@ -186714,7 +186717,7 @@ static swig_cast_info *swig_cast_initial[] = {
   _swigc__p_swig__Iterator,
   _swigc__p_unsigned_char,
   _swigc__p_unsigned_int,
-  _swigc__p_unsigned_long,
+  _swigc__p_unsigned_long_long,
   _swigc__p_unsigned_short,
   _swigc__p_value_type,
   _swigc__p_void,
