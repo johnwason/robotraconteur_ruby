@@ -13,6 +13,7 @@ class ReynardSim
   def initialize
     @mutex = Mutex.new
     @start = now
+    @last = @start
     @robot_pos = [0.0, 0.0]
     @robot_vel = [0.0, 0.0]
     @robot_end = nil
@@ -36,7 +37,7 @@ class ReynardSim
 
   # wire state [readonly]: the skel passes a WireBroadcaster
   def state=(broadcaster)
-    st, = step(now, 0)
+    st, = step
     broadcaster.out_value = st # so clients can peek before the first update
     @mutex.synchronize { @state = broadcaster }
   end
@@ -45,13 +46,17 @@ class ReynardSim
 
   def teleport(x, y)
     finite!(x, y)
-    @mutex.synchronize { @robot_pos = [x, y] }
+    @mutex.synchronize do
+      advance(now)
+      @robot_pos = [x, y]
+    end
     nil
   end
 
   def setf_arm_position(q1, q2, q3)
     finite!(q1, q2, q3)
     @mutex.synchronize do
+      advance(now)
       @arm_pos = [q1, q2, q3]
       @arm_vel = [0.0, 0.0, 0.0]
     end
@@ -59,11 +64,17 @@ class ReynardSim
   end
 
   def getf_arm_position
-    @mutex.synchronize { Numo::DFloat.cast(@arm_pos) }
+    @mutex.synchronize do
+      advance(now)
+      Numo::DFloat.cast(@arm_pos)
+    end
   end
 
   def robot_position
-    @mutex.synchronize { Numo::DFloat.cast(@robot_pos) }
+    @mutex.synchronize do
+      advance(now)
+      Numo::DFloat.cast(@robot_pos)
+    end
   end
 
   def drive_robot(vel_x, vel_y, timeout, wait)
@@ -71,10 +82,11 @@ class ReynardSim
     raise InvalidArgument, "wait requires a timeout" if wait && timeout <= 0
 
     end_t = @mutex.synchronize do
+      advance(now)
       @robot_vel = [vel_x, vel_y]
       @robot_end = motion_end(timeout)
     end
-    sleep(end_t - now + UPDATE_PERIOD) if wait
+    sleep_until(end_t) if wait
     nil
   end
 
@@ -83,10 +95,11 @@ class ReynardSim
     raise InvalidArgument, "wait requires a timeout" if wait && timeout <= 0
 
     end_t = @mutex.synchronize do
+      advance(now)
       @arm_vel = [q1, q2, q3]
       @arm_end = motion_end(timeout)
     end
-    sleep(end_t - now + UPDATE_PERIOD) if wait
+    sleep_until(end_t) if wait
     nil
   end
 
@@ -121,13 +134,16 @@ class ReynardSim
     timeout <= 0 ? nil : now + timeout
   end
 
+  def sleep_until(t)
+    while (left = t - now).positive?
+      sleep left
+    end
+  end
+
   def run
-    last = now
     while @running
       sleep UPDATE_PERIOD
-      t = now
-      st, b = step(t, t - last)
-      last = t
+      st, b = step
       begin
         b.out_value = st if b
       rescue StandardError => e
@@ -136,18 +152,36 @@ class ReynardSim
     end
   end
 
-  def step(t, dt)
+  # Moves the simulation from @last to t; a motion stops exactly at its end
+  # time, however late this runs. Called with @mutex held, before every read
+  # and every change, so commands and getters see the state at the current time.
+  def advance(t)
+    dt = t - @last
+    return unless dt.positive?
+
+    @robot_pos = move(@robot_pos, @robot_vel, dt, @robot_end, t)
+    if @robot_end && t >= @robot_end
+      @robot_vel = [0.0, 0.0]
+      @robot_end = nil
+    end
+    @arm_pos = move(@arm_pos, @arm_vel, dt, @arm_end, t)
+    if @arm_end && t >= @arm_end
+      @arm_vel = [0.0, 0.0, 0.0]
+      @arm_end = nil
+    end
+    @last = t
+  end
+
+  def move(pos, vel, dt, finish, t)
+    dt -= t - finish if finish && t > finish
+    dt = 0.0 if dt.negative?
+    pos.zip(vel).map { |p, v| p + (v * dt) }
+  end
+
+  def step
     @mutex.synchronize do
-      if @robot_end && t > @robot_end
-        @robot_vel = [0.0, 0.0]
-        @robot_end = nil
-      end
-      if @arm_end && t > @arm_end
-        @arm_vel = [0.0, 0.0, 0.0]
-        @arm_end = nil
-      end
-      @robot_pos = @robot_pos.zip(@robot_vel).map { |p, v| p + (v * dt) }
-      @arm_pos = @arm_pos.zip(@arm_vel).map { |p, v| p + (v * dt) }
+      t = now
+      advance(t)
       st = RobotRaconteur::RRN.new_structure("experimental.reynard_the_robot.ReynardState",
                                              time: t - @start, robot_position: @robot_pos.dup,
                                              arm_position: @arm_pos.dup, robot_velocity: @robot_vel.dup,
