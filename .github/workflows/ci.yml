@@ -146,6 +146,12 @@ jobs:
         run: |
           RR_SRC=$(cygpath -u "$GITHUB_WORKSPACE")/robotraconteur JOBS=4 \
             robotraconteur_ruby/scripts/build_native.sh "$HOME/rr-ruby"
+      - name: Check Winsock imports bind to ws2_32.dll, not the Ruby DLL
+        run: |
+          objdump -p "$HOME/rr-ruby/lib/ruby/robotraconteur/robotraconteur_native.so" \
+            | awk '/DLL Name:/ { dll = $3 } $NF == "setsockopt" { print dll; found = 1 }
+                   END { if (!found) print "setsockopt not imported" }' | tee "$RUNNER_TEMP/dll.txt"
+          grep -qix 'ws2_32.dll' "$RUNNER_TEMP/dll.txt"
       - name: Test (unit, loopback, example)
         working-directory: robotraconteur_ruby
         run: |

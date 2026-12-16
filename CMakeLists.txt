@@ -72,9 +72,13 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
 elseif(WIN32)
     # Windows extensions link the Ruby DLL's import library (RubyInstaller /
     # MSYS2: libdir/libx64-ucrt-rubyNNN.dll.a). Boost and the C++ runtime are static.
+    # The Ruby DLL also exports its rb_w32_* socket wrappers under the Winsock
+    # names (setsockopt, send, ...); they take Ruby file descriptors, not
+    # SOCKETs. Link Winsock first so the core's calls bind to ws2_32.dll.
     rrrb_rbconfig(RRRB_RUBY_LIBDIR libdir)
     rrrb_rbconfig(RRRB_RUBY_LIBRUBY LIBRUBY)
-    target_link_libraries(robotraconteur_native PRIVATE "${RRRB_RUBY_LIBDIR}/${RRRB_RUBY_LIBRUBY}")
+    target_link_libraries(robotraconteur_native PRIVATE ws2_32 mswsock iphlpapi
+                                                        "${RRRB_RUBY_LIBDIR}/${RRRB_RUBY_LIBRUBY}")
     if(MINGW)
         target_link_options(robotraconteur_native PRIVATE -static-libgcc -static-libstdc++)
     endif()
