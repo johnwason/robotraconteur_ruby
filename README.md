@@ -5,6 +5,11 @@
 ![license - apache 2.0](https://img.shields.io/:license-Apache%202.0-yellowgreen.svg)
 ![Ruby](https://img.shields.io/badge/Ruby-3.0+-red.svg?style=flat&logo=ruby)
 
+> [!WARNING]
+> These bindings are **experimental**. The API may change without notice, and
+> they have not yet been used in production. Use them for evaluation and
+> development, not for critical systems.
+
 Ruby bindings for [Robot Raconteur](https://github.com/robotraconteur/robotraconteur).
 They are built the way the other language bindings are: SWIG wraps the C++
 core, using the core's shared `SWIG/*.i` files plus the Ruby interface in
