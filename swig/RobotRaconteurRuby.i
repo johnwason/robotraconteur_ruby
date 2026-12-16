@@ -27,6 +27,12 @@
 #include <boost/lexical_cast.hpp>
 #include <boost/foreach.hpp>
 #include <boost/atomic.hpp>
+// MinGW's sys/time.h (already included above) and ruby/win32.h declare
+// gettimeofday with different signatures: let Ruby's declaration name an
+// unused symbol. The wrapper never calls gettimeofday.
+#define gettimeofday rrrb_ruby_win32_gettimeofday
+#include <ruby.h>
+#undef gettimeofday
 #endif
 %}
 
