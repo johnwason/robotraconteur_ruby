@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require "weakref"
+
 module RobotRaconteur
   # Timeout in seconds (Numeric, negative for none) to the milliseconds the
   # native calls take.
@@ -344,7 +346,12 @@ module RobotRaconteur
 
     public
 
-    STUBS = ObjectSpace::WeakMap.new
+    # Ruby stub per C++ stub address (weak, so a stub nobody holds is
+    # collected). A Hash of WeakRef, not ObjectSpace::WeakMap: WeakMap compares
+    # keys by identity, and an address is a Bignum (a new object each time)
+    # where it does not fit a Fixnum, as on Windows. A live Ruby stub holds its
+    # C++ stub, so the address is not reused while the entry is alive.
+    STUBS = {}
     STUBS_MUTEX = Mutex.new
     private_constant :STUBS, :STUBS_MUTEX
 
@@ -355,7 +362,7 @@ module RobotRaconteur
 
       key = Native.rrrb_stub_address(native)
       STUBS_MUTEX.synchronize do
-        s = STUBS[key]
+        s = live_stub(key)
         return s if s
 
         ot = native.RR_objecttype
@@ -364,10 +371,26 @@ module RobotRaconteur
         s = stub_class(entry).new(native, node, ctx)
         d = StubDirector.new(s)
         native.SetRRDirector(d, OBJECT_HEAP.add(d))
-        STUBS[key] = s
+        prune_stubs if (STUBS.size % 256).zero?
+        STUBS[key] = WeakRef.new(s)
         s
       end
     end
+
+    def self.live_stub(key)
+      ref = STUBS[key]
+      return nil unless ref
+
+      ref.__getobj__
+    rescue WeakRef::RefError
+      STUBS.delete(key)
+      nil
+    end
+
+    def self.prune_stubs
+      STUBS.delete_if { |_, ref| !ref.weakref_alive? }
+    end
+    private_class_method :live_stub, :prune_stubs
 
     # Stub class of an object type (one per type and type context)
     def self.stub_class(entry)

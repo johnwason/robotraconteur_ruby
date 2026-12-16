@@ -284,7 +284,16 @@ class TestNodeFeatures < Minitest::Test
   ensure
     RRN.log_record_handler = nil
     RRN.log_level = old if old
-    File.delete(path) if path && File.exist?(path)
+    if path && File.exist?(path)
+      # The native file handler closes its file when it is destroyed (GC).
+      # Windows cannot delete a file that is still open: best effort there.
+      GC.start
+      begin
+        File.delete(path)
+      rescue Errno::EACCES
+        nil
+      end
+    end
   end
 
   def test_discovery
