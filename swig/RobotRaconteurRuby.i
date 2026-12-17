@@ -150,6 +150,9 @@ RRRB_RELEASE_GVL_FOR(RobotRaconteur::WrappedServiceSubscriptionManager::WrappedS
 %nodefaultctor RobotRaconteur::RobotRaconteurNode;
 %include "RobotRaconteurNode.i"
 %include "NodeSetup.i"
+// JSON codec (WrappedJsonCodec; lib/robotraconteur/json_codec.rb). Its
+// boost::string_ref parameters use the Ruby typemaps in RubyTypemaps.i.
+%include "Json.i"
 %include "BroadcastDownsampler.i"
 
 %include "RubyNodeSupport.i"

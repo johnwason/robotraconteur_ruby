@@ -6,6 +6,7 @@
 
 require_relative "../test_helper"
 require "socket"
+require "json"
 require_relative "../support/clienttests/service_test_client"
 require_relative "../support/clienttests/service_test_client2"
 require_relative "../support/clienttests/service_test_client3"
@@ -176,6 +177,34 @@ class TestInterop < Minitest::Test
 
   def test_ts1_14_run_full_test
     run_with_timeout(300) { RRTest::ServiceTestClient.new.run_full_test(URL1, URL1_AUTH) }
+  end
+
+  # JsonCodec with client: (test_json_client_pulled_types of the core's
+  # test_json_codec.py). The C++ server's TestService1 types are only pulled
+  # by the client here: test_ts3_99 registers them locally, and runs last.
+  def test_ts1_15_json_pulled_types
+    typ = "com.robotraconteur.testing.TestService1.teststruct2"
+    node = RobotRaconteur::RRN
+    refute node.service_type_registered?("com.robotraconteur.testing.TestService1")
+    c = node.connect_service(URL1)
+    begin
+      s = node.new_structure(typ, c)
+      s.mydat = Numo::DFloat[1.5, 2.5]
+      assert_raises(RobotRaconteur::RobotRaconteurException) { RobotRaconteur::JsonCodec.new.encode_value(s, typ) }
+
+      codec = RobotRaconteur::JsonCodec.new(client: c)
+      j = codec.encode_value(s, typ)
+      assert_equal [1.5, 2.5], codec.decode_value(j, typ).mydat.to_a
+      codec.embed_service_definitions = true
+      doc = codec.encode_document(s, typ)
+      robdefs = JSON.parse(doc)["$robotraconteur-robdef"]
+      assert(robdefs.any? { |d| d.include?("com.robotraconteur.testing.TestService1") })
+      s3, t3 = codec.decode_document(doc)
+      assert_equal typ, t3
+      assert_equal [1.5, 2.5], s3.mydat.to_a
+    ensure
+      node.disconnect_service(c)
+    end
   end
 
   # -- test_service2.py (ServiceTestClient2, TestService3)

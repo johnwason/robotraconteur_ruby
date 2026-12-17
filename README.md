@@ -178,6 +178,14 @@ Timeouts are in seconds, and times are Ruby `Time` objects.
 - **Security:** `PasswordFileUserAuthenticator`, Ruby authenticators and `ServiceSecurityPolicy`.
 - **Timers and threading:** timers, rates, `AutoResetEvent` and `post_to_thread_pool`.
 - **Logging:** levels, file handler and a Ruby log handler.
+- **JSON:** `JsonCodec` encodes and decodes values, documents and messages with the Robot Raconteur JSON Encoding Standard, as `RobotRaconteur.JsonCodec` does in Python. Pass `client:` to use the types a client pulled:
+
+  ```ruby
+  codec = RR::JsonCodec.new                                  # or JsonCodec.new(client: c)
+  codec.encode_value(Numo::DFloat[1, 2], "double[]")         # => "[1.0,2.0]"
+  doc = codec.encode_document(s, "experimental.my_service.MyStruct")
+  value, type = codec.decode_document(doc)
+  ```
 
 ## Threading
 
