@@ -15,8 +15,8 @@
 #   RR_SRC            Robot Raconteur core source checkout to build. If unset,
 #                     RR_GIT_URL is cloned at RR_GIT_REF into BUILD_DIR/robotraconteur.
 #   RR_GIT_URL        default https://github.com/robotraconteur/robotraconteur.git
-#   RR_GIT_REF        default 778095fa97dbe6418866d57290de7b2f32e00ccc (master after
-#                     1.3.2; the commit the SWIG wrapper is generated from). A tag, branch or commit.
+#   RR_GIT_REF        default ef48663f637ed1495a09264ea7561ddaff5b672e (master after
+#                     1.3.2, with the JSON codec; the commit the SWIG wrapper is generated from). A tag, branch or commit.
 #   BUILD_DIR         build directory, default ./build-native
 #   CORE_BUILD_DIR    build directory of the core, default BUILD_DIR/core
 #   PREFIX_PATH       extra dependency prefixes (;-separated), e.g. where Boost is
@@ -48,7 +48,7 @@ BUILD_TYPE=${BUILD_TYPE:-Release}
 PREFIX_PATH=${PREFIX_PATH:-}
 JOBS=${JOBS:-$(getconf _NPROCESSORS_ONLN 2>/dev/null || echo 2)}
 RR_GIT_URL=${RR_GIT_URL:-https://github.com/robotraconteur/robotraconteur.git}
-RR_GIT_REF=${RR_GIT_REF:-778095fa97dbe6418866d57290de7b2f32e00ccc}
+RR_GIT_REF=${RR_GIT_REF:-ef48663f637ed1495a09264ea7561ddaff5b672e}
 # Split on any whitespace, including newlines (read -a alone stops at the first line)
 read -r -d '' -a EXTRA <<< "${CMAKE_ARGS:-}" || true
 read -r -d '' -a CORE_EXTRA <<< "${CORE_CMAKE_ARGS:-}" || true

@@ -2534,43 +2534,44 @@ namespace Swig {
 #define SWIGTYPE_p_std__mapT_std__string_std__string_t__iterator swig_types[301]
 #define SWIGTYPE_p_std__mapT_std__string_std__string_t__reverse_iterator swig_types[302]
 #define SWIGTYPE_p_std__runtime_error swig_types[303]
-#define SWIGTYPE_p_std__vectorT_RobotRaconteur__ConstantDefinition_StructField_t swig_types[304]
-#define SWIGTYPE_p_std__vectorT_RobotRaconteur__EnumDefinitionValue_t swig_types[305]
-#define SWIGTYPE_p_std__vectorT_RobotRaconteur__NodeInfo2_t swig_types[306]
-#define SWIGTYPE_p_std__vectorT_RobotRaconteur__ServiceInfo2Wrapped_t swig_types[307]
-#define SWIGTYPE_p_std__vectorT_RobotRaconteur__ServicePathSegment_t swig_types[308]
-#define SWIGTYPE_p_std__vectorT_RobotRaconteur__ServiceSubscriptionClientID_t swig_types[309]
-#define SWIGTYPE_p_std__vectorT_RobotRaconteur__ServiceSubscriptionFilterAttributeGroup_std__allocatorT_RobotRaconteur__ServiceSubscriptionFilterAttributeGroup_t_t swig_types[310]
-#define SWIGTYPE_p_std__vectorT_RobotRaconteur__ServiceSubscriptionFilterAttribute_t swig_types[311]
-#define SWIGTYPE_p_std__vectorT_RobotRaconteur__WrappedServiceSubscriptionManagerDetails_t swig_types[312]
-#define SWIGTYPE_p_std__vectorT_boost__intrusive_ptrT_RobotRaconteur__MessageElement_t_t swig_types[313]
-#define SWIGTYPE_p_std__vectorT_boost__intrusive_ptrT_RobotRaconteur__MessageEntry_t_t swig_types[314]
-#define SWIGTYPE_p_std__vectorT_boost__shared_ptrT_RobotRaconteur__ConstantDefinition_t_t swig_types[315]
-#define SWIGTYPE_p_std__vectorT_boost__shared_ptrT_RobotRaconteur__EnumDefinition_t_t swig_types[316]
-#define SWIGTYPE_p_std__vectorT_boost__shared_ptrT_RobotRaconteur__ExceptionDefinition_t_t swig_types[317]
-#define SWIGTYPE_p_std__vectorT_boost__shared_ptrT_RobotRaconteur__MemberDefinition_t_t swig_types[318]
-#define SWIGTYPE_p_std__vectorT_boost__shared_ptrT_RobotRaconteur__ServiceDefinition_t_t swig_types[319]
-#define SWIGTYPE_p_std__vectorT_boost__shared_ptrT_RobotRaconteur__ServiceEntryDefinition_t_t swig_types[320]
-#define SWIGTYPE_p_std__vectorT_boost__shared_ptrT_RobotRaconteur__TypeDefinition_t_t swig_types[321]
-#define SWIGTYPE_p_std__vectorT_boost__shared_ptrT_RobotRaconteur__UsingDefinition_t_t swig_types[322]
-#define SWIGTYPE_p_std__vectorT_boost__shared_ptrT_RobotRaconteur__WrappedServiceSubscriptionFilterNode_t_t swig_types[323]
-#define SWIGTYPE_p_std__vectorT_int32_t_t swig_types[324]
-#define SWIGTYPE_p_std__vectorT_int8_t_t swig_types[325]
-#define SWIGTYPE_p_std__vectorT_std__string_t swig_types[326]
-#define SWIGTYPE_p_std__vectorT_uint32_t_t swig_types[327]
-#define SWIGTYPE_p_std__vectorT_uint64_t_t swig_types[328]
-#define SWIGTYPE_p_std__vectorT_uint8_t_t swig_types[329]
-#define SWIGTYPE_p_swig__ConstIterator swig_types[330]
-#define SWIGTYPE_p_swig__GC_VALUE swig_types[331]
-#define SWIGTYPE_p_swig__Iterator swig_types[332]
-#define SWIGTYPE_p_unsigned_char swig_types[333]
-#define SWIGTYPE_p_unsigned_int swig_types[334]
-#define SWIGTYPE_p_unsigned_long_long swig_types[335]
-#define SWIGTYPE_p_unsigned_short swig_types[336]
-#define SWIGTYPE_p_value_type swig_types[337]
-#define SWIGTYPE_p_void swig_types[338]
-static swig_type_info *swig_types[340];
-static swig_module_info swig_module = {swig_types, 339, 0, 0, 0, 0};
+#define SWIGTYPE_p_std__string swig_types[304]
+#define SWIGTYPE_p_std__vectorT_RobotRaconteur__ConstantDefinition_StructField_t swig_types[305]
+#define SWIGTYPE_p_std__vectorT_RobotRaconteur__EnumDefinitionValue_t swig_types[306]
+#define SWIGTYPE_p_std__vectorT_RobotRaconteur__NodeInfo2_t swig_types[307]
+#define SWIGTYPE_p_std__vectorT_RobotRaconteur__ServiceInfo2Wrapped_t swig_types[308]
+#define SWIGTYPE_p_std__vectorT_RobotRaconteur__ServicePathSegment_t swig_types[309]
+#define SWIGTYPE_p_std__vectorT_RobotRaconteur__ServiceSubscriptionClientID_t swig_types[310]
+#define SWIGTYPE_p_std__vectorT_RobotRaconteur__ServiceSubscriptionFilterAttributeGroup_std__allocatorT_RobotRaconteur__ServiceSubscriptionFilterAttributeGroup_t_t swig_types[311]
+#define SWIGTYPE_p_std__vectorT_RobotRaconteur__ServiceSubscriptionFilterAttribute_t swig_types[312]
+#define SWIGTYPE_p_std__vectorT_RobotRaconteur__WrappedServiceSubscriptionManagerDetails_t swig_types[313]
+#define SWIGTYPE_p_std__vectorT_boost__intrusive_ptrT_RobotRaconteur__MessageElement_t_t swig_types[314]
+#define SWIGTYPE_p_std__vectorT_boost__intrusive_ptrT_RobotRaconteur__MessageEntry_t_t swig_types[315]
+#define SWIGTYPE_p_std__vectorT_boost__shared_ptrT_RobotRaconteur__ConstantDefinition_t_t swig_types[316]
+#define SWIGTYPE_p_std__vectorT_boost__shared_ptrT_RobotRaconteur__EnumDefinition_t_t swig_types[317]
+#define SWIGTYPE_p_std__vectorT_boost__shared_ptrT_RobotRaconteur__ExceptionDefinition_t_t swig_types[318]
+#define SWIGTYPE_p_std__vectorT_boost__shared_ptrT_RobotRaconteur__MemberDefinition_t_t swig_types[319]
+#define SWIGTYPE_p_std__vectorT_boost__shared_ptrT_RobotRaconteur__ServiceDefinition_t_t swig_types[320]
+#define SWIGTYPE_p_std__vectorT_boost__shared_ptrT_RobotRaconteur__ServiceEntryDefinition_t_t swig_types[321]
+#define SWIGTYPE_p_std__vectorT_boost__shared_ptrT_RobotRaconteur__TypeDefinition_t_t swig_types[322]
+#define SWIGTYPE_p_std__vectorT_boost__shared_ptrT_RobotRaconteur__UsingDefinition_t_t swig_types[323]
+#define SWIGTYPE_p_std__vectorT_boost__shared_ptrT_RobotRaconteur__WrappedServiceSubscriptionFilterNode_t_t swig_types[324]
+#define SWIGTYPE_p_std__vectorT_int32_t_t swig_types[325]
+#define SWIGTYPE_p_std__vectorT_int8_t_t swig_types[326]
+#define SWIGTYPE_p_std__vectorT_std__string_t swig_types[327]
+#define SWIGTYPE_p_std__vectorT_uint32_t_t swig_types[328]
+#define SWIGTYPE_p_std__vectorT_uint64_t_t swig_types[329]
+#define SWIGTYPE_p_std__vectorT_uint8_t_t swig_types[330]
+#define SWIGTYPE_p_swig__ConstIterator swig_types[331]
+#define SWIGTYPE_p_swig__GC_VALUE swig_types[332]
+#define SWIGTYPE_p_swig__Iterator swig_types[333]
+#define SWIGTYPE_p_unsigned_char swig_types[334]
+#define SWIGTYPE_p_unsigned_int swig_types[335]
+#define SWIGTYPE_p_unsigned_long_long swig_types[336]
+#define SWIGTYPE_p_unsigned_short swig_types[337]
+#define SWIGTYPE_p_value_type swig_types[338]
+#define SWIGTYPE_p_void swig_types[339]
+static swig_type_info *swig_types[341];
+static swig_module_info swig_module = {swig_types, 340, 0, 0, 0, 0};
 #define SWIG_TypeQuery(name) SWIG_TypeQueryModule(&swig_module, &swig_module, name)
 #define SWIG_MangledTypeQuery(name) SWIG_MangledTypeQueryModule(&swig_module, &swig_module, name)
 
@@ -11983,6 +11984,12 @@ return boost::dynamic_pointer_cast<RobotRaconteur::MemoryDefinition>(t);
 };
 
 
+namespace RobotRaconteur
+{
+typedef std::string Utf8String;
+}
+
+
   namespace swig {
     template <>  struct traits< boost::intrusive_ptr< RobotRaconteur::MessageEntry > > {
       typedef pointer_category category;
@@ -12687,6 +12694,7 @@ public:
 	{
 		return boost::dynamic_pointer_cast<MessageElementNestedElementList>(m);
 	}
+
 
 
 
@@ -185669,6 +185677,7 @@ static swig_type_info _swigt__p_std__mapT_std__string_std__string_t = {"_p_std__
 static swig_type_info _swigt__p_std__mapT_std__string_std__string_t__iterator = {"_p_std__mapT_std__string_std__string_t__iterator", "std::map< std::string,std::string,std::less< std::string >,std::allocator< std::pair< std::string const,std::string > > >::iterator *|std::map< std::string,std::string >::iterator *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_std__mapT_std__string_std__string_t__reverse_iterator = {"_p_std__mapT_std__string_std__string_t__reverse_iterator", "std::map< std::string,std::string,std::less< std::string >,std::allocator< std::pair< std::string const,std::string > > >::reverse_iterator *|std::map< std::string,std::string >::reverse_iterator *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_std__runtime_error = {"_p_std__runtime_error", "std::runtime_error *", 0, 0, (void*)0, 0};
+static swig_type_info _swigt__p_std__string = {"_p_std__string", "RobotRaconteur::Utf8String *|std::string *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_std__vectorT_RobotRaconteur__ConstantDefinition_StructField_t = {"_p_std__vectorT_RobotRaconteur__ConstantDefinition_StructField_t", "std::vector< RobotRaconteur::ConstantDefinition_StructField,std::allocator< RobotRaconteur::ConstantDefinition_StructField > > *|std::vector< RobotRaconteur::ConstantDefinition_StructField > *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_std__vectorT_RobotRaconteur__EnumDefinitionValue_t = {"_p_std__vectorT_RobotRaconteur__EnumDefinitionValue_t", "std::vector< RobotRaconteur::EnumDefinitionValue,std::allocator< RobotRaconteur::EnumDefinitionValue > > *|std::vector< RobotRaconteur::EnumDefinitionValue > *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_std__vectorT_RobotRaconteur__NodeInfo2_t = {"_p_std__vectorT_RobotRaconteur__NodeInfo2_t", "std::vector< RobotRaconteur::NodeInfo2,std::allocator< RobotRaconteur::NodeInfo2 > > *|std::vector< RobotRaconteur::NodeInfo2 > *", 0, 0, (void*)0, 0};
@@ -186010,6 +186019,7 @@ static swig_type_info *swig_type_initial[] = {
   &_swigt__p_std__mapT_std__string_std__string_t__iterator,
   &_swigt__p_std__mapT_std__string_std__string_t__reverse_iterator,
   &_swigt__p_std__runtime_error,
+  &_swigt__p_std__string,
   &_swigt__p_std__vectorT_RobotRaconteur__ConstantDefinition_StructField_t,
   &_swigt__p_std__vectorT_RobotRaconteur__EnumDefinitionValue_t,
   &_swigt__p_std__vectorT_RobotRaconteur__NodeInfo2_t,
@@ -186351,6 +186361,7 @@ static swig_cast_info _swigc__p_std__mapT_std__string_std__string_t[] = {  {&_sw
 static swig_cast_info _swigc__p_std__mapT_std__string_std__string_t__iterator[] = {  {&_swigt__p_std__mapT_std__string_std__string_t__iterator, 0, 0, 0},{0, 0, 0, 0}};
 static swig_cast_info _swigc__p_std__mapT_std__string_std__string_t__reverse_iterator[] = {  {&_swigt__p_std__mapT_std__string_std__string_t__reverse_iterator, 0, 0, 0},{0, 0, 0, 0}};
 static swig_cast_info _swigc__p_std__runtime_error[] = {  {&_swigt__p_std__runtime_error, 0, 0, 0},  {&_swigt__p_RobotRaconteur__NodeDirectoriesResourceAlreadyInUse, _p_RobotRaconteur__NodeDirectoriesResourceAlreadyInUseTo_p_std__runtime_error, 0, 0},{0, 0, 0, 0}};
+static swig_cast_info _swigc__p_std__string[] = {  {&_swigt__p_std__string, 0, 0, 0},{0, 0, 0, 0}};
 static swig_cast_info _swigc__p_std__vectorT_RobotRaconteur__ConstantDefinition_StructField_t[] = {  {&_swigt__p_std__vectorT_RobotRaconteur__ConstantDefinition_StructField_t, 0, 0, 0},{0, 0, 0, 0}};
 static swig_cast_info _swigc__p_std__vectorT_RobotRaconteur__EnumDefinitionValue_t[] = {  {&_swigt__p_std__vectorT_RobotRaconteur__EnumDefinitionValue_t, 0, 0, 0},{0, 0, 0, 0}};
 static swig_cast_info _swigc__p_std__vectorT_RobotRaconteur__NodeInfo2_t[] = {  {&_swigt__p_std__vectorT_RobotRaconteur__NodeInfo2_t, 0, 0, 0},{0, 0, 0, 0}};
@@ -186692,6 +186703,7 @@ static swig_cast_info *swig_cast_initial[] = {
   _swigc__p_std__mapT_std__string_std__string_t__iterator,
   _swigc__p_std__mapT_std__string_std__string_t__reverse_iterator,
   _swigc__p_std__runtime_error,
+  _swigc__p_std__string,
   _swigc__p_std__vectorT_RobotRaconteur__ConstantDefinition_StructField_t,
   _swigc__p_std__vectorT_RobotRaconteur__EnumDefinitionValue_t,
   _swigc__p_std__vectorT_RobotRaconteur__NodeInfo2_t,

@@ -13,7 +13,7 @@ env:
   # Robot Raconteur core: the commit the SWIG wrapper is generated from
   # (the default of scripts/build_native.sh)
   RR_REPO: robotraconteur/robotraconteur
-  RR_REF: 778095fa97dbe6418866d57290de7b2f32e00ccc
+  RR_REF: ef48663f637ed1495a09264ea7561ddaff5b672e
 
 jobs:
   linux:
