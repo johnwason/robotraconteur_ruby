@@ -184233,6 +184233,81 @@ fail:
 
 
 SWIGINTERN VALUE
+_wrap_WrappedJsonCodec_SetUseEmbeddedServiceDefinitions(int argc, VALUE *argv, VALUE self) {
+  RobotRaconteur::JsonCodec *arg1 = (RobotRaconteur::JsonCodec *) 0 ;
+  bool arg2 ;
+  void *argp1 = 0 ;
+  int res1 = 0 ;
+  bool val2 ;
+  int ecode2 = 0 ;
+  
+  if ((argc < 1) || (argc > 1)) {
+    rb_raise(rb_eArgError, "wrong # of arguments(%d for 1)",argc); SWIG_fail;
+  }
+  res1 = SWIG_ConvertPtr(self, &argp1,SWIGTYPE_p_RobotRaconteur__JsonCodec, 0 |  0 );
+  if (!SWIG_IsOK(res1)) {
+    SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "RobotRaconteur::JsonCodec *","SetUseEmbeddedServiceDefinitions", 1, self )); 
+  }
+  arg1 = reinterpret_cast< RobotRaconteur::JsonCodec * >(argp1);
+  ecode2 = SWIG_AsVal_bool(argv[0], &val2);
+  if (!SWIG_IsOK(ecode2)) {
+    SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "bool","SetUseEmbeddedServiceDefinitions", 2, argv[0] ));
+  } 
+  arg2 = static_cast< bool >(val2);
+  {
+    VALUE rrrb_exc = Qnil;
+    {
+      rrrb::CallError rrrb_err;
+      try {
+        (arg1)->SetUseEmbeddedServiceDefinitions(arg2);
+      }
+      RRRB_CATCH_INTO(rrrb_err)
+      if (rrrb_err.pending) rrrb_exc = rrrb::error_info_to_ruby(rrrb_err.info);
+    }
+    if (!NIL_P(rrrb_exc)) rb_exc_raise(rrrb_exc);
+  }
+  return Qnil;
+fail:
+  return Qnil;
+}
+
+
+SWIGINTERN VALUE
+_wrap_WrappedJsonCodec_GetUseEmbeddedServiceDefinitions(int argc, VALUE *argv, VALUE self) {
+  RobotRaconteur::JsonCodec *arg1 = (RobotRaconteur::JsonCodec *) 0 ;
+  void *argp1 = 0 ;
+  int res1 = 0 ;
+  bool result;
+  VALUE vresult = Qnil;
+  
+  if ((argc < 0) || (argc > 0)) {
+    rb_raise(rb_eArgError, "wrong # of arguments(%d for 0)",argc); SWIG_fail;
+  }
+  res1 = SWIG_ConvertPtr(self, &argp1,SWIGTYPE_p_RobotRaconteur__JsonCodec, 0 |  0 );
+  if (!SWIG_IsOK(res1)) {
+    SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "RobotRaconteur::JsonCodec const *","GetUseEmbeddedServiceDefinitions", 1, self )); 
+  }
+  arg1 = reinterpret_cast< RobotRaconteur::JsonCodec * >(argp1);
+  {
+    VALUE rrrb_exc = Qnil;
+    {
+      rrrb::CallError rrrb_err;
+      try {
+        result = (bool)((RobotRaconteur::JsonCodec const *)arg1)->GetUseEmbeddedServiceDefinitions();
+      }
+      RRRB_CATCH_INTO(rrrb_err)
+      if (rrrb_err.pending) rrrb_exc = rrrb::error_info_to_ruby(rrrb_err.info);
+    }
+    if (!NIL_P(rrrb_exc)) rb_exc_raise(rrrb_exc);
+  }
+  vresult = SWIG_From_bool(static_cast< bool >(result));
+  return vresult;
+fail:
+  return Qnil;
+}
+
+
+SWIGINTERN VALUE
 _wrap_WrappedJsonCodec_EncodeDocument(int argc, VALUE *argv, VALUE self) {
   RobotRaconteur::JsonCodec *arg1 = (RobotRaconteur::JsonCodec *) 0 ;
   boost::intrusive_ptr< RobotRaconteur::MessageElement > *arg2 = 0 ;
@@ -192674,6 +192749,8 @@ SWIGEXPORT void Init_robotraconteur_native(void) {
   rb_define_method(SwigClassWrappedJsonCodec.klass, "GetIndent", VALUEFUNC(_wrap_WrappedJsonCodec_GetIndent), -1);
   rb_define_method(SwigClassWrappedJsonCodec.klass, "SetEmbedServiceDefinitions", VALUEFUNC(_wrap_WrappedJsonCodec_SetEmbedServiceDefinitions), -1);
   rb_define_method(SwigClassWrappedJsonCodec.klass, "GetEmbedServiceDefinitions", VALUEFUNC(_wrap_WrappedJsonCodec_GetEmbedServiceDefinitions), -1);
+  rb_define_method(SwigClassWrappedJsonCodec.klass, "SetUseEmbeddedServiceDefinitions", VALUEFUNC(_wrap_WrappedJsonCodec_SetUseEmbeddedServiceDefinitions), -1);
+  rb_define_method(SwigClassWrappedJsonCodec.klass, "GetUseEmbeddedServiceDefinitions", VALUEFUNC(_wrap_WrappedJsonCodec_GetUseEmbeddedServiceDefinitions), -1);
   rb_define_method(SwigClassWrappedJsonCodec.klass, "EncodeDocument", VALUEFUNC(_wrap_WrappedJsonCodec_EncodeDocument), -1);
   rb_define_method(SwigClassWrappedJsonCodec.klass, "EncodeValue", VALUEFUNC(_wrap_WrappedJsonCodec_EncodeValue), -1);
   rb_define_method(SwigClassWrappedJsonCodec.klass, "DecodeValue", VALUEFUNC(_wrap_WrappedJsonCodec_DecodeValue), -1);
